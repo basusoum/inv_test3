@@ -12,12 +12,21 @@ export default function FilterBar({ filters, setFilters, summary }) {
   }
 
   return (
-    <section className="filter-shell">
-      <div className="filter-heading">
-        <p className="panel-title">Filters</p>
-        <p className="panel-subtitle">
-          Use the same planning context across all three tabs.
-        </p>
+    <section className="filter-shell" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+      <div className="filter-heading" style={{ marginBottom: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div>
+          <p className="panel-title">Selected Operating Context</p>
+          <p className="panel-subtitle">
+            Dashboard metrics are scoped to the exact SKU and site filters shown below.
+          </p>
+        </div>
+        <button 
+          className="clear-filters-btn"
+          title="Reset to Network Default"
+          onClick={() => setFilters({ sku: 'All', site: 'All', view: 'Network' })}
+        >
+          ⟲ Clear
+        </button>
       </div>
 
       <div className="filter-grid">

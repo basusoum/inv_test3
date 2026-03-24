@@ -1,12 +1,3 @@
-function StatCard({ label, value, caption, tone = 'default' }) {
-  return (
-    <div className={`summary-card summary-card-${tone}`}>
-      <span>{label}</span>
-      <strong>{value}</strong>
-      <small>{caption}</small>
-    </div>
-  )
-}
 
 function buildTrendData(rows) {
   const bucket = new Map()
@@ -161,47 +152,8 @@ export default function MetricsView({ rows, stats, filters, loading }) {
 
   return (
     <section className="metrics-stack">
-      <div className="card-grid">
-        <StatCard
-          label="Total Alerts"
-          value={stats.total}
-          caption="Filtered alert footprint"
-          tone="warm"
-        />
-        <StatCard
-          label="Critical P1"
-          value={stats.p1}
-          caption="Immediate action required"
-          tone="critical"
-        />
-        <StatCard
-          label="Accepted Alerts"
-          value={stats.accepted}
-          caption="Demo acceptance KPI"
-          tone="cool"
-        />
-        <StatCard
-          label="Avg Closing Inventory"
-          value={avgClosingInventory}
-          caption={`${filters.sku} / ${filters.site}`}
-          tone="neutral"
-        />
-      </div>
 
-      <section className="metrics-banner">
-        <div>
-          <p className="panel-title">Selected Operating Context</p>
-          <p className="panel-subtitle">
-            Dashboard metrics are scoped to the exact SKU and site filters shown below.
-          </p>
-        </div>
-        <div className="context-strip metrics-context">
-          <span>{filters.view}</span>
-          <span>{filters.sku}</span>
-          <span>{filters.site}</span>
-          <span>{loading ? 'Loading' : `${trendData.length} weeks`}</span>
-        </div>
-      </section>
+
 
       <div className="chart-grid">
         <section className="panel chart-panel">

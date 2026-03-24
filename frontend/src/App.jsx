@@ -1,15 +1,27 @@
 import { useEffect, useMemo, useState } from 'react'
 import Header from './components/Header'
 import FilterBar from './components/FilterBar'
-import TabNav from './components/TabNav'
 import AllocationView from './components/AllocationView'
 import AlertView from './components/AlertView'
 import MetricsView from './components/MetricsView'
+import Sidebar from './components/Sidebar'
+
+function StatCard({ label, value, trend, isPositive, iconColor }) {
+  return (
+    <div className="stat-card">
+      <div className="stat-icon" style={{ background: iconColor }}></div>
+      <div className="stat-label">{label}</div>
+      <div className="stat-value">{value}</div>
+      <div className={`stat-trend ${isPositive ? 'positive' : 'negative'}`}>
+        {isPositive ? '↗' : '↘'} {trend}
+      </div>
+    </div>
+  )
+}
 
 const TABS = [
   { id: 'allocation', label: 'Allocation Table' },
   { id: 'alerts', label: 'Alert Table' },
-  { id: 'metrics', label: 'Metric Visualization' },
 ]
 
 const DEFAULT_FILTERS = {
@@ -27,7 +39,7 @@ function matchesFilter(row, filters) {
 }
 
 export default function App() {
-  const [tab, setTab] = useState('allocation')
+  const [tab, setTab] = useState('dashboard')
   const [filters, setFilters] = useState(DEFAULT_FILTERS)
   const [allocationRows, setAllocationRows] = useState([])
   const [alertRows, setAlertRows] = useState([])
@@ -99,42 +111,57 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <div className="page-glow page-glow-a" />
-      <div className="page-glow page-glow-b" />
-      <Header summary={summary} filters={filters} alertStats={alertStats} />
-      <main className="page-content">
-        <FilterBar
-          filters={filters}
-          setFilters={setFilters}
-          summary={summary}
-        />
-        <TabNav tabs={TABS} activeTab={tab} onChange={setTab} />
-
-        {tab === 'allocation' && (
-          <AllocationView
-            rows={filteredAllocationRows}
-            weekColumns={summary?.weekColumns ?? []}
-            loading={loading}
-          />
+      <Sidebar tabs={TABS} activeTab={tab} onChange={setTab} />
+      
+      <div className="main-content-area">
+        
+        {tab === 'dashboard' && (
+          <Header summary={summary} filters={filters} alertStats={alertStats} />
         )}
 
-        {tab === 'alerts' && (
-          <AlertView
-            rows={filteredAlertRows}
-            stats={alertStats}
-            loading={loading}
-          />
-        )}
-
-        {tab === 'metrics' && (
-          <MetricsView
-            rows={filteredMetricRows}
-            stats={alertStats}
+        <div className="page-content" style={{ paddingTop: '24px' }}>
+          <FilterBar
             filters={filters}
-            loading={loading}
+            setFilters={setFilters}
+            summary={summary}
           />
+        </div>
+        {tab === 'dashboard' && (
+          <div className="dashboard-stats-row">
+            <StatCard label="P1 Critical" value={alertStats.p1} trend="Immediate Action" isPositive={false} iconColor="#FFE2E5" />
+            <StatCard label="Accepted" value={alertStats.accepted} trend="8% from baseline" isPositive={true} iconColor="#CFF6E9" />
+            <StatCard label="Communicated" value={alertStats.communicated} trend="Stable" isPositive={true} iconColor="#E1F1FF" />
+          </div>
         )}
-      </main>
+        
+        <main className="page-content">
+          
+          {tab === 'allocation' && (
+            <AllocationView
+              rows={filteredAllocationRows}
+              weekColumns={summary?.weekColumns ?? []}
+              loading={loading}
+            />
+          )}
+
+          {tab === 'alerts' && (
+            <AlertView
+              rows={filteredAlertRows}
+              stats={alertStats}
+              loading={loading}
+            />
+          )}
+
+          {tab === 'dashboard' && (
+            <MetricsView
+              rows={filteredMetricRows}
+              stats={alertStats}
+              filters={filters}
+              loading={loading}
+            />
+          )}
+        </main>
+      </div>
     </div>
   )
 }
