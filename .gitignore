@@ -1,37 +1,8 @@
-# Node
 node_modules/
-dist/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.env
-.env.local
-
-# Python
+frontend/frontend/node_modules/
 __pycache__/
-*.py[cod]
-*$py.class
-venv/
-env/
-.venv/
-
-# IDE files
-.vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# OS generated files
+backend/__pycache__/
+dist/
+*.pyc
+.env
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Project specific
-backend/generated_data/
