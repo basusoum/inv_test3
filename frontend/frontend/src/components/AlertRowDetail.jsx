@@ -1,7 +1,10 @@
 import clsx from 'clsx'
+import { useState, useEffect } from 'react'
 
-// ── Recommended actions logic ─────────────────────────────────────────────────
-function getActions(row) {
+const AI_AGENT_URL = 'http://localhost:8000/api/recommendations'
+
+// ── Static fallback (used when AI agent is unreachable) ───────────────────────
+function getStaticActions(row) {
   const shortage = row.Shortage || 0
   const excess   = row.Excess   || 0
   const mstn     = row['MSTN%'] || 0
@@ -14,7 +17,6 @@ function getActions(row) {
     actions.push({ icon: '✓', text: 'No action required — inventory position is healthy.', urgency: 'low' })
     return actions
   }
-
   if (shortage > 0) {
     if (mstn <= 0) {
       actions.push({ icon: '🚨', text: 'Immediate escalation — stockout imminent. Expedite emergency supply or redistribute from nearest site with surplus.', urgency: 'critical' })
@@ -32,7 +34,6 @@ function getActions(row) {
       actions.push({ icon: '⏱', text: `Lead time is ${lt} week${lt !== 1 ? 's' : ''} — limited window to act before next cycle.`, urgency: 'high' })
     }
   }
-
   if (excess > 0) {
     if (estn > 20) {
       actions.push({ icon: '🛑', text: 'Hold or defer incoming orders to stop inventory buildup.', urgency: 'high' })
@@ -44,12 +45,69 @@ function getActions(row) {
       actions.push({ icon: '👁', text: 'Monitor — slight excess may self-correct with upcoming demand.', urgency: 'low' })
     }
   }
-
   if (priority === 'P1' || priority === 'P2') {
     actions.push({ icon: '🔧', text: 'Review safety stock and reorder point parameters for this SKU–Site combination.', urgency: 'medium' })
   }
-
   return actions
+}
+
+// ── AI Recommendations hook ───────────────────────────────────────────────────
+function useRecommendations(row) {
+  const [actions, setActions]   = useState([])
+  const [loading, setLoading]   = useState(true)
+  const [source,  setSource]    = useState('ai')   // 'ai' | 'fallback'
+
+  useEffect(() => {
+    if (!row) return
+    setLoading(true)
+    setActions([])
+
+    const payload = {
+      SKU:            row.SKU,
+      Site:           row.Site,
+      Priority:       row.Priority,
+      Alert:          row.Alert,
+      Week_Index:     row.Week_Index,
+      MSTN_pct:       row['MSTN%'],
+      ESTN_pct:       row['ESTN%'],
+      Shortage:       row.Shortage,
+      Excess:         row.Excess,
+      Lead_Time:      row['Lead Time'],
+      Start_Inventory: row['Start Inventory'],
+      Total_Supply:   row['Total Supply'],
+      Total_Demand:   row['Total Forecast/Order'] || row['Total Demand'],
+      End_Inventory:  row['End. Inventory'],
+      Safety_Stock:   row['Target Safety Stock (in Units)'],
+      Max_Stock:      row['Target Max Stock (in Units)'],
+      Business_Unit:  row['Business Unit'],
+      RCA_Summary:    row.RCA_Summary,
+      SKU_Desc:       row['SKU Desc'],
+      Site_Desc:      row['Site Desc'],
+      Days_of_Coverage: row['Days of Coverage'],
+      Priority_Score: row.Priority_Score,
+    }
+
+    fetch(AI_AGENT_URL, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+    })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return res.json()
+      })
+      .then(data => {
+        setActions(data.actions || [])
+        setSource(data.source || 'ai')
+      })
+      .catch(() => {
+        setActions(getStaticActions(row))
+        setSource('fallback')
+      })
+      .finally(() => setLoading(false))
+  }, [row?.SKU, row?.Site, row?.Week_Index])
+
+  return { actions, loading, source }
 }
 
 const URGENCY = {
@@ -135,7 +193,7 @@ export default function AlertRowDetail({ row, onClose }) {
   const closingColor  = closing < 0 ? '#e07461' : closing < ss ? '#d4a04a' : closing > maxStock ? '#d4a04a' : '#7a9e7e'
   const closingStatus = closing < ss ? '↓ below SS' : closing > maxStock ? '↑ above Max' : '✓ healthy'
 
-  const actions = getActions(row)
+  const { actions, loading, source } = useRecommendations(row)
 
   return (
     <>
@@ -256,21 +314,50 @@ export default function AlertRowDetail({ row, onClose }) {
           )}
 
           {/* Recommended Actions */}
-          <Section title="Recommended Actions">
-            <div className="flex flex-col gap-2">
-              {actions.map((action, i) => {
-                const s = URGENCY[action.urgency]
-                return (
+          <Section title={
+            <span className="flex items-center gap-2">
+              Recommended Actions
+              {!loading && (
+                <span
+                  className="text-[8px] font-mono px-1.5 py-0.5 rounded"
+                  style={{
+                    background: source === 'ai' ? 'rgba(122,158,126,0.15)' : 'rgba(113,113,122,0.15)',
+                    color:      source === 'ai' ? '#7a9e7e' : '#71717a',
+                    border:     source === 'ai' ? '1px solid rgba(122,158,126,0.25)' : '1px solid rgba(113,113,122,0.2)',
+                  }}
+                >
+                  {source === 'ai' ? '✦ AI' : 'Static'}
+                </span>
+              )}
+            </span>
+          }>
+            {loading ? (
+              <div className="flex flex-col gap-2">
+                {[1, 2, 3].map(i => (
                   <div
                     key={i}
-                    className={clsx('flex items-start gap-2.5 p-2.5 rounded-lg border', s.bg, s.border)}
-                  >
-                    <span className="text-[13px] flex-shrink-0 mt-0.5">{action.icon}</span>
-                    <span className="text-[11px] leading-relaxed text-zinc-200">{action.text}</span>
-                  </div>
-                )
-              })}
-            </div>
+                    className="h-10 rounded-lg animate-pulse"
+                    style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
+                  />
+                ))}
+                <p className="text-[9px] font-mono text-zinc-500 text-center mt-1">AI agent thinking...</p>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {actions.map((action, i) => {
+                  const s = URGENCY[action.urgency] || URGENCY.medium
+                  return (
+                    <div
+                      key={i}
+                      className={clsx('flex items-start gap-2.5 p-2.5 rounded-lg border', s.bg, s.border)}
+                    >
+                      <span className="text-[13px] flex-shrink-0 mt-0.5">{action.icon}</span>
+                      <span className="text-[11px] leading-relaxed text-zinc-200">{action.text}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
           </Section>
 
         </div>

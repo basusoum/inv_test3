@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar'
 import AllocationTable from './components/AllocationTable'
 import AlertTable from './components/AlertTable'
 import Dashboard from './components/Dashboard'
+import DataValidationTab from './components/DataValidationTab'
 import useData from './hooks/useData'
 import { AlertProvider } from './context/AlertContext'
 
@@ -15,7 +16,7 @@ const pageVariants = {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('allocation')
+  const [activeTab, setActiveTab] = useState('validation')
   const { pivotData, flatData, dcFlatData, derived, loading, error } = useData()
 
   return (
@@ -67,6 +68,7 @@ export default function App() {
                 {activeTab === 'allocation' && <AllocationTable data={pivotData} />}
                 {activeTab === 'alerts'     && <AlertTable data={dcFlatData} />}
                 {activeTab === 'dashboard'  && <Dashboard data={dcFlatData} derived={derived} />}
+                {activeTab === 'validation' && <DataValidationTab />}
               </motion.div>
             </AnimatePresence>
           </main>
