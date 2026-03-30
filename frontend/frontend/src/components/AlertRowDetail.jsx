@@ -111,17 +111,17 @@ function useRecommendations(row) {
 }
 
 const URGENCY = {
-  critical: { bg: 'bg-coral/8',         border: 'border-coral/15',          text: 'text-coral'        },
-  high:     { bg: 'bg-[#d4a04a]/8',     border: 'border-[#d4a04a]/15',      text: 'text-[#d4a04a]'   },
-  medium:   { bg: 'bg-zinc-800/40',     border: 'border-zinc-700/30',        text: 'text-zinc-400'    },
-  low:      { bg: 'bg-sage/8',          border: 'border-sage/15',            text: 'text-sage'        },
+  critical: { bg: 'bg-red-50',         border: 'border-red-200',          text: 'text-red-500'        },
+  high:     { bg: 'bg-orange-500/8',     border: 'border-orange-500/15',      text: 'text-orange-500'   },
+  medium:   { bg: 'bg-white/40',     border: 'border-slate-200',        text: 'text-slate-600'    },
+  low:      { bg: 'bg-sage/8',          border: 'border-green-100',            text: 'text-green-600'        },
 }
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 function Section({ title, children }) {
   return (
-    <div className="mb-4 rounded-xl p-3.5 border border-white/[0.06]" style={{ background: '#1C1B18' }}>
-      <div className="text-[9px] font-mono font-bold uppercase tracking-[0.18em] text-zinc-400 mb-3 pb-2.5 border-b border-white/[0.06]">
+    <div className="mb-4 rounded-xl p-3.5 border border-slate-200" style={{ background: '#1C1B18' }}>
+      <div className="text-[9px] font-mono font-bold uppercase tracking-[0.18em] text-slate-600 mb-3 pb-2.5 border-b border-slate-200">
         {title}
       </div>
       {children}
@@ -132,7 +132,7 @@ function Section({ title, children }) {
 function FlowBox({ label, value, accent, sub }) {
   return (
     <div className="text-center flex-1">
-      <div className="text-[8px] font-mono uppercase tracking-[0.12em] text-zinc-400 mb-1">{label}</div>
+      <div className="text-[8px] font-mono uppercase tracking-[0.12em] text-slate-600 mb-1">{label}</div>
       <div
         className="rounded-lg p-2"
         style={{ background: accent ? `${accent}12` : '#2E2C28', border: `1px solid ${accent || 'rgba(255, 255, 255, 0.08)'}` }}
@@ -140,7 +140,7 @@ function FlowBox({ label, value, accent, sub }) {
         <div className="font-mono text-[15px] font-bold leading-none" style={{ color: accent || '#e4e4e7' }}>
           {Number(value || 0).toLocaleString()}
         </div>
-        {sub && <div className="text-[8px] text-zinc-400 mt-1">{sub}</div>}
+        {sub && <div className="text-[8px] text-slate-600 mt-1">{sub}</div>}
       </div>
     </div>
   )
@@ -160,21 +160,21 @@ function ProgressBar({ label, value, colorFn, dimmed, note }) {
   return (
     <div className="mb-3">
       <div className="flex justify-between mb-1.5">
-        <span className="text-[9px] font-mono uppercase tracking-[0.1em] text-zinc-400">{label}</span>
+        <span className="text-[9px] font-mono uppercase tracking-[0.1em] text-slate-600">{label}</span>
         <span className="text-[11px] font-mono font-bold" style={{ color }}>{value}%</span>
       </div>
-      <div className="h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
+      <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-700"
           style={{ width: `${pct}%`, background: color }}
         />
       </div>
-      {note && <p className="text-[9px] font-mono text-zinc-500 mt-1 italic">{note}</p>}
+      {note && <p className="text-[9px] font-mono text-slate-500 mt-1 italic">{note}</p>}
     </div>
   )
 }
 
-const PRI_COLOR = { P1: '#e07461', P2: '#d4a04a', P3: '#8b95a5' }
+const PRI_COLOR = { P1: '#e07461', P2: '#F97316', P3: '#8b95a5' }
 const PRI_BG    = { P1: 'rgba(224,116,97,0.1)', P2: 'rgba(212,160,74,0.1)', P3: 'rgba(139,149,165,0.1)' }
 
 // ── Main Component ────────────────────────────────────────────────────────────
@@ -190,7 +190,7 @@ export default function AlertRowDetail({ row, onClose }) {
   const maxStock = row['Target Max Stock (in Units)']    || 0
   const lt       = row['Lead Time']
 
-  const closingColor  = closing < 0 ? '#e07461' : closing < ss ? '#d4a04a' : closing > maxStock ? '#d4a04a' : '#7a9e7e'
+  const closingColor  = closing < 0 ? '#e07461' : closing < ss ? '#F97316' : closing > maxStock ? '#F97316' : '#7a9e7e'
   const closingStatus = closing < ss ? '↓ below SS' : closing > maxStock ? '↑ above Max' : '✓ healthy'
 
   const { actions, loading, source } = useRecommendations(row)
@@ -203,19 +203,19 @@ export default function AlertRowDetail({ row, onClose }) {
       {/* Drawer */}
       <div
         className="fixed right-0 top-0 bottom-0 w-[460px] flex flex-col z-50 slide-in-right"
-        style={{ background: '#252320', borderLeft: '1px solid rgba(255, 255, 255, 0.08)' }}
+        style={{ background: '#FFFFFF', borderLeft: '1px solid rgba(255, 255, 255, 0.08)' }}
       >
         {/* Header */}
-        <div className="px-5 py-4 flex items-start justify-between" style={{ background: '#252320', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+        <div className="px-5 py-4 flex items-start justify-between" style={{ background: '#FFFFFF', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
           <div>
-            <div className="font-mono text-[15px] font-bold text-zinc-100 tracking-tight">{row.SKU}</div>
-            <div className="text-[10px] text-zinc-400 font-mono mt-0.5">
+            <div className="font-mono text-[15px] font-bold text-slate-800 tracking-tight">{row.SKU}</div>
+            <div className="text-[10px] text-slate-600 font-mono mt-0.5">
               {row.Site} · W{row.Week_Index} · {row['Business Unit'] || ''}
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/[0.06] text-zinc-400 hover:text-white hover:bg-zinc-700/60 transition-colors text-sm"
+            className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/[0.06] text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors text-sm"
           >
             ✕
           </button>
@@ -236,7 +236,7 @@ export default function AlertRowDetail({ row, onClose }) {
             {row.Alert}
           </span>
           {row.Alert_ID && (
-            <span className="font-mono text-[9px] text-zinc-400 bg-white/[0.06] border border-white/[0.08] px-2 py-1 rounded">
+            <span className="font-mono text-[9px] text-slate-600 bg-white/[0.06] border border-slate-200 px-2 py-1 rounded">
               {row.Alert_ID}
             </span>
           )}
@@ -256,10 +256,10 @@ export default function AlertRowDetail({ row, onClose }) {
               <FlowOp  symbol="="  color="#71717a" />
               <FlowBox label="Closing"  value={closing} accent={closingColor} sub={closingStatus} />
             </div>
-            <div className="flex gap-4 text-[9px] font-mono text-zinc-500">
-              <span>SS: <strong className="text-zinc-300">{ss.toLocaleString()}</strong></span>
-              <span>Max: <strong className="text-zinc-300">{maxStock.toLocaleString()}</strong></span>
-              {lt != null && <span>LT: <strong className="text-zinc-300">{lt} wks</strong></span>}
+            <div className="flex gap-4 text-[9px] font-mono text-slate-500">
+              <span>SS: <strong className="text-slate-700">{ss.toLocaleString()}</strong></span>
+              <span>Max: <strong className="text-slate-700">{maxStock.toLocaleString()}</strong></span>
+              {lt != null && <span>LT: <strong className="text-slate-700">{lt} wks</strong></span>}
             </div>
           </Section>
 
@@ -268,14 +268,14 @@ export default function AlertRowDetail({ row, onClose }) {
             <ProgressBar
               label="MSTN — Shortage Score (target: 100%)"
               value={row['MSTN%']}
-              colorFn={p => p < 50 ? '#e07461' : p < 90 ? '#d4a04a' : '#7a9e7e'}
+              colorFn={p => p < 50 ? '#e07461' : p < 90 ? '#F97316' : '#7a9e7e'}
               dimmed={closing > maxStock}
               note={closing > maxStock ? 'N/A — inventory exceeds max stock (excess situation)' : null}
             />
             <ProgressBar
               label="ESTN — Excess Score (target: 0%)"
               value={row['ESTN%']}
-              colorFn={p => p > 20 ? '#e07461' : p > 0 ? '#d4a04a' : '#52525b'}
+              colorFn={p => p > 20 ? '#e07461' : p > 0 ? '#F97316' : '#52525b'}
               dimmed={closing < ss}
               note={closing < ss ? 'N/A — inventory below safety stock (shortage situation)' : null}
             />
@@ -285,17 +285,17 @@ export default function AlertRowDetail({ row, onClose }) {
           <div className="grid grid-cols-2 gap-3 mb-4">
             {[
               { label: 'Shortage', value: row.Shortage || 0, active: (row.Shortage || 0) > 0, color: '#e07461', bg: 'rgba(224,116,97,0.08)', border: 'rgba(224,116,97,0.18)' },
-              { label: 'Excess',   value: row.Excess   || 0, active: (row.Excess   || 0) > 0, color: '#d4a04a', bg: 'rgba(212,160,74,0.08)',  border: 'rgba(212,160,74,0.18)'  },
+              { label: 'Excess',   value: row.Excess   || 0, active: (row.Excess   || 0) > 0, color: '#F97316', bg: 'rgba(212,160,74,0.08)',  border: 'rgba(212,160,74,0.18)'  },
             ].map(({ label, value, active, color, bg, border }) => (
               <div
                 key={label}
                 className="rounded-xl p-3"
                 style={{ background: active ? bg : '#1C1B18', border: `1px solid ${active ? border : 'rgba(255, 255, 255, 0.06)'}` }}
               >
-                <div className="text-[8px] font-mono uppercase tracking-[0.15em] text-zinc-400 mb-1">{label}</div>
+                <div className="text-[8px] font-mono uppercase tracking-[0.15em] text-slate-600 mb-1">{label}</div>
                 <div className="font-mono text-[22px] font-bold leading-none" style={{ color: active ? color : '#52525b' }}>
                   {value.toLocaleString()}
-                  <span className="text-[10px] font-normal text-zinc-500 ml-1">units</span>
+                  <span className="text-[10px] font-normal text-slate-500 ml-1">units</span>
                 </div>
               </div>
             ))}
@@ -305,7 +305,7 @@ export default function AlertRowDetail({ row, onClose }) {
           {row.RCA_Summary && (
             <Section title="Root Cause Analysis">
               <div
-                className="rounded-lg p-3.5 text-[12px] leading-relaxed text-zinc-200"
+                className="rounded-lg p-3.5 text-[12px] leading-relaxed text-slate-800"
                 style={{ background: 'rgba(200,166,105,0.04)', borderLeft: '2px solid rgba(200,166,105,0.3)' }}
               >
                 {row.RCA_Summary}
@@ -340,7 +340,7 @@ export default function AlertRowDetail({ row, onClose }) {
                     style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
                   />
                 ))}
-                <p className="text-[9px] font-mono text-zinc-500 text-center mt-1">AI agent thinking...</p>
+                <p className="text-[9px] font-mono text-slate-500 text-center mt-1">AI agent thinking...</p>
               </div>
             ) : (
               <div className="flex flex-col gap-2">
@@ -352,7 +352,7 @@ export default function AlertRowDetail({ row, onClose }) {
                       className={clsx('flex items-start gap-2.5 p-2.5 rounded-lg border', s.bg, s.border)}
                     >
                       <span className="text-[13px] flex-shrink-0 mt-0.5">{action.icon}</span>
-                      <span className="text-[11px] leading-relaxed text-zinc-200">{action.text}</span>
+                      <span className="text-[11px] leading-relaxed text-slate-800">{action.text}</span>
                     </div>
                   )
                 })}

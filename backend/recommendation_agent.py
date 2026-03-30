@@ -16,6 +16,8 @@ from fastapi import FastAPI, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
+import urllib.parse
+from sqlalchemy import create_engine
 from google import genai
 from google.genai import types
 
@@ -42,6 +44,15 @@ app.add_middleware(
 
 
 # ── Request schema ─────────────────────────────────────────────────────────────
+class DBConnectionPayload(BaseModel):
+    db_type: str
+    host: str
+    port: str
+    database: str
+    username: str
+    password: str
+    query: str
+
 class AlertRow(BaseModel):
     SKU: str
     Site: str
@@ -218,11 +229,44 @@ async def validate_file_endpoint(file: UploadFile = File(...)):
             
         validation_results = validate_data(df)
         kpi_results = calculate_kpis(df)
+        preview_data = df.fillna("").head(5).to_dict(orient='records')
         
         return {
             "status": "success",
             "validation": validation_results,
-            "kpis": kpi_results
+            "kpis": kpi_results,
+            "preview_data": preview_data
+        }
+    except Exception as e:
+        traceback.print_exc()
+        return {"status": "error", "message": str(e)}
+
+@app.post("/api/validate_db")
+async def validate_db_endpoint(payload: DBConnectionPayload):
+    try:
+        user = urllib.parse.quote_plus(payload.username)
+        pwd = urllib.parse.quote_plus(payload.password)
+        db = urllib.parse.quote_plus(payload.database)
+        
+        if payload.db_type == 'oracle':
+            uri = f"oracle+oracledb://{user}:{pwd}@{payload.host}:{payload.port}/?service_name={db}"
+        elif payload.db_type == 'sqlserver':
+            uri = f"mssql+pymssql://{user}:{pwd}@{payload.host}:{payload.port}/{db}"
+        else:
+            return {"status": "error", "message": f"Unsupported DB Type: {payload.db_type}"}
+            
+        engine = create_engine(uri)
+        df = pd.read_sql(payload.query, engine)
+        
+        validation_results = validate_data(df)
+        kpi_results = calculate_kpis(df)
+        preview_data = df.fillna("").head(5).to_dict(orient='records')
+        
+        return {
+            "status": "success",
+            "validation": validation_results,
+            "kpis": kpi_results,
+            "preview_data": preview_data
         }
     except Exception as e:
         traceback.print_exc()

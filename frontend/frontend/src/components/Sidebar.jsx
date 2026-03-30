@@ -14,11 +14,11 @@ export default function Sidebar({ activeTab, onTabChange, alertCount }) {
 
   return (
     <aside
-      className="fixed left-0 top-0 bottom-0 flex flex-col z-50 overflow-hidden"
+      className="fixed left-0 top-0 bottom-0 flex flex-col z-50 overflow-hidden shadow-[1px_0_4px_rgba(0,0,0,0.02)]"
       style={{
         width: hovered ? 260 : 68,
-        background: '#1C1B18',
-        borderRight: '1px solid rgba(255, 255, 255, 0.06)',
+        background: '#FFFFFF',
+        borderRight: '1px solid rgba(0, 0, 0, 0.06)',
         transition: 'width 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
       }}
       onMouseEnter={() => setHovered(true)}
@@ -26,18 +26,17 @@ export default function Sidebar({ activeTab, onTabChange, alertCount }) {
     >
       {/* Brand */}
       <div className={clsx('flex items-center gap-3 flex-shrink-0', hovered ? 'h-16 px-4' : 'h-16 justify-center px-0')}>
-        <img src="/BD.png" alt="BD" className={clsx('flex-shrink-0 object-contain', hovered ? 'h-8 w-auto' : 'h-12 w-auto max-w-[60px]')} />
         {hovered && (
           <div className="overflow-hidden whitespace-nowrap">
-            <h1 className="text-[13px] font-semibold tracking-tight text-white leading-none">Pulse</h1>
-            <p className="text-[7.5px] text-zinc-400 font-mono uppercase tracking-[0.15em] mt-1">
-              Inventory Intelligence
+            <h1 className="text-[16px] font-bold tracking-tight text-blue-600 leading-none">Inventory</h1>
+            <p className="text-[10px] text-slate-900 font-bold uppercase tracking-[0.15em] mt-1">
+              Intelligence
             </p>
           </div>
         )}
       </div>
 
-      <div className="mx-3 h-px bg-white/[0.06] flex-shrink-0" />
+      <div className="mx-3 h-px bg-black/[0.06] flex-shrink-0" />
 
       {/* Navigation */}
       <nav className="flex-1 flex flex-col justify-center gap-0.5">
@@ -45,13 +44,13 @@ export default function Sidebar({ activeTab, onTabChange, alertCount }) {
           const isActive = activeTab === id
           const showBadge = id === 'alerts' && alertCount > 0
           return (
-            <button
+              <button
               key={id}
               onClick={() => onTabChange(id)}
               title={!hovered ? label : undefined}
               className={clsx(
                 'relative flex items-center h-11 transition-all duration-200 group text-left',
-                isActive ? 'bg-white/[0.08]' : 'hover:bg-white/[0.04]'
+                isActive ? 'bg-blue-50/50' : 'hover:bg-slate-50'
               )}
             >
               {/* Active left bar */}
@@ -64,10 +63,10 @@ export default function Sidebar({ activeTab, onTabChange, alertCount }) {
                 <div className="relative">
                   <Icon className={clsx(
                     'w-[18px] h-[18px]',
-                    isActive ? 'text-gold' : 'text-zinc-600 group-hover:text-zinc-400'
+                    isActive ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600'
                   )} />
                   {showBadge && !hovered && (
-                    <span className="absolute -top-1.5 -right-2.5 text-[7px] font-bold min-w-[16px] h-[14px] flex items-center justify-center rounded-full bg-coral text-white px-1">
+                    <span className="absolute -top-1.5 -right-2.5 text-[7px] font-bold min-w-[16px] h-[14px] flex items-center justify-center rounded-full bg-coral text-slate-900 px-1 shadow-sm">
                       {alertCount}
                     </span>
                   )}
@@ -81,18 +80,18 @@ export default function Sidebar({ activeTab, onTabChange, alertCount }) {
               )}>
                 <div className={clsx(
                   'text-[13px] font-semibold leading-tight',
-                  isActive ? 'text-white' : 'text-zinc-300 group-hover:text-zinc-200'
+                  isActive ? 'text-slate-900' : 'text-slate-600 group-hover:text-slate-900'
                 )}>
                   {label}
                 </div>
-                <div className={clsx('text-[9px] font-mono mt-0.5', isActive ? 'text-zinc-400' : 'text-zinc-500')}>{desc}</div>
+                <div className={clsx('text-[9px] font-mono mt-0.5', isActive ? 'text-slate-500' : 'text-slate-400')}>{desc}</div>
               </div>
 
               {/* Badge */}
               {showBadge && hovered && (
                 <span className={clsx(
                   'flex-shrink-0 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded tabular-nums mr-3',
-                  isActive ? 'text-gold bg-gold/10' : 'text-coral'
+                  isActive ? 'text-blue-600 bg-blue-100' : 'text-red-500'
                 )}>
                   {alertCount}
                 </span>
@@ -102,13 +101,12 @@ export default function Sidebar({ activeTab, onTabChange, alertCount }) {
         })}
       </nav>
 
-      <div className="mx-3 h-px bg-white/[0.06] flex-shrink-0" />
+      <div className="mx-3 h-px bg-black/[0.06] flex-shrink-0" />
 
       {/* Footer — only when expanded */}
       <div className={clsx('px-4 py-4 flex-shrink-0 overflow-hidden whitespace-nowrap', hovered ? 'opacity-100' : 'opacity-0')}>
-        <div style={{ borderLeft: '2px solid rgba(200,166,105,0.25)' }} className="pl-3">
-          <p className="text-[11px] font-semibold text-zinc-300 leading-tight tracking-tight">Becton Dickinson</p>
-          <p className="text-[9px] text-zinc-400 font-mono uppercase tracking-[0.14em] mt-1">Supply Chain Analytics POC</p>
+        <div style={{ borderLeft: '2px solid rgba(37,99,235,0.25)' }} className="pl-3">
+          <p className="text-[9px] text-slate-500 font-mono uppercase tracking-[0.14em] mt-1">Supply Chain Analytics POC</p>
         </div>
       </div>
     </aside>

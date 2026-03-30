@@ -10,24 +10,24 @@ export default {
       },
       colors: {
         surface: {
-          950: '#0E0D0B',   // deepest
-          900: '#131210',   // body / main bg
-          875: '#1C1B18',   // subtle mid-step
-          850: '#252320',   // cards / glass
-          800: '#2E2C28',   // elevated inner
-          700: '#383531',   // hover
-          600: '#42403B',   // active / borders
+          950: '#E2E8F0',   // deepest shadow
+          900: '#F8F9FA',   // body / main bg
+          875: '#F1F5F9',   // subtle mid-step
+          850: '#FFFFFF',   // cards / glass
+          800: '#F8FAFC',   // elevated inner
+          700: '#F1F5F9',   // hover
+          600: '#E2E8F0',   // active / borders
         },
         gold: {
-          DEFAULT: '#c8a669',
-          bright:  '#dbb878',
-          dim:     '#8c7444',
-          muted:   '#6b5a38',
+          DEFAULT: '#2563EB', // Blue base
+          bright:  '#3B82F6',
+          dim:     '#1D4ED8',
+          muted:   '#1E3A8A',
         },
-        coral:  { DEFAULT: '#e07461' },
-        sage:   { DEFAULT: '#7a9e7e' },
-        copper: { DEFAULT: '#c07a6b' },
-        steel:  { DEFAULT: '#8b95a5' },
+        coral:  { DEFAULT: '#EF4444' }, // Red
+        sage:   { DEFAULT: '#22C55E' }, // Green
+        copper: { DEFAULT: '#F97316' }, // Orange
+        steel:  { DEFAULT: '#64748B' }, // Slate
       },
       animation: {
         'fade-in': 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1)',

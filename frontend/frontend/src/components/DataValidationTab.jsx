@@ -1,9 +1,21 @@
 import React, { useState } from 'react';
-import { UploadCloud, CheckCircle2, AlertTriangle, XCircle, FileSpreadsheet } from 'lucide-react';
+import { UploadCloud, CheckCircle2, AlertTriangle, XCircle, FileSpreadsheet, Database, DatabaseZap } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function DataValidationTab() {
+  const [dataSource, setDataSource] = useState('file'); // 'file' or 'db'
   const [file, setFile] = useState(null);
+  
+  const [dbConfig, setDbConfig] = useState({
+    db_type: 'oracle',
+    host: '',
+    port: '',
+    database: '',
+    username: '',
+    password: '',
+    query: ''
+  });
+
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
@@ -14,20 +26,42 @@ export default function DataValidationTab() {
     }
   };
 
-  const handleUpload = async () => {
-    if (!file) return;
+  const handleDbChange = (e) => {
+    setDbConfig({ ...dbConfig, [e.target.name]: e.target.value });
+  };
+
+  const handleValidation = async () => {
     setLoading(true);
     setError(null);
     setResult(null);
 
-    const formData = new FormData();
-    formData.append('file', file);
-
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/validate', {
-        method: 'POST',
-        body: formData,
-      });
+      let response;
+      if (dataSource === 'file') {
+        if (!file) {
+           setError("Please select a file first.");
+           setLoading(false);
+           return;
+        }
+        const formData = new FormData();
+        formData.append('file', file);
+        response = await fetch('http://127.0.0.1:8000/api/validate', {
+          method: 'POST',
+          body: formData,
+        });
+      } else {
+        if (!dbConfig.host || !dbConfig.database || !dbConfig.username || !dbConfig.query) {
+           setError("Please fill out all required database fields.");
+           setLoading(false);
+           return;
+        }
+        response = await fetch('http://127.0.0.1:8000/api/validate_db', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dbConfig),
+        });
+      }
+
       const data = await response.json();
       if (data.status === 'success') {
         setResult(data);
@@ -43,9 +77,9 @@ export default function DataValidationTab() {
 
   const renderIcon = (msg) => {
     if (msg.includes('✅') || msg.includes('🎉')) return <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 shrink-0" />;
-    if (msg.includes('❌')) return <XCircle className="w-5 h-5 text-coral mt-0.5 shrink-0" />;
-    if (msg.includes('⚠️')) return <AlertTriangle className="w-5 h-5 text-gold mt-0.5 shrink-0" />;
-    return <CheckCircle2 className="w-5 h-5 text-zinc-400 mt-0.5 shrink-0" />;
+    if (msg.includes('❌')) return <XCircle className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />;
+    if (msg.includes('⚠️')) return <AlertTriangle className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />;
+    return <CheckCircle2 className="w-5 h-5 text-slate-600 mt-0.5 shrink-0" />;
   };
 
   const cleanMessage = (msg) => {
@@ -55,45 +89,104 @@ export default function DataValidationTab() {
   return (
     <div className="flex flex-col h-full overflow-y-auto pr-2 custom-scrollbar no-scrollbar">
       <div className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-white tracking-tight mb-2">Data Validation</h2>
-        <p className="text-sm text-zinc-400">Upload your supply chain inventory dataset to run integrity checks and generate KPIs.</p>
+        <h2 className="text-2xl font-display font-bold text-slate-900 tracking-tight mb-2">Data Source Configuration</h2>
+        <p className="text-sm text-slate-600">Connect a database or upload a file to run integrity checks and generate KPIs.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Upload Section */}
-        <div className="lg:col-span-1 space-y-4">
-          <div className="glass p-6 rounded-2xl border border-white/5 bg-[#1C1B18]/60">
-            <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-              <UploadCloud className="w-4 h-4 text-gold" />
-              Upload Source Data
-            </h3>
-            
-            <div className="relative border-2 border-dashed border-white/10 rounded-xl p-8 hover:bg-white/[0.02] transition-colors text-center group">
-              <input
-                type="file"
-                accept=".csv, .xlsx, .xls"
-                onChange={handleFileChange}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              />
-              <FileSpreadsheet className="w-8 h-8 text-zinc-500 mx-auto mb-3 group-hover:text-gold transition-colors" />
-              <p className="text-sm text-white font-medium mb-1 truncate px-2">
-                {file ? file.name : "Choose CSV or Excel file"}
-              </p>
-              <p className="text-xs text-zinc-500">
-                {file ? `${(file.size / 1024 / 1024).toFixed(2)} MB` : "Drag and drop or click to browse"}
-              </p>
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        {/* Source Configuration Section */}
+        <div className="xl:col-span-4 space-y-4">
+          <div className="glass p-6 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col items-stretch outline-none">
+            {/* Toggle */}
+            <div className="flex bg-slate-100 p-1 rounded-xl mb-6">
+              <button
+                onClick={() => setDataSource('file')}
+                className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-lg transition-all ${
+                  dataSource === 'file' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                }`}
+              >
+                <UploadCloud className="w-4 h-4" /> File Upload
+              </button>
+              <button
+                onClick={() => setDataSource('db')}
+                className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-lg transition-all ${
+                  dataSource === 'db' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+                }`}
+              >
+                <Database className="w-4 h-4" /> Database
+              </button>
             </div>
+            
+            {/* File Upload Form */}
+            {dataSource === 'file' && (
+              <div className="relative border-2 border-dashed border-slate-200 rounded-xl p-8 hover:bg-slate-50 transition-colors text-center group">
+                <input
+                  type="file"
+                  accept=".csv, .xlsx, .xls"
+                  onChange={handleFileChange}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                />
+                <FileSpreadsheet className="w-8 h-8 text-slate-400 mx-auto mb-3 group-hover:text-blue-600 transition-colors" />
+                <p className="text-sm text-slate-900 font-medium mb-1 truncate px-2">
+                  {file ? file.name : "Choose CSV or Excel file"}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {file ? `${(file.size / 1024 / 1024).toFixed(2)} MB` : "Drag and drop or click to browse"}
+                </p>
+              </div>
+            )}
+
+            {/* DB Connection Form */}
+            {dataSource === 'db' && (
+              <div className="space-y-4 animate-fade-in">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Database Type</label>
+                  <select name="db_type" value={dbConfig.db_type} onChange={handleDbChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500">
+                    <option value="oracle">Oracle Database</option>
+                    <option value="sqlserver">SQL Server</option>
+                  </select>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Host</label>
+                    <input type="text" name="host" value={dbConfig.host} onChange={handleDbChange} placeholder="localhost" className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Port</label>
+                    <input type="text" name="port" value={dbConfig.port} onChange={handleDbChange} placeholder={dbConfig.db_type === 'oracle' ? '1521' : '1433'} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">{dbConfig.db_type === 'oracle' ? 'Service Name / SID' : 'Database Name'}</label>
+                  <input type="text" name="database" value={dbConfig.database} onChange={handleDbChange} placeholder="ORCL" className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Username</label>
+                    <input type="text" name="username" value={dbConfig.username} onChange={handleDbChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                    <input type="password" name="password" value={dbConfig.password} onChange={handleDbChange} className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500" />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Query or Table Name</label>
+                  <textarea name="query" value={dbConfig.query} onChange={handleDbChange} placeholder="SELECT * FROM inventory_table" rows="2" className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                </div>
+              </div>
+            )}
 
             <button
-              onClick={handleUpload}
-              disabled={!file || loading}
-              className="w-full mt-4 bg-gold hover:bg-gold-light text-[#09090b] font-semibold py-2.5 px-4 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              onClick={handleValidation}
+              disabled={loading}
+              className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all flex justify-center items-center gap-2"
             >
-              {loading ? "Processing..." : "Run Validation & KPIs"}
+              {loading ? "Processing..." : dataSource === 'file' ? "Run Validation & KPIs" : "Connect & Pull Data"}
             </button>
 
             {error && (
-              <div className="mt-4 p-3 bg-coral/10 border border-coral/20 rounded-lg text-coral text-xs">
+              <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-xs text-center font-medium">
                 {error}
               </div>
             )}
@@ -101,33 +194,63 @@ export default function DataValidationTab() {
         </div>
 
         {/* Results Section */}
-        <div className="lg:col-span-2 space-y-6 pb-12">
+        <div className="xl:col-span-8 space-y-6 pb-12">
           {result ? (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               
               {/* KPIs Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {Object.entries(result.kpis || {}).map(([key, value]) => (
-                  <div key={key} className="glass p-4 rounded-xl border border-white/5 bg-[#1C1B18]/60">
-                    <p className="text-[10px] uppercase tracking-wider text-zinc-500 font-mono mb-1 truncate" title={key}>{key}</p>
-                    <p className="text-lg font-bold text-white">
+                  <div key={key} className="glass p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+                    <p className="text-[10px] uppercase tracking-wider text-slate-500 font-mono mb-1 truncate" title={key}>{key}</p>
+                    <p className="text-lg font-bold text-slate-900">
                       {typeof value === 'number' ? value.toLocaleString() : value}
                     </p>
                   </div>
                 ))}
               </div>
 
+              {/* Data Preview */}
+              {result.preview_data && result.preview_data.length > 0 && (
+                <div className="glass p-6 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+                  <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                    <DatabaseZap className="w-4 h-4 text-blue-600" /> 
+                    Data Preview (Top {result.preview_data.length} Rows)
+                  </h3>
+                  <div className="overflow-x-auto max-w-full">
+                    <table className="w-full text-xs text-left whitespace-nowrap">
+                      <thead>
+                        <tr className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                          {Object.keys(result.preview_data[0]).map(col => (
+                            <th key={col} className="px-3 py-2 font-medium">{col}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {result.preview_data.map((row, i) => (
+                          <tr key={i} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
+                            {Object.values(row).map((val, j) => (
+                              <td key={j} className="px-3 py-2 text-slate-700 truncate max-w-[200px]">{String(val)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
               {/* Validation Messages */}
-              <div className="glass p-6 rounded-2xl border border-white/5 bg-[#1C1B18]/60">
-                <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-gold" /> 
+              <div className="glass p-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600" /> 
                   Inspection Report
                 </h3>
-                <div className="space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {(result.validation || []).map((msg, i) => (
-                    <div key={i} className="flex gap-3 bg-white/[0.02] p-3 rounded-lg border border-white/5 items-start">
+                    <div key={i} className="flex gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200 items-start">
                       {renderIcon(msg)}
-                      <p className="text-sm text-zinc-300 leading-snug pt-0.5">{cleanMessage(msg)}</p>
+                      <p className="text-sm text-slate-700 leading-snug pt-0.5">{cleanMessage(msg)}</p>
                     </div>
                   ))}
                 </div>
@@ -135,8 +258,8 @@ export default function DataValidationTab() {
 
             </motion.div>
           ) : (
-             <div className="h-full min-h-[300px] flex items-center justify-center border border-dashed border-white/5 rounded-2xl bg-[#1C1B18]/20">
-                <p className="text-sm text-zinc-600">Upload a dataset to see validation insights.</p>
+             <div className="h-full min-h-[300px] flex items-center justify-center border border-dashed border-slate-200 rounded-2xl bg-white shadow-sm mt-0">
+                <p className="text-sm text-slate-500 font-medium tracking-wide">Configure a data source to see validation insights and preview data.</p>
              </div>
           )}
         </div>
