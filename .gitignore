@@ -1,9 +1,0 @@
-node_modules/
-frontend/frontend/node_modules/
-__pycache__/
-backend/__pycache__/
-dist/
-*.pyc
-.env
-.DS_Store
-.gitignore
