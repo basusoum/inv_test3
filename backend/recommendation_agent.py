@@ -272,6 +272,33 @@ async def validate_db_endpoint(payload: DBConnectionPayload):
         traceback.print_exc()
         return {"status": "error", "message": str(e)}
 
+@app.post("/api/test_db_connection")
+async def test_db_connection_endpoint(payload: DBConnectionPayload):
+    try:
+        user = urllib.parse.quote_plus(payload.username)
+        pwd = urllib.parse.quote_plus(payload.password)
+        db = urllib.parse.quote_plus(payload.database)
+        
+        if payload.db_type == 'oracle':
+            uri = f"oracle+oracledb://{user}:{pwd}@{payload.host}:{payload.port}/?service_name={db}"
+        elif payload.db_type == 'sqlserver':
+            uri = f"mssql+pymssql://{user}:{pwd}@{payload.host}:{payload.port}/{db}"
+        else:
+            return {"status": "error", "message": f"Unsupported DB Type: {payload.db_type}"}
+            
+        engine = create_engine(uri)
+        df = pd.read_sql(payload.query, engine)
+        preview_data = df.fillna("").head(5).to_dict(orient='records')
+        
+        return {
+            "status": "success",
+            "message": "Connected successfully",
+            "preview_data": preview_data
+        }
+    except Exception as e:
+        traceback.print_exc()
+        return {"status": "error", "message": "Connection failed - check credentials"}
+
 @app.get("/health")
 async def health():
     return {"status": "ok", "model": GEMINI_MODEL, "provider": "google-gemini"}
