@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar'
 import AllocationTable from './components/AllocationTable'
 import AlertTable from './components/AlertTable'
 import Dashboard from './components/Dashboard'
+import DataValidationTab from './components/DataValidationTab'
 import useData from './hooks/useData'
 import { AlertProvider } from './context/AlertContext'
 
@@ -15,7 +16,7 @@ const pageVariants = {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('allocation')
+  const [activeTab, setActiveTab] = useState('validation')
   const { pivotData, flatData, dcFlatData, derived, loading, error } = useData()
 
   return (
@@ -24,11 +25,11 @@ export default function App() {
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <img src="/BD.png" alt="BD" className="h-14 w-auto mx-auto mb-5 loading-text" />
-            <h2 className="font-display text-xl font-bold text-white mb-1 loading-text">BD Pulse</h2>
-            <p className="text-[10px] text-zinc-600 font-mono uppercase tracking-[0.22em] mb-7 loading-sub">
+            <h2 className="font-display text-xl font-bold text-slate-900 mb-1 loading-text">BD Pulse</h2>
+            <p className="text-[10px] text-slate-500 font-mono uppercase tracking-[0.22em] mb-7 loading-sub">
               Inventory Intelligence
             </p>
-            <div className="w-32 h-px bg-zinc-800 mx-auto overflow-hidden loading-sub">
+            <div className="w-32 h-px bg-slate-300 mx-auto overflow-hidden loading-sub">
               <div className="h-full bg-gold" style={{ width: '45%', animation: 'scan 1.8s ease-in-out infinite' }} />
             </div>
           </div>
@@ -40,9 +41,9 @@ export default function App() {
               <AlertCircle className="w-6 h-6 text-coral" />
             </div>
             <h2 className="text-xl font-bold text-coral mb-2 font-display">Data Load Error</h2>
-            <p className="text-zinc-400 mb-5 text-sm">{error}</p>
-            <div className="bg-[#252320] rounded-xl p-4 text-left border border-zinc-800/50">
-              <p className="text-xs text-zinc-500 mb-3">Run these commands to set up:</p>
+            <p className="text-slate-600 mb-5 text-sm">{error}</p>
+            <div className="bg-slate-50 rounded-xl p-4 text-left border border-slate-200">
+              <p className="text-xs text-slate-500 mb-3">Run these commands to set up:</p>
               <code className="text-xs text-gold font-mono block mb-1.5">cd pulse-dashboard</code>
               <code className="text-xs text-gold font-mono block mb-1.5">npm install</code>
               <code className="text-xs text-gold font-mono block mb-1.5">npm run setup</code>
@@ -53,7 +54,7 @@ export default function App() {
       ) : (
         <div className="min-h-screen flex">
           <Sidebar activeTab={activeTab} onTabChange={setActiveTab} alertCount={derived?.totalAlerts} />
-          <main className="flex-1 ml-[68px] h-screen overflow-hidden flex flex-col" style={{ background: '#131210' }}>
+          <main className="flex-1 ml-[68px] h-screen overflow-hidden flex flex-col" style={{ background: '#F8F9FA' }}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -67,6 +68,7 @@ export default function App() {
                 {activeTab === 'allocation' && <AllocationTable data={pivotData} />}
                 {activeTab === 'alerts'     && <AlertTable data={dcFlatData} />}
                 {activeTab === 'dashboard'  && <Dashboard data={dcFlatData} derived={derived} />}
+                {activeTab === 'validation' && <DataValidationTab />}
               </motion.div>
             </AnimatePresence>
           </main>

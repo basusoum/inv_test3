@@ -5,6 +5,8 @@ import random
 from datetime import date
 from collections import defaultdict
 from rca_rules_engine import compute_rca
+from agentic_rca import generate_agentic_insights
+
 
 # ══════════════════════════════════════════════════════════════════════════════
 # CONFIGURATION
@@ -140,28 +142,32 @@ def _project_sku_pass1(sku, dc, sku_weekly, first):
     ss          = first["Safety Stock (SS)"]
     ms          = first["Maximum Stock (Max)"]
     lead_time   = first["Replenishment / transportation lead time"]
-    current_inv = first["Current on-hand inventory quantity"]
+    initial_inv = first.get("Current on-hand inventory quantity", 0)
+    current_inv = max(0, initial_inv)
+    prev_end_backorder = max(0, -initial_inv)
 
     sku_rows           = []
-    prev_end_backorder = 0
 
     for _, week_row in sku_weekly.iterrows():
         opening_inv    = current_inv
         supply         = week_row["Confirmed supply quantities"]
         planned_supply = week_row.get("Planned supply quantities", 0)
         demand         = week_row["Forecast quantity"]
-        closing_inv    = opening_inv + supply - demand
 
         start_backorder = prev_end_backorder
         total_demand    = demand + start_backorder
-        end_backorder   = max(0, -closing_inv)
         total_supply    = supply + planned_supply
-        days_coverage   = round(max(0, closing_inv) / (demand / 7), 1) if demand > 0 else 0
+        
+        net_position    = opening_inv + total_supply - total_demand
+        closing_inv     = max(0, net_position)
+        end_backorder   = max(0, -net_position)
+        
+        days_coverage   = round(closing_inv / (demand / 7), 1) if demand > 0 else 0
 
         prev_end_backorder = end_backorder
 
-        mstn_pct = max(0, min(100, (closing_inv / ss) * 100))
-        estn_qty = max(0, closing_inv - ms)
+        mstn_pct = max(0, min(100, (net_position / ss) * 100)) if ss > 0 else 100
+        estn_qty = max(0, net_position - ms)
         estn_pct = max(0, (estn_qty / ms) * 100) if ms > 0 else 0   # uncapped — BD allows >100%
 
         week_idx     = week_row["Week_Index"]
@@ -203,8 +209,8 @@ def _project_sku_pass1(sku, dc, sku_weekly, first):
             "mstn_pct":         int(mstn_pct),
             "estn_pct":         int(estn_pct),
             "estn_qty":         estn_qty,
-            "shortage_units":   max(0, ss - closing_inv),
-            "excess_units":     max(0, closing_inv - ms),
+            "shortage_units":   max(0, ss - net_position),
+            "excess_units":     max(0, net_position - ms),
             "mstn_flag":        _mstn_flag_level(mstn_pct),
             "estn_flag":        _estn_flag_level(estn_pct),
             "mstn_alert":       mstn_alert,
@@ -239,7 +245,7 @@ def _project_sku_pass2(sku_rows):
         r["persistence_pct"] = persistence_pct
 
 
-def _project_sku_pass3(sku_rows):
+def _project_sku_pass3(sku, dc, sku_rows):
     """Pass 3 — combine MSTN + ESTN alerts, pick highest priority, run RCA."""
     avg_demand      = sum(r["demand"] for r in sku_rows) / len(sku_rows) if sku_rows else 0
     shortage_streak = 0
@@ -281,8 +287,8 @@ def _project_sku_pass3(sku_rows):
             r["rca_summary"] = compute_rca(
                 alert      = r["alert"],
                 opening    = r["opening_inv"],
-                supply     = r["supply"],
-                demand     = r["demand"],
+                supply     = r["total_supply"],
+                demand     = r["total_demand"],
                 closing    = r["closing_inv"],
                 ss         = r["ss"],
                 ms         = r["ms"],
@@ -292,19 +298,37 @@ def _project_sku_pass3(sku_rows):
                 estn_pct   = r["estn_pct"],
                 avg_demand = avg_demand,
             )
+            
+            # 🔹 Agentic RCA Integration (Full)
+            print(f"Generating Agentic RCA for {sku} at {dc} (Week {r['week_idx']})...")
+            r["agentic_rca"] = generate_agentic_insights(
+                sku=sku,
+                current_dc=dc,
+                alert_details={
+                    'Priority': r["priority"],
+                    'opening_inv': r["opening_inv"],
+                    'supply': r["total_supply"],
+                    'demand': r["total_demand"],
+                    'closing_inv': r["closing_inv"],
+                    'ss': r["ss"],
+                    'ms': r["ms"]
+                },
+                network_context={} # Placeholder for expanded future context
+            )
         else:
             r["rca_summary"] = ""
+            r["agentic_rca"] = ""
 
         # Separate MSTN / ESTN comments for Alert Table (Sheet 4)
         r["mstn_rca"] = compute_rca(
-            alert="Critical Stockout", opening=r["opening_inv"], supply=r["supply"],
-            demand=r["demand"], closing=r["closing_inv"], ss=r["ss"], ms=r["ms"],
+            alert="Critical Stockout", opening=r["opening_inv"], supply=r["total_supply"],
+            demand=r["total_demand"], closing=r["closing_inv"], ss=r["ss"], ms=r["ms"],
             lt=r["lead_time"], week_idx=r["week_idx"], avg_demand=avg_demand,
         ) if r["mstn_alert"] else ""
 
         r["estn_rca"] = compute_rca(
-            alert="Critical Excess", opening=r["opening_inv"], supply=r["supply"],
-            demand=r["demand"], closing=r["closing_inv"], ss=r["ss"], ms=r["ms"],
+            alert="Critical Excess", opening=r["opening_inv"], supply=r["total_supply"],
+            demand=r["total_demand"], closing=r["closing_inv"], ss=r["ss"], ms=r["ms"],
             lt=r["lead_time"], week_idx=r["week_idx"], avg_demand=avg_demand,
         ) if r["estn_alert"] else ""
 
@@ -382,6 +406,7 @@ def _to_final_row(r, snapshot_date, alert_id):
         "W4_SKU_Importance":                 w4_imp,
         "Priority_Score":                    priority_score,
         "RCA_Summary":                       r.get("rca_summary", ""),
+        "Agentic_RCA":                       r.get("agentic_rca", ""),
     }
 
 
@@ -810,7 +835,7 @@ def run_mass_projection():
         for row in sku_rows:
             row["sku_category"] = sku_cat_map.get(sku, "C")
         _project_sku_pass2(sku_rows)
-        _project_sku_pass3(sku_rows)
+        _project_sku_pass3(sku, dc, sku_rows)
         all_results.extend(sku_rows)
 
     # Assign Alert IDs and flatten to final rows
@@ -863,6 +888,7 @@ def run_mass_projection():
             "ESTN_Priority":  r["estn_alert"][1] if r["estn_alert"] else "",
             "ESTN_Comment":   r.get("estn_rca", ""),
             "RCA":            r.get("rca_summary", ""),
+            "Agentic_RCA":    r.get("agentic_rca", ""),
         })
 
     _build_csv_pivot(all_results)

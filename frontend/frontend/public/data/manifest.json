@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-03-25T06:48:39.365Z",
-  "sourceDir": "C:\\Users\\703449341\\Downloads\\Intelligent Inventory Risk Alerting\\frontend\\bd-pulse-frontend\\generated_data",
+  "generatedAt": "2026-03-31T16:02:51.374Z",
+  "sourceDir": "C:\\Users\\703449341\\Downloads\\Inventory_Stock_dev\\frontend\\frontend\\generated_data",
   "files": [
     {
       "name": "final_projection_results__aligned.csv",
       "url": "/data/final_projection_results__aligned.csv",
-      "size": 106498,
-      "modifiedAt": "2026-03-25T06:30:56.806Z"
+      "size": 146925,
+      "modifiedAt": "2026-03-31T16:02:46.472Z"
     },
     {
       "name": "pivot_visualization.csv",
       "url": "/data/pivot_visualization.csv",
-      "size": 90201,
-      "modifiedAt": "2026-03-25T06:30:56.810Z"
+      "size": 91262,
+      "modifiedAt": "2026-03-31T16:02:46.528Z"
     },
     {
       "name": "pulse_pivot.xlsx",
       "url": "/data/pulse_pivot.xlsx",
-      "size": 161168,
-      "modifiedAt": "2026-03-25T06:30:56.881Z"
+      "size": 162135,
+      "modifiedAt": "2026-03-31T16:02:48.069Z"
     },
     {
       "name": "synthetic_data.csv",
       "url": "/data/synthetic_data.csv",
-      "size": 58883,
-      "modifiedAt": "2026-03-25T06:30:56.892Z"
+      "size": 59244,
+      "modifiedAt": "2026-03-31T07:41:14.048Z"
     }
   ],
   "roles": {

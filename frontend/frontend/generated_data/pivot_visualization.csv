@@ -1,13 +1,13 @@
 ﻿SKU,Site,SKU Desc,Site Desc,Site Type,Figure Name,Category,2026-02-08,2026-02-15,2026-02-22,2026-03-01,2026-03-08,2026-03-15,2026-03-22,2026-03-29,2026-04-05,2026-04-12,2026-04-19,2026-04-26
-SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Start Inventory,Inv,182,138,112,79,128,191,146,333,305,266,297,271
+SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Start Inventory,Inv,182,138,112,79,128,191,221,408,491,504,535,509
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Total Forecast/Order,Demand,44,26,33,42,33,45,44,28,39,44,26,32
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Total Demand,Demand,44,26,33,42,33,45,44,28,39,44,26,32
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,91,96,0,231,0,0,75,0,234
-SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Total Supply,Supply,0,0,0,91,96,0,231,0,0,75,0,234
+SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Total Supply,Supply,0,0,0,91,96,75,231,111,52,75,0,234
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,End. Inventory,Inv,138,112,79,128,191,146,333,305,266,297,271,473
-SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Days of Coverage,Inv,22.0,30.2,16.8,21.3,40.5,22.7,53.0,76.2,47.7,47.2,73.0,103.5
+SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,End. Inventory,Inv,138,112,79,128,191,221,408,491,504,535,509,711
+SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Days of Coverage,Inv,22.0,30.2,16.8,21.3,40.5,34.4,64.9,122.8,90.5,85.1,137.0,155.5
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Target Safety Stock (in Units),Inv,152,152,152,152,152,152,152,152,152,152,152,152
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Cycle Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
@@ -16,20 +16,20 @@ SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Target
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Target Max Stock (in Units),Inv,546,546,546,546,546,546,546,546,546,546,546,546
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,MSTN Thresold,Inv,152,152,152,152,152,152,152,152,152,152,152,152
 SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,ESTN Thresold,Inv,546,546,546,546,546,546,546,546,546,546,546,546
-SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,MSTN%,,0.9,0.73,0.51,0.84,1.0,0.96,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Shortage,Inv,14,40,73,24,0,6,0,0,0,0,0,0
-SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,MSTN%,,0.9,0.73,0.51,0.84,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.302198
+SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Shortage,Inv,14,40,73,24,0,0,0,0,0,0,0,0
+SKU_0001,DC_01,Medical Device for SKU_0001,Chicago Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,165
 ,,,,,,,,,,,,,,,,,,
-SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Start Inventory,Inv,10,44,28,9,24,46,146,126,108,91,98,186
+SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Start Inventory,Inv,10,44,45,26,41,63,163,185,167,150,157,245
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Total Forecast/Order,Demand,18,16,19,20,12,21,20,18,17,22,17,16
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Total Demand,Demand,18,16,19,20,12,21,20,18,17,22,17,16
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Dist. Receipt Planned,Supply,52,0,0,35,34,121,0,0,0,29,105,0
-SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Total Supply,Supply,52,0,0,35,34,121,0,0,0,29,105,0
+SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Total Supply,Supply,52,17,0,35,34,121,42,0,0,29,105,31
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,End. Inventory,Inv,44,28,9,24,46,146,126,108,91,98,186,170
-SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Days of Coverage,Inv,17.1,12.2,3.3,8.4,26.8,48.7,44.1,42.0,37.5,31.2,76.6,74.4
+SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,End. Inventory,Inv,44,45,26,41,63,163,185,167,150,157,245,260
+SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Days of Coverage,Inv,17.1,19.7,9.6,14.4,36.8,54.3,64.8,64.9,61.8,50.0,100.9,113.8
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Target Safety Stock (in Units),Inv,70,70,70,70,70,70,70,70,70,70,70,70
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Cycle Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
@@ -38,20 +38,20 @@ SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Target 
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Target Max Stock (in Units),Inv,161,161,161,161,161,161,161,161,161,161,161,161
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,MSTN Thresold,Inv,70,70,70,70,70,70,70,70,70,70,70,70
 SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,ESTN Thresold,Inv,161,161,161,161,161,161,161,161,161,161,161,161
-SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,MSTN%,,0.62,0.4,0.12,0.34,0.65,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15528,0.055901
-SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Shortage,Inv,26,42,61,46,24,0,0,0,0,0,0,0
-SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,25,9
+SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,MSTN%,,0.62,0.64,0.37,0.58,0.9,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.012422,0.149068,0.037267,0.0,0.0,0.521739,0.614907
+SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Shortage,Inv,26,25,44,29,7,0,0,0,0,0,0,0
+SKU_0001,DC_02,Medical Device for SKU_0001,Dallas Distribution Center,DC,Excess,Inv,0,0,0,0,0,2,24,6,0,0,84,99
 ,,,,,,,,,,,,,,,,,,
-SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Start Inventory,Inv,1,39,99,62,117,74,102,60,28,199,166,308
+SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Start Inventory,Inv,1,39,99,62,117,74,102,129,139,310,277,419
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Total Forecast/Order,Demand,28,39,37,42,43,35,42,32,37,33,34,22
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Total Demand,Demand,28,39,37,42,43,35,42,32,37,33,34,22
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Dist. Receipt Planned,Supply,66,99,0,97,0,63,0,0,208,0,176,82
-SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Total Supply,Supply,66,99,0,97,0,63,0,0,208,0,176,82
+SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Total Supply,Supply,66,99,0,97,0,63,69,42,208,0,176,82
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,End. Inventory,Inv,39,99,62,117,74,102,60,28,199,166,308,368
-SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Days of Coverage,Inv,9.8,17.8,11.7,19.5,12.0,20.4,10.0,6.1,37.6,35.2,63.4,117.1
+SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,End. Inventory,Inv,39,99,62,117,74,102,129,139,310,277,419,479
+SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Days of Coverage,Inv,9.8,17.8,11.7,19.5,12.0,20.4,21.5,30.4,58.6,58.8,86.3,152.4
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Target Safety Stock (in Units),Inv,137,137,137,137,137,137,137,137,137,137,137,137
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Cycle Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
@@ -60,20 +60,20 @@ SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Target
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Target Max Stock (in Units),Inv,365,365,365,365,365,365,365,365,365,365,365,365
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,MSTN Thresold,Inv,137,137,137,137,137,137,137,137,137,137,137,137
 SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,ESTN Thresold,Inv,365,365,365,365,365,365,365,365,365,365,365,365
-SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,MSTN%,,0.28,0.72,0.45,0.85,0.54,0.74,0.43,0.2,1.0,1.0,1.0,1.0
-SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.008219
-SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Shortage,Inv,98,38,75,20,63,35,77,109,0,0,0,0
-SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,3
+SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,MSTN%,,0.28,0.72,0.45,0.85,0.54,0.74,0.94,1.0,1.0,1.0,1.0,1.0
+SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.147945,0.312329
+SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Shortage,Inv,98,38,75,20,63,35,8,0,0,0,0,0
+SKU_0001,DC_03,Medical Device for SKU_0001,Atlanta Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,54,114
 ,,,,,,,,,,,,,,,,,,
-SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Start Inventory,Inv,276,940,1010,1152,1054,929,1129,1285,1198,1336,1262,1455
+SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Start Inventory,Inv,276,940,1010,1152,1295,1170,1370,1526,1637,1775,1701,1894
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Total Forecast/Order,Demand,85,98,104,98,125,70,78,87,111,74,90,80
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Total Demand,Demand,85,98,104,98,125,70,78,87,111,74,90,80
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Dist. Receipt Planned,Supply,749,168,246,0,0,270,234,0,249,0,283,0
-SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Total Supply,Supply,749,168,246,0,0,270,234,0,249,0,283,0
+SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Total Supply,Supply,749,168,246,241,0,270,234,198,249,0,283,227
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,End. Inventory,Inv,940,1010,1152,1054,929,1129,1285,1198,1336,1262,1455,1375
-SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Days of Coverage,Inv,77.4,72.1,77.5,75.3,52.0,112.9,115.3,96.4,84.3,119.4,113.2,120.3
+SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,End. Inventory,Inv,940,1010,1152,1295,1170,1370,1526,1637,1775,1701,1894,2041
+SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Days of Coverage,Inv,77.4,72.1,77.5,92.5,65.5,137.0,136.9,131.7,111.9,160.9,147.3,178.6
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Target Safety Stock (in Units),Inv,393,393,393,393,393,393,393,393,393,393,393,393
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -83,19 +83,19 @@ SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Ta
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,MSTN Thresold,Inv,393,393,393,393,393,393,393,393,393,393,393,393
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,ESTN Thresold,Inv,1440,1440,1440,1440,1440,1440,1440,1440,1440,1440,1440,1440
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.010417,0.0
+SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.059722,0.136806,0.232639,0.18125,0.315278,0.417361
 SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,15,0
+SKU_0001,DC_04,Medical Device for SKU_0001,Los Angeles Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,86,197,335,261,454,601
 ,,,,,,,,,,,,,,,,,,
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Start Inventory,Inv,88,34,0,293,228,261,196,142,237,193,153,110
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Start Inventory,Inv,88,96,30,355,290,323,258,204,299,255,215,250
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Total Forecast/Order,Demand,54,66,37,65,58,65,54,39,44,40,43,54
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Start Backorder,Demand,0,0,32,0,0,0,0,0,0,0,0,0
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Total Demand,Demand,54,66,69,65,58,65,54,39,44,40,43,54
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Total Demand,Demand,54,66,37,65,58,65,54,39,44,40,43,54
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,362,0,91,0,0,134,0,0,0,0
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Total Supply,Supply,0,0,362,0,91,0,0,134,0,0,0,0
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,End. Backorder,Demand,0,32,0,0,0,0,0,0,0,0,0,0
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,End. Inventory,Inv,34,0,293,228,261,196,142,237,193,153,110,56
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Days of Coverage,Inv,4.4,0.0,55.4,24.6,31.5,21.1,18.4,42.5,30.7,26.8,17.9,7.3
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Total Supply,Supply,62,0,362,0,91,0,0,134,0,0,78,0
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,End. Inventory,Inv,96,30,355,290,323,258,204,299,255,215,250,196
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Days of Coverage,Inv,12.4,3.2,67.2,31.2,39.0,27.8,26.4,53.7,40.6,37.6,40.7,25.4
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Target Safety Stock (in Units),Inv,210,210,210,210,210,210,210,210,210,210,210,210
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -104,9 +104,9 @@ SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Targe
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Target Max Stock (in Units),Inv,547,547,547,547,547,547,547,547,547,547,547,547
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,MSTN Thresold,Inv,210,210,210,210,210,210,210,210,210,210,210,210
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,ESTN Thresold,Inv,547,547,547,547,547,547,547,547,547,547,547,547
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,MSTN%,,0.16,0.0,1.0,1.0,1.0,0.93,0.67,1.0,0.91,0.72,0.52,0.26
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,MSTN%,,0.45,0.14,1.0,1.0,1.0,1.0,0.97,1.0,1.0,1.0,1.0,0.93
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Shortage,Inv,176,210,0,0,0,14,68,0,17,57,100,154
+SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Shortage,Inv,114,180,0,0,0,0,6,0,0,0,0,14
 SKU_0001,DC_05,Medical Device for SKU_0001,New York Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
 SKU_0001,FAC_01,Medical Device for SKU_0001,BD Manufacturing Facility - New Jersey,Factory,Start Inventory,Inv,791,524,707,484,984,530,1024,2601,2144,2040,1476,1547
@@ -131,15 +131,15 @@ SKU_0001,FAC_01,Medical Device for SKU_0001,BD Manufacturing Facility - New Jers
 SKU_0001,FAC_01,Medical Device for SKU_0001,BD Manufacturing Facility - New Jersey,Factory,Shortage,Inv,438,255,478,0,432,0,0,0,0,0,0,0
 SKU_0001,FAC_01,Medical Device for SKU_0001,BD Manufacturing Facility - New Jersey,Factory,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
-SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Start Inventory,Inv,836,734,570,483,580,521,422,328,402,265,138,561
+SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Start Inventory,Inv,836,734,570,683,780,820,721,835,909,772,645,1068
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Total Forecast/Order,Demand,102,164,87,107,59,99,94,72,137,127,112,81
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Total Demand,Demand,102,164,87,107,59,99,94,72,137,127,112,81
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,204,0,0,0,146,0,0,535,143
-SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Total Supply,Supply,0,0,0,204,0,0,0,146,0,0,535,143
+SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Total Supply,Supply,0,0,200,204,99,0,208,146,0,0,535,143
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,End. Inventory,Inv,734,570,483,580,521,422,328,402,265,138,561,623
-SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Days of Coverage,Inv,50.4,24.3,38.9,37.9,61.8,29.8,24.4,39.1,13.5,7.6,35.1,53.8
+SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,End. Inventory,Inv,734,570,683,780,820,721,835,909,772,645,1068,1130
+SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Days of Coverage,Inv,50.4,24.3,55.0,51.0,97.3,51.0,62.2,88.4,39.4,35.6,66.8,97.7
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Target Safety Stock (in Units),Inv,372,372,372,372,372,372,372,372,372,372,372,372
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Cycle Stock (in Days),Inv,14,14,14,14,14,14,14,14,14,14,14,14
@@ -148,20 +148,20 @@ SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Target
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Target Max Stock (in Units),Inv,870,870,870,870,870,870,870,870,870,870,870,870
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,MSTN Thresold,Inv,372,372,372,372,372,372,372,372,372,372,372,372
 SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,ESTN Thresold,Inv,870,870,870,870,870,870,870,870,870,870,870,870
-SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,0.88,1.0,0.71,0.37,1.0,1.0
-SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,44,0,107,234,0,0
-SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.044828,0.0,0.0,0.227586,0.298851
+SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0002,DC_01,Medical Device for SKU_0002,Chicago Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,39,0,0,198,260
 ,,,,,,,,,,,,,,,,,,
-SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Start Inventory,Inv,31,55,185,363,330,365,329,300,270,235,216,230
+SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Start Inventory,Inv,31,55,185,363,330,365,361,385,404,415,396,410
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Total Forecast/Order,Demand,22,35,31,33,19,36,29,30,35,19,28,31
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Total Demand,Demand,22,35,31,33,19,36,29,30,35,19,28,31
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Dist. Receipt Planned,Supply,46,165,209,0,54,0,0,0,0,0,42,0
-SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Total Supply,Supply,46,165,209,0,54,0,0,0,0,0,42,0
+SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Total Supply,Supply,46,165,209,0,54,32,53,49,46,0,42,58
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,End. Inventory,Inv,55,185,363,330,365,329,300,270,235,216,230,199
-SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Days of Coverage,Inv,17.5,37.0,82.0,70.0,134.5,64.0,72.4,63.0,47.0,79.6,57.5,44.9
+SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,End. Inventory,Inv,55,185,363,330,365,361,385,404,415,396,410,437
+SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Days of Coverage,Inv,17.5,37.0,82.0,70.0,134.5,70.2,92.9,94.3,83.0,145.9,102.5,98.7
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Target Safety Stock (in Units),Inv,107,107,107,107,107,107,107,107,107,107,107,107
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -171,19 +171,19 @@ SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Target 
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,MSTN Thresold,Inv,107,107,107,107,107,107,107,107,107,107,107,107
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,ESTN Thresold,Inv,413,413,413,413,413,413,413,413,413,413,413,413
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,MSTN%,,0.51,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.004843,0.0,0.0,0.058111
 SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Shortage,Inv,52,0,0,0,0,0,0,0,0,0,0,0
-SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0002,DC_02,Medical Device for SKU_0002,Dallas Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,2,0,0,24
 ,,,,,,,,,,,,,,,,,,
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Start Inventory,Inv,385,263,128,12,70,181,76,0,0,71,0,0
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Start Inventory,Inv,385,263,128,12,70,181,391,286,175,386,245,168
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Total Forecast/Order,Demand,122,135,116,134,126,105,105,111,104,141,77,90
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,29,140,0,70,147
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Total Demand,Demand,122,135,116,134,126,105,105,140,244,141,147,237
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Total Demand,Demand,122,135,116,134,126,105,105,111,104,141,77,90
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,192,237,0,0,0,315,0,0,0
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Total Supply,Supply,0,0,0,192,237,0,0,0,315,0,0,0
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,29,140,0,70,147,237
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,End. Inventory,Inv,263,128,12,70,181,76,0,0,71,0,0,0
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Days of Coverage,Inv,15.1,6.6,0.7,3.7,10.1,5.1,0.0,0.0,4.8,0.0,0.0,0.0
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Total Supply,Supply,0,0,0,192,237,315,0,0,315,0,0,0
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,End. Inventory,Inv,263,128,12,70,181,391,286,175,386,245,168,78
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Days of Coverage,Inv,15.1,6.6,0.7,3.7,10.1,26.1,19.1,11.0,26.0,12.2,15.3,6.1
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Target Safety Stock (in Units),Inv,480,480,480,480,480,480,480,480,480,480,480,480
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -192,20 +192,20 @@ SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Target
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Target Max Stock (in Units),Inv,1910,1910,1910,1910,1910,1910,1910,1910,1910,1910,1910,1910
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,MSTN Thresold,Inv,480,480,480,480,480,480,480,480,480,480,480,480
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,ESTN Thresold,Inv,1910,1910,1910,1910,1910,1910,1910,1910,1910,1910,1910,1910
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,MSTN%,,0.54,0.26,0.02,0.14,0.37,0.15,0.0,0.0,0.14,0.0,0.0,0.0
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,MSTN%,,0.54,0.26,0.02,0.14,0.37,0.81,0.59,0.36,0.8,0.51,0.35,0.16
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Shortage,Inv,217,352,468,410,299,404,480,480,409,480,480,480
+SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Shortage,Inv,217,352,468,410,299,89,194,305,94,235,312,402
 SKU_0002,DC_03,Medical Device for SKU_0002,Atlanta Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
-SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Start Inventory,Inv,658,553,480,389,473,362,265,355,452,356,278,205
+SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Start Inventory,Inv,658,778,705,840,924,946,849,939,1036,1043,965,892
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Total Forecast/Order,Demand,105,73,91,75,111,97,90,90,96,78,73,83
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Total Demand,Demand,105,73,91,75,111,97,90,90,96,78,73,83
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,159,0,0,180,187,0,0,0,130
-SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Total Supply,Supply,0,0,0,159,0,0,180,187,0,0,0,130
+SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Total Supply,Supply,225,0,226,159,133,0,180,187,103,0,0,130
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,End. Inventory,Inv,553,480,389,473,362,265,355,452,356,278,205,252
-SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Days of Coverage,Inv,36.9,46.0,29.9,44.1,22.8,19.1,27.6,35.2,26.0,24.9,19.7,21.3
+SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,End. Inventory,Inv,778,705,840,924,946,849,939,1036,1043,965,892,939
+SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Days of Coverage,Inv,51.9,67.6,64.6,86.2,59.7,61.3,73.0,80.6,76.1,86.6,85.5,79.2
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Target Safety Stock (in Units),Inv,322,322,322,322,322,322,322,322,322,322,322,322
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Cycle Stock (in Days),Inv,14,14,14,14,14,14,14,14,14,14,14,14
@@ -214,20 +214,20 @@ SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Ta
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Target Max Stock (in Units),Inv,1190,1190,1190,1190,1190,1190,1190,1190,1190,1190,1190,1190
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,MSTN Thresold,Inv,322,322,322,322,322,322,322,322,322,322,322,322
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,ESTN Thresold,Inv,1190,1190,1190,1190,1190,1190,1190,1190,1190,1190,1190,1190
-SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,0.82,1.0,1.0,1.0,0.86,0.63,0.78
+SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Shortage,Inv,0,0,0,0,0,57,0,0,0,44,117,70
+SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0002,DC_04,Medical Device for SKU_0002,Los Angeles Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
-SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Start Inventory,Inv,253,226,207,194,214,191,173,212,257,286,264,236
+SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Start Inventory,Inv,253,226,207,237,257,234,216,255,300,329,307,279
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Total Forecast/Order,Demand,27,19,13,28,23,18,25,20,22,22,28,26
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Total Demand,Demand,27,19,13,28,23,18,25,20,22,22,28,26
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,48,0,0,64,65,51,0,0,0
-SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Total Supply,Supply,0,0,0,48,0,0,64,65,51,0,0,0
+SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Total Supply,Supply,0,0,43,48,0,0,64,65,51,0,0,0
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,End. Inventory,Inv,226,207,194,214,191,173,212,257,286,264,236,210
-SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Days of Coverage,Inv,58.6,76.3,104.5,53.5,58.1,67.3,59.4,90.0,91.0,84.0,59.0,56.5
+SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,End. Inventory,Inv,226,207,237,257,234,216,255,300,329,307,279,253
+SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Days of Coverage,Inv,58.6,76.3,127.6,64.2,71.2,84.0,71.4,105.0,104.7,97.7,69.8,68.1
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Target Safety Stock (in Units),Inv,88,88,88,88,88,88,88,88,88,88,88,88
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Cycle Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
@@ -237,9 +237,9 @@ SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Targe
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,MSTN Thresold,Inv,88,88,88,88,88,88,88,88,88,88,88,88
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,ESTN Thresold,Inv,227,227,227,227,227,227,227,227,227,227,227,227
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.132159,0.259912,0.162996,0.039648,0.0
+SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,ESTN%,,0.0,0.0,0.044053,0.132159,0.030837,0.0,0.123348,0.321586,0.449339,0.352423,0.229075,0.114537
 SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,30,59,37,9,0
+SKU_0002,DC_05,Medical Device for SKU_0002,New York Distribution Center,DC,Excess,Inv,0,0,10,30,7,0,28,73,102,80,52,26
 ,,,,,,,,,,,,,,,,,,
 SKU_0002,FAC_01,Medical Device for SKU_0002,BD Manufacturing Facility - New Jersey,Factory,Start Inventory,Inv,2163,1998,2743,3054,3890,4731,5418,6014,6523,9401,9599,10654
 SKU_0002,FAC_01,Medical Device for SKU_0002,BD Manufacturing Facility - New Jersey,Factory,Total Forecast/Order,Demand,165,209,603,291,0,244,398,366,0,577,273,0
@@ -263,15 +263,15 @@ SKU_0002,FAC_01,Medical Device for SKU_0002,BD Manufacturing Facility - New Jers
 SKU_0002,FAC_01,Medical Device for SKU_0002,BD Manufacturing Facility - New Jersey,Factory,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0002,FAC_01,Medical Device for SKU_0002,BD Manufacturing Facility - New Jersey,Factory,Excess,Inv,0,0,0,0,121,808,1404,1913,4791,4989,6044,8893
 ,,,,,,,,,,,,,,,,,,
-SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Start Inventory,Inv,691,569,411,518,956,834,983,1671,1559,1458,1286,1167
+SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Start Inventory,Inv,691,569,411,518,956,1010,1159,1847,2030,1929,1757,1638
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Total Forecast/Order,Demand,122,158,99,145,122,108,143,112,101,172,119,132
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Total Demand,Demand,122,158,99,145,122,108,143,112,101,172,119,132
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,206,583,0,257,831,0,0,0,0,0
-SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Total Supply,Supply,0,0,206,583,0,257,831,0,0,0,0,0
+SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Total Supply,Supply,0,0,206,583,176,257,831,295,0,0,0,0
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,End. Inventory,Inv,569,411,518,956,834,983,1671,1559,1458,1286,1167,1035
-SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Days of Coverage,Inv,32.6,18.2,36.6,46.2,47.9,63.7,81.8,97.4,101.0,52.3,68.6,54.9
+SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,End. Inventory,Inv,569,411,518,956,1010,1159,1847,2030,1929,1757,1638,1506
+SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Days of Coverage,Inv,32.6,18.2,36.6,46.2,58.0,75.1,90.4,126.9,133.7,71.5,96.4,79.9
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Target Safety Stock (in Units),Inv,458,458,458,458,458,458,458,458,458,458,458,458
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -281,19 +281,19 @@ SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Target
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,MSTN Thresold,Inv,458,458,458,458,458,458,458,458,458,458,458,458
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,ESTN Thresold,Inv,1299,1299,1299,1299,1299,1299,1299,1299,1299,1299,1299,1299
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,MSTN%,,1.0,0.89,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.286374,0.200154,0.122402,0.0,0.0,0.0
+SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.421863,0.562741,0.484988,0.352579,0.26097,0.159353
 SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Shortage,Inv,0,47,0,0,0,0,0,0,0,0,0,0
-SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,372,260,159,0,0,0
+SKU_0003,DC_01,Medical Device for SKU_0003,Chicago Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,548,731,630,458,339,207
 ,,,,,,,,,,,,,,,,,,
-SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Start Inventory,Inv,347,303,265,215,168,238,444,383,457,407,367,433
+SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Start Inventory,Inv,347,303,350,300,298,368,574,513,587,537,608,674
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Total Forecast/Order,Demand,44,38,50,47,29,52,61,32,50,40,31,31
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Total Demand,Demand,44,38,50,47,29,52,61,32,50,40,31,31
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,0,99,258,0,106,0,0,97,0
-SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Total Supply,Supply,0,0,0,0,99,258,0,106,0,0,97,0
+SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Total Supply,Supply,0,85,0,45,99,258,0,106,0,111,97,0
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,End. Inventory,Inv,303,265,215,168,238,444,383,457,407,367,433,402
-SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Days of Coverage,Inv,48.2,48.8,30.1,25.0,57.4,59.8,44.0,100.0,57.0,64.2,97.8,90.8
+SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,End. Inventory,Inv,303,350,300,298,368,574,513,587,537,608,674,643
+SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Days of Coverage,Inv,48.2,64.5,42.0,44.4,88.8,77.3,58.9,128.4,75.2,106.4,152.2,145.2
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Target Safety Stock (in Units),Inv,168,168,168,168,168,168,168,168,168,168,168,168
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -303,19 +303,19 @@ SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Target 
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,MSTN Thresold,Inv,168,168,168,168,168,168,168,168,168,168,168,168
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,ESTN Thresold,Inv,474,474,474,474,474,474,474,474,474,474,474,474
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.21097,0.082278,0.238397,0.132911,0.2827,0.421941,0.35654
 SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0003,DC_02,Medical Device for SKU_0003,Dallas Distribution Center,DC,Excess,Inv,0,0,0,0,0,100,39,113,63,134,200,169
 ,,,,,,,,,,,,,,,,,,
-SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Start Inventory,Inv,520,625,570,705,821,749,673,596,737,869,989,1364
+SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Start Inventory,Inv,520,625,570,705,821,930,854,777,918,1050,1170,1545
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Total Forecast/Order,Demand,54,55,66,56,72,76,77,60,55,48,49,74
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Total Demand,Demand,54,55,66,56,72,76,77,60,55,48,49,74
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Dist. Receipt Planned,Supply,159,0,201,172,0,0,0,201,187,168,424,0
-SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Total Supply,Supply,159,0,201,172,0,0,0,201,187,168,424,0
+SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Total Supply,Supply,159,0,201,172,181,0,0,201,187,168,424,0
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,End. Inventory,Inv,625,570,705,821,749,673,596,737,869,989,1364,1290
-SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Days of Coverage,Inv,81.0,72.5,74.8,102.6,72.8,62.0,54.2,86.0,110.6,144.2,194.9,122.0
+SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,End. Inventory,Inv,625,570,705,821,930,854,777,918,1050,1170,1545,1471
+SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Days of Coverage,Inv,81.0,72.5,74.8,102.6,90.4,78.7,70.6,107.1,133.6,170.6,220.7,139.1
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Target Safety Stock (in Units),Inv,288,288,288,288,288,288,288,288,288,288,288,288
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Cycle Stock (in Days),Inv,14,14,14,14,14,14,14,14,14,14,14,14
@@ -325,19 +325,19 @@ SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Target
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,MSTN Thresold,Inv,288,288,288,288,288,288,288,288,288,288,288,288
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,ESTN Thresold,Inv,662,662,662,662,662,662,662,662,662,662,662,662
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,ESTN%,,0.0,0.0,0.064955,0.240181,0.13142,0.016616,0.0,0.113293,0.312689,0.493958,1.060423,0.94864
+SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,ESTN%,,0.0,0.0,0.064955,0.240181,0.404834,0.29003,0.173716,0.386707,0.586103,0.767372,1.333837,1.222054
 SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Excess,Inv,0,0,43,159,87,11,0,75,207,327,702,628
+SKU_0003,DC_03,Medical Device for SKU_0003,Atlanta Distribution Center,DC,Excess,Inv,0,0,43,159,268,192,115,256,388,508,883,809
 ,,,,,,,,,,,,,,,,,,
-SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Start Inventory,Inv,690,542,457,390,534,606,513,689,589,481,367,288
+SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Start Inventory,Inv,690,542,457,390,534,606,513,689,589,481,653,574
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Total Forecast/Order,Demand,148,85,67,75,107,93,113,100,108,114,79,110
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Total Demand,Demand,148,85,67,75,107,93,113,100,108,114,79,110
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,219,179,0,289,0,0,0,0,0
-SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Total Supply,Supply,0,0,0,219,179,0,289,0,0,0,0,0
+SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Total Supply,Supply,0,0,0,219,179,0,289,0,0,286,0,0
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,End. Inventory,Inv,542,457,390,534,606,513,689,589,481,367,288,178
-SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Days of Coverage,Inv,25.6,37.6,40.7,49.8,39.6,38.6,42.7,41.2,31.2,22.5,25.5,11.3
+SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,End. Inventory,Inv,542,457,390,534,606,513,689,589,481,653,574,464
+SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Days of Coverage,Inv,25.6,37.6,40.7,49.8,39.6,38.6,42.7,41.2,31.2,40.1,50.9,29.5
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Target Safety Stock (in Units),Inv,391,391,391,391,391,391,391,391,391,391,391,391
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Cycle Stock (in Days),Inv,14,14,14,14,14,14,14,14,14,14,14,14
@@ -346,20 +346,20 @@ SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Ta
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Target Max Stock (in Units),Inv,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,MSTN Thresold,Inv,391,391,391,391,391,391,391,391,391,391,391,391
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,ESTN Thresold,Inv,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430,1430
-SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,MSTN%,,1.0,1.0,0.99,1.0,1.0,1.0,1.0,1.0,1.0,0.93,0.73,0.45
+SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,MSTN%,,1.0,1.0,0.99,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Shortage,Inv,0,0,1,0,0,0,0,0,0,24,103,213
+SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Shortage,Inv,0,0,1,0,0,0,0,0,0,0,0,0
 SKU_0003,DC_04,Medical Device for SKU_0003,Los Angeles Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Start Inventory,Inv,5,0,0,0,0,0,0,0,0,0,0,58
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Start Inventory,Inv,5,0,0,0,14,59,27,0,65,25,51,244
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Total Forecast/Order,Demand,37,30,52,22,54,32,33,27,40,42,42,38
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Start Backorder,Demand,0,32,62,114,73,127,159,192,121,161,135,0
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Total Demand,Demand,37,62,114,136,127,159,192,219,161,203,177,38
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Start Backorder,Demand,0,32,62,27,0,0,0,6,0,0,0,0
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Total Demand,Demand,37,62,114,49,54,32,33,33,40,42,42,38
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,63,0,0,0,98,0,68,235,0
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Total Supply,Supply,0,0,0,63,0,0,0,98,0,68,235,0
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,End. Backorder,Demand,32,62,114,73,127,159,192,121,161,135,0,0
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,End. Inventory,Inv,0,0,0,0,0,0,0,0,0,0,58,20
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Days of Coverage,Inv,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,9.7,3.7
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Total Supply,Supply,0,0,87,63,99,0,0,98,0,68,235,0
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,End. Backorder,Demand,32,62,27,0,0,0,6,0,0,0,0,0
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,End. Inventory,Inv,0,0,0,14,59,27,0,65,25,51,244,206
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Days of Coverage,Inv,0.0,0.0,0.0,4.5,7.6,5.9,0.0,16.9,4.4,8.5,40.7,37.9
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Target Safety Stock (in Units),Inv,148,148,148,148,148,148,148,148,148,148,148,148
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Cycle Stock (in Days),Inv,14,14,14,14,14,14,14,14,14,14,14,14
@@ -368,9 +368,9 @@ SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Targe
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Target Max Stock (in Units),Inv,335,335,335,335,335,335,335,335,335,335,335,335
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,MSTN Thresold,Inv,148,148,148,148,148,148,148,148,148,148,148,148
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,ESTN Thresold,Inv,335,335,335,335,335,335,335,335,335,335,335,335
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,MSTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.39,0.13
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,MSTN%,,0.0,0.0,0.0,0.09,0.39,0.18,0.0,0.43,0.16,0.34,1.0,1.0
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Shortage,Inv,148,148,148,148,148,148,148,148,148,148,90,128
+SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Shortage,Inv,180,210,175,134,89,121,154,83,123,97,0,0
 SKU_0003,DC_05,Medical Device for SKU_0003,New York Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
 SKU_0003,FAC_01,Medical Device for SKU_0003,BD Manufacturing Facility - New Jersey,Factory,Start Inventory,Inv,2253,3315,4177,5656,5378,8359,8285,7880,8996,8760,8004,8956
@@ -395,15 +395,15 @@ SKU_0003,FAC_01,Medical Device for SKU_0003,BD Manufacturing Facility - New Jers
 SKU_0003,FAC_01,Medical Device for SKU_0003,BD Manufacturing Facility - New Jersey,Factory,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0003,FAC_01,Medical Device for SKU_0003,BD Manufacturing Facility - New Jersey,Factory,Excess,Inv,0,0,1456,1178,4159,4085,3680,4796,4560,3804,4756,6022
 ,,,,,,,,,,,,,,,,,,
-SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Start Inventory,Inv,576,519,454,366,305,361,475,617,946,863,1011,950
+SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Start Inventory,Inv,576,687,713,839,952,1008,1122,1264,1593,1510,1658,1597
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Total Forecast/Order,Demand,57,65,88,61,66,95,66,68,83,55,61,79
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Total Demand,Demand,57,65,88,61,66,95,66,68,83,55,61,79
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,0,122,209,208,397,0,203,0,0
-SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Total Supply,Supply,0,0,0,0,122,209,208,397,0,203,0,0
+SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Total Supply,Supply,168,91,214,174,122,209,208,397,0,203,0,0
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,End. Inventory,Inv,519,454,366,305,361,475,617,946,863,1011,950,871
-SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Days of Coverage,Inv,63.7,48.9,29.1,35.0,38.3,35.0,65.4,97.4,72.8,128.7,109.0,77.2
+SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,End. Inventory,Inv,687,713,839,952,1008,1122,1264,1593,1510,1658,1597,1518
+SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Days of Coverage,Inv,84.4,76.8,66.7,109.2,106.9,82.7,134.1,164.0,127.3,211.0,183.3,134.5
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Target Safety Stock (in Units),Inv,303,303,303,303,303,303,303,303,303,303,303,303
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -413,19 +413,19 @@ SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Target
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,MSTN Thresold,Inv,303,303,303,303,303,303,303,303,303,303,303,303
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,ESTN Thresold,Inv,729,729,729,729,729,729,729,729,729,729,729,729
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.297668,0.183813,0.386831,0.303155,0.194787
+SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,ESTN%,,0.0,0.0,0.150892,0.305898,0.382716,0.539095,0.733882,1.185185,1.071331,1.274348,1.190672,1.082305
 SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,217,134,282,221,142
+SKU_0004,DC_01,Medical Device for SKU_0004,Chicago Distribution Center,DC,Excess,Inv,0,0,110,223,279,393,535,864,781,929,868,789
 ,,,,,,,,,,,,,,,,,,
-SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Start Inventory,Inv,1217,1107,1237,1585,1719,1625,1523,1445,1937,1870,2397,2257
+SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Start Inventory,Inv,1217,1374,1504,1852,1986,1892,1941,1863,2355,2288,2815,2675
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Total Forecast/Order,Demand,110,94,114,81,94,102,78,64,67,122,140,131
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Total Demand,Demand,110,94,114,81,94,102,78,64,67,122,140,131
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Dist. Receipt Planned,Supply,0,224,462,215,0,0,0,556,0,649,0,0
-SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Total Supply,Supply,0,224,462,215,0,0,0,556,0,649,0,0
+SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Total Supply,Supply,267,224,462,215,0,151,0,556,0,649,0,158
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,End. Inventory,Inv,1107,1237,1585,1719,1625,1523,1445,1937,1870,2397,2257,2126
-SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Days of Coverage,Inv,70.4,92.1,97.3,148.6,121.0,104.5,129.7,211.9,195.4,137.5,112.8,113.6
+SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,End. Inventory,Inv,1374,1504,1852,1986,1892,1941,1863,2355,2288,2815,2675,2702
+SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Days of Coverage,Inv,87.4,112.0,113.7,171.6,140.9,133.2,167.2,257.6,239.0,161.5,133.8,144.4
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Target Safety Stock (in Units),Inv,379,379,379,379,379,379,379,379,379,379,379,379
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -435,19 +435,19 @@ SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Target 
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,MSTN Thresold,Inv,379,379,379,379,379,379,379,379,379,379,379,379
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,ESTN Thresold,Inv,1017,1017,1017,1017,1017,1017,1017,1017,1017,1017,1017,1017
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,ESTN%,,0.088496,0.216323,0.558505,0.690265,0.597837,0.497542,0.420846,0.904621,0.838741,1.356932,1.219272,1.090462
+SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,ESTN%,,0.351032,0.478859,0.821042,0.952802,0.860374,0.908555,0.831858,1.315634,1.249754,1.767945,1.630285,1.656834
 SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Excess,Inv,90,220,568,702,608,506,428,920,853,1380,1240,1109
+SKU_0004,DC_02,Medical Device for SKU_0004,Dallas Distribution Center,DC,Excess,Inv,357,487,835,969,875,924,846,1338,1271,1798,1658,1685
 ,,,,,,,,,,,,,,,,,,
-SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Start Inventory,Inv,419,874,808,743,660,580,537,468,398,338,273,185
+SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Start Inventory,Inv,419,874,808,839,756,676,633,564,619,559,684,596
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Total Forecast/Order,Demand,70,66,65,83,80,43,69,70,60,65,88,82
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Total Demand,Demand,70,66,65,83,80,43,69,70,60,65,88,82
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Dist. Receipt Planned,Supply,525,0,0,0,0,0,0,0,0,0,0,505
-SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Total Supply,Supply,525,0,0,0,0,0,0,0,0,0,0,505
+SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Total Supply,Supply,525,0,96,0,0,0,0,125,0,190,0,505
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,End. Inventory,Inv,874,808,743,660,580,537,468,398,338,273,185,608
-SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Days of Coverage,Inv,87.4,85.7,80.0,55.7,50.8,87.4,47.5,39.8,39.4,29.4,14.7,51.9
+SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,End. Inventory,Inv,874,808,839,756,676,633,564,619,559,684,596,1019
+SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Days of Coverage,Inv,87.4,85.7,90.4,63.8,59.2,103.0,57.2,61.9,65.2,73.7,47.4,87.0
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Target Safety Stock (in Units),Inv,277,277,277,277,277,277,277,277,277,277,277,277
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Cycle Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
@@ -456,20 +456,20 @@ SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Target
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Target Max Stock (in Units),Inv,807,807,807,807,807,807,807,807,807,807,807,807
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,MSTN Thresold,Inv,277,277,277,277,277,277,277,277,277,277,277,277
 SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,ESTN Thresold,Inv,807,807,807,807,807,807,807,807,807,807,807,807
-SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.98,0.66,1.0
-SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,ESTN%,,0.083024,0.001239,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,4,92,0
-SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Excess,Inv,67,1,0,0,0,0,0,0,0,0,0,0
+SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,ESTN%,,0.083024,0.001239,0.039653,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.262701
+SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
+SKU_0004,DC_03,Medical Device for SKU_0004,Atlanta Distribution Center,DC,Excess,Inv,67,1,32,0,0,0,0,0,0,0,0,212
 ,,,,,,,,,,,,,,,,,,
-SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Start Inventory,Inv,403,355,305,258,322,385,331,415,347,285,222,173
+SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Start Inventory,Inv,403,355,305,258,322,385,331,415,491,429,366,317
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Total Forecast/Order,Demand,48,50,47,56,51,54,43,68,62,63,49,44
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Total Demand,Demand,48,50,47,56,51,54,43,68,62,63,49,44
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,120,114,0,127,0,0,0,0,88
-SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Total Supply,Supply,0,0,0,120,114,0,127,0,0,0,0,88
+SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Total Supply,Supply,0,0,0,120,114,0,127,144,0,0,0,88
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,End. Inventory,Inv,355,305,258,322,385,331,415,347,285,222,173,217
-SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Days of Coverage,Inv,51.8,42.7,38.4,40.2,52.8,42.9,67.6,35.7,32.2,24.7,24.7,34.5
+SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,End. Inventory,Inv,355,305,258,322,385,331,415,491,429,366,317,361
+SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Days of Coverage,Inv,51.8,42.7,38.4,40.2,52.8,42.9,67.6,50.5,48.4,40.7,45.3,57.4
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Target Safety Stock (in Units),Inv,206,206,206,206,206,206,206,206,206,206,206,206
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Cycle Stock (in Days),Inv,14,14,14,14,14,14,14,14,14,14,14,14
@@ -478,20 +478,20 @@ SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Ta
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Target Max Stock (in Units),Inv,506,506,506,506,506,506,506,506,506,506,506,506
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,MSTN Thresold,Inv,206,206,206,206,206,206,206,206,206,206,206,206
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,ESTN Thresold,Inv,506,506,506,506,506,506,506,506,506,506,506,506
-SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.83,1.0
+SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,33,0
+SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0004,DC_04,Medical Device for SKU_0004,Los Angeles Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Start Inventory,Inv,68,35,2,0,0,0,0,0,83,40,101,78
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Start Inventory,Inv,68,127,94,56,6,0,0,0,175,132,193,170
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Total Forecast/Order,Demand,33,33,38,50,39,50,45,40,43,38,23,38
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Start Backorder,Demand,0,0,0,36,86,125,175,129,0,0,0,0
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Total Demand,Demand,33,33,38,86,125,175,220,169,43,38,23,38
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,33,83,37,0,0,0,0
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Total Demand,Demand,33,33,38,50,39,83,128,77,43,38,23,38
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Dist. Receipt Planned,Supply,0,0,0,0,0,0,91,252,0,99,0,0
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Total Supply,Supply,0,0,0,0,0,0,91,252,0,99,0,0
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,End. Backorder,Demand,0,0,36,86,125,175,129,0,0,0,0,0
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,End. Inventory,Inv,35,2,0,0,0,0,0,83,40,101,78,40
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Days of Coverage,Inv,7.4,0.4,0.0,0.0,0.0,0.0,0.0,14.5,6.5,18.6,23.7,7.4
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Total Supply,Supply,92,0,0,0,0,0,91,252,0,99,0,0
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,End. Backorder,Demand,0,0,0,0,33,83,37,0,0,0,0,0
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,End. Inventory,Inv,127,94,56,6,0,0,0,175,132,193,170,132
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Days of Coverage,Inv,26.9,19.9,10.3,0.8,0.0,0.0,0.0,30.6,21.5,35.6,51.7,24.3
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Target Safety Stock (in Units),Inv,164,164,164,164,164,164,164,164,164,164,164,164
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -500,9 +500,9 @@ SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Targe
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Target Max Stock (in Units),Inv,555,555,555,555,555,555,555,555,555,555,555,555
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,MSTN Thresold,Inv,164,164,164,164,164,164,164,164,164,164,164,164
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,ESTN Thresold,Inv,555,555,555,555,555,555,555,555,555,555,555,555
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,MSTN%,,0.21,0.01,0.0,0.0,0.0,0.0,0.0,0.5,0.24,0.61,0.47,0.24
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,MSTN%,,0.77,0.57,0.34,0.03,0.0,0.0,0.0,1.0,0.8,1.0,1.0,0.8
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Shortage,Inv,129,162,164,164,164,164,164,81,124,63,86,124
+SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Shortage,Inv,37,70,108,158,197,247,201,0,32,0,0,32
 SKU_0004,DC_05,Medical Device for SKU_0004,New York Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
 SKU_0004,FAC_01,Medical Device for SKU_0004,BD Manufacturing Facility - New Jersey,Factory,Start Inventory,Inv,2683,3667,3205,3926,4415,5169,6982,8930,8930,7979,8636,9363
@@ -549,15 +549,15 @@ SKU_0005,DC_01,Medical Device for SKU_0005,Chicago Distribution Center,DC,ESTN%,
 SKU_0005,DC_01,Medical Device for SKU_0005,Chicago Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0005,DC_01,Medical Device for SKU_0005,Chicago Distribution Center,DC,Excess,Inv,0,0,40,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
-SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Start Inventory,Inv,817,738,888,793,717,619,655,821,723,621,697,580
+SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Start Inventory,Inv,817,738,888,793,954,963,999,1165,1067,1174,1250,1352
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Total Forecast/Order,Demand,79,83,95,76,98,105,69,98,102,70,117,94
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Total Demand,Demand,79,83,95,76,98,105,69,98,102,70,117,94
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Dist. Receipt Planned,Supply,0,233,0,0,0,141,235,0,0,146,0,360
-SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Total Supply,Supply,0,233,0,0,0,141,235,0,0,146,0,360
+SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Total Supply,Supply,0,233,0,237,107,141,235,0,209,146,219,360
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,End. Inventory,Inv,738,888,793,717,619,655,821,723,621,697,580,846
-SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Days of Coverage,Inv,65.4,74.9,58.4,66.0,44.2,43.7,83.3,51.6,42.6,69.7,34.7,63.0
+SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,End. Inventory,Inv,738,888,793,954,963,999,1165,1067,1174,1250,1352,1618
+SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Days of Coverage,Inv,65.4,74.9,58.4,87.9,68.8,66.6,118.2,76.2,80.6,125.0,80.9,120.5
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Target Safety Stock (in Units),Inv,319,319,319,319,319,319,319,319,319,319,319,319
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Cycle Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
@@ -567,9 +567,9 @@ SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Target 
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,MSTN Thresold,Inv,319,319,319,319,319,319,319,319,319,319,319,319
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,ESTN Thresold,Inv,714,714,714,714,714,714,714,714,714,714,714,714
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,ESTN%,,0.033613,0.243697,0.110644,0.004202,0.0,0.0,0.14986,0.012605,0.0,0.0,0.0,0.184874
+SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,ESTN%,,0.033613,0.243697,0.110644,0.336134,0.348739,0.39916,0.631653,0.494398,0.644258,0.7507,0.893557,1.266106
 SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Excess,Inv,24,174,79,3,0,0,107,9,0,0,0,132
+SKU_0005,DC_02,Medical Device for SKU_0005,Dallas Distribution Center,DC,Excess,Inv,24,174,79,240,249,285,451,353,460,536,638,904
 ,,,,,,,,,,,,,,,,,,
 SKU_0005,DC_03,Medical Device for SKU_0005,Atlanta Distribution Center,DC,Start Inventory,Inv,787,688,787,719,811,727,629,544,1139,1034,919,805
 SKU_0005,DC_03,Medical Device for SKU_0005,Atlanta Distribution Center,DC,Total Forecast/Order,Demand,99,100,68,80,84,98,85,113,105,115,114,116
@@ -593,15 +593,15 @@ SKU_0005,DC_03,Medical Device for SKU_0005,Atlanta Distribution Center,DC,ESTN%,
 SKU_0005,DC_03,Medical Device for SKU_0005,Atlanta Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0005,DC_03,Medical Device for SKU_0005,Atlanta Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
-SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Start Inventory,Inv,1499,2132,2311,2409,2277,2201,2081,2652,2546,3170,3310,3475
+SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Start Inventory,Inv,1499,2132,2311,2409,2277,2201,2346,2917,3113,3737,3877,4042
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Total Forecast/Order,Demand,101,108,105,132,76,120,116,106,95,109,130,73
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Total Demand,Demand,101,108,105,132,76,120,116,106,95,109,130,73
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Dist. Receipt Planned,Supply,734,287,203,0,0,0,687,0,719,249,295,0
-SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Total Supply,Supply,734,287,203,0,0,0,687,0,719,249,295,0
+SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Total Supply,Supply,734,287,203,0,0,265,687,302,719,249,295,0
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,End. Inventory,Inv,2132,2311,2409,2277,2201,2081,2652,2546,3170,3310,3475,3402
-SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Days of Coverage,Inv,147.8,149.8,160.6,120.8,202.7,121.4,160.0,168.1,233.6,212.6,187.1,326.2
+SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,End. Inventory,Inv,2132,2311,2409,2277,2201,2346,2917,3113,3737,3877,4042,3969
+SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Days of Coverage,Inv,147.8,149.8,160.6,120.8,202.7,136.8,176.0,205.6,275.4,249.0,217.6,380.6
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Target Safety Stock (in Units),Inv,421,421,421,421,421,421,421,421,421,421,421,421
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Cycle Stock (in Days),Inv,21,21,21,21,21,21,21,21,21,21,21,21
@@ -611,19 +611,19 @@ SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Ta
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,MSTN Thresold,Inv,421,421,421,421,421,421,421,421,421,421,421,421
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,ESTN Thresold,Inv,1553,1553,1553,1553,1553,1553,1553,1553,1553,1553,1553,1553
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,ESTN%,,0.372827,0.488088,0.551191,0.466194,0.417257,0.339987,0.707663,0.639408,1.041211,1.131359,1.237605,1.190599
+SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,ESTN%,,0.372827,0.488088,0.551191,0.466194,0.417257,0.510625,0.8783,1.004507,1.40631,1.496458,1.602704,1.555699
 SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Excess,Inv,579,758,856,724,648,528,1099,993,1617,1757,1922,1849
+SKU_0005,DC_04,Medical Device for SKU_0005,Los Angeles Distribution Center,DC,Excess,Inv,579,758,856,724,648,793,1364,1560,2184,2324,2489,2416
 ,,,,,,,,,,,,,,,,,,
-SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Start Inventory,Inv,398,327,720,628,531,444,372,296,234,286,408,313
+SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Start Inventory,Inv,398,411,804,953,856,862,790,714,652,704,826,731
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Total Forecast/Order,Demand,71,86,92,97,87,72,76,62,94,77,95,74
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Start Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Total Demand,Demand,71,86,92,97,87,72,76,62,94,77,95,74
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Dist. Receipt Planned,Supply,0,479,0,0,0,0,0,0,146,199,0,225
-SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Total Supply,Supply,0,479,0,0,0,0,0,0,146,199,0,225
+SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Total Supply,Supply,84,479,241,0,93,0,0,0,146,199,0,225
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,End. Backorder,Demand,0,0,0,0,0,0,0,0,0,0,0,0
-SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,End. Inventory,Inv,327,720,628,531,444,372,296,234,286,408,313,464
-SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Days of Coverage,Inv,32.2,58.6,47.8,38.3,35.7,36.2,27.3,26.4,21.3,37.1,23.1,43.9
+SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,End. Inventory,Inv,411,804,953,856,862,790,714,652,704,826,731,882
+SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Days of Coverage,Inv,40.5,65.4,72.5,61.8,69.4,76.8,65.8,73.6,52.4,75.1,53.9,83.4
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Target Safety Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Target Safety Stock (in Units),Inv,322,322,322,322,322,322,322,322,322,322,322,322
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Cycle Stock (in Days),Inv,28,28,28,28,28,28,28,28,28,28,28,28
@@ -632,9 +632,9 @@ SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Targe
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Target Max Stock (in Units),Inv,1062,1062,1062,1062,1062,1062,1062,1062,1062,1062,1062,1062
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,MSTN Thresold,Inv,322,322,322,322,322,322,322,322,322,322,322,322
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,ESTN Thresold,Inv,1062,1062,1062,1062,1062,1062,1062,1062,1062,1062,1062,1062
-SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,0.91,0.72,0.88,1.0,0.97,1.0
+SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,MSTN%,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,ESTN%,,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,26,88,36,0,9,0
+SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Shortage,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 SKU_0005,DC_05,Medical Device for SKU_0005,New York Distribution Center,DC,Excess,Inv,0,0,0,0,0,0,0,0,0,0,0,0
 ,,,,,,,,,,,,,,,,,,
 SKU_0005,FAC_01,Medical Device for SKU_0005,BD Manufacturing Facility - New Jersey,Factory,Start Inventory,Inv,3779,3685,5639,6657,7468,8675,8645,8916,8051,7354,7567,6623

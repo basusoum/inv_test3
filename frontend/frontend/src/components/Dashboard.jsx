@@ -4,8 +4,8 @@ import { LineChart, Line, BarChart, Bar, ComposedChart, Area, XAxis, YAxis, Tool
 import { BarChart3 } from 'lucide-react'
 import clsx from 'clsx'
 
-const C = { demand: '#c07a6b', supply: '#7a9e7e', inventory: '#c8a669', shortage: '#e07461', excess: '#d4a04a', ss: '#e07461', ms: '#d4a04a', P1: '#e07461', P2: '#d4a04a', P3: '#8b95a5', sku: '#c8a669', site: '#8b95a5' }
-const KPI = { zinc: { text: 'text-zinc-400', border: '#52525b' }, coral: { text: 'text-coral', border: '#e07461' }, amber: { text: 'text-[#d4a04a]', border: '#d4a04a' }, steel: { text: 'text-steel', border: '#8b95a5' }, gold: { text: 'text-gold', border: '#c8a669' }, sage: { text: 'text-sage', border: '#7a9e7e' } }
+const C = { demand: '#c07a6b', supply: '#7a9e7e', inventory: '#c8a669', shortage: '#e07461', excess: '#F97316', ss: '#e07461', ms: '#F97316', P1: '#e07461', P2: '#F97316', P3: '#8b95a5', sku: '#c8a669', site: '#8b95a5' }
+const KPI = { zinc: { text: 'text-slate-600', border: '#52525b' }, coral: { text: 'text-red-500', border: '#e07461' }, amber: { text: 'text-orange-500', border: '#F97316' }, steel: { text: 'text-slate-500', border: '#8b95a5' }, gold: { text: 'text-blue-600', border: '#c8a669' }, sage: { text: 'text-green-600', border: '#7a9e7e' } }
 
 function signalType(v) {
   const text = String(v || '')
@@ -15,7 +15,7 @@ function signalType(v) {
 }
 
 function heatStyle(rate) {
-  if (!rate) return { background: '#252320', borderColor: 'rgba(255, 255, 255, 0.06)', color: '#71717a' }
+  if (!rate) return { background: '#FFFFFF', borderColor: 'rgba(255, 255, 255, 0.06)', color: '#71717a' }
   if (rate >= 0.5) return { background: `rgba(224,116,97,${0.18 + rate * 0.48})`, borderColor: 'rgba(224,116,97,0.45)', color: '#fff7f5' }
   if (rate >= 0.25) return { background: `rgba(212,160,74,${0.16 + rate * 0.4})`, borderColor: 'rgba(212,160,74,0.4)', color: '#fff8eb' }
   return { background: `rgba(122,158,126,${0.12 + rate * 0.45})`, borderColor: 'rgba(122,158,126,0.36)', color: '#f4fff5' }
@@ -25,9 +25,9 @@ function KpiCard({ label, value, sub, color, className }) {
   const c = KPI[color] || KPI.zinc
   return (
     <div className={clsx('kpi-card', className)} style={{ borderLeft: `2px solid ${c.border}` }}>
-      <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-zinc-400">{label}</p>
+      <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-600">{label}</p>
       <p className={clsx('text-[28px] font-extrabold font-mono leading-none tracking-tight mt-2', c.text)}>{value}</p>
-      {sub && <p className="text-[10px] text-zinc-500 font-mono mt-1">{sub}</p>}
+      {sub && <p className="text-[10px] text-slate-500 font-mono mt-1">{sub}</p>}
     </div>
   )
 }
@@ -35,7 +35,7 @@ function KpiCard({ label, value, sub, color, className }) {
 function ChartCard({ title, children, className }) {
   return (
     <div className={clsx('glass p-5', className)}>
-      <h3 className="text-[11px] font-bold text-zinc-300 mb-4 tracking-[0.12em] uppercase">{title}</h3>
+      <h3 className="text-[11px] font-bold text-slate-700 mb-4 tracking-[0.12em] uppercase">{title}</h3>
       {children}
     </div>
   )
@@ -44,13 +44,13 @@ function ChartCard({ title, children, className }) {
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null
   return (
-    <div className="bg-surface-800/95 backdrop-blur-xl border border-zinc-700/50 rounded-xl p-3 shadow-2xl">
-      <p className="text-xs font-semibold text-zinc-200 mb-1.5">{label}</p>
+    <div className="bg-surface-800/95 backdrop-blur-xl border border-slate-200 rounded-xl p-3 shadow-2xl">
+      <p className="text-xs font-semibold text-slate-800 mb-1.5">{label}</p>
       {payload.map((entry, i) => (
         <div key={i} className="flex items-center gap-2 text-[11px]">
           <div className="w-2 h-2 rounded-full" style={{ background: entry.color }} />
-          <span className="text-zinc-400">{entry.name}:</span>
-          <span className="font-semibold text-zinc-200">{Number(entry.value).toLocaleString()}</span>
+          <span className="text-slate-600">{entry.name}:</span>
+          <span className="font-semibold text-slate-800">{Number(entry.value).toLocaleString()}</span>
         </div>
       ))}
     </div>
@@ -170,10 +170,10 @@ export default function Dashboard({ data, derived }) {
   return (
     <div className="flex-1 min-h-0 overflow-y-auto">
       <div className="flex items-center gap-3 mb-6 stagger stagger-1">
-        <BarChart3 className="w-5 h-5 text-gold flex-shrink-0" />
+        <BarChart3 className="w-5 h-5 text-blue-600 flex-shrink-0" />
         <div>
           <h2 className="text-2xl font-bold tracking-tight font-display">Analytics Dashboard</h2>
-          <p className="text-xs text-zinc-400 mt-0.5 font-mono">Inventory trends · demand patterns · alert intelligence</p>
+          <p className="text-xs text-slate-600 mt-0.5 font-mono">Inventory trends · demand patterns · alert intelligence</p>
         </div>
       </div>
 
@@ -183,12 +183,19 @@ export default function Dashboard({ data, derived }) {
         <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)} className="select-dark"><option value="all">All Priorities</option><option value="P1">P1 Critical</option><option value="P2">P2 At-Risk</option><option value="P3">P3 Potential</option></select>
         <select value={signalFilter} onChange={(e) => setSignalFilter(e.target.value)} className="select-dark"><option value="all">All Types</option><option value="MSTN">MSTN</option><option value="ESTN">ESTN</option></select>
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px] font-mono text-zinc-300">Wk From</span>
+          <span className="text-[10px] font-mono text-slate-700">Wk From</span>
           <select value={weekFrom} onChange={(e) => setWeekFrom(Number(e.target.value))} className="select-dark">{allWeeks.map((w) => <option key={w} value={w}>{w}</option>)}</select>
-          <span className="text-[10px] font-mono text-zinc-300">To</span>
+          <span className="text-[10px] font-mono text-slate-700">To</span>
           <select value={weekTo} onChange={(e) => setWeekTo(Number(e.target.value))} className="select-dark">{allWeeks.map((w) => <option key={w} value={w}>{w}</option>)}</select>
         </div>
-        {(selectedSku !== 'all' || selectedSite !== 'all' || priorityFilter !== 'all' || signalFilter !== 'all' || weekFrom > minWeek || weekTo < maxWeek) && <button onClick={() => { setSelectedSku('all'); setSelectedSite('all'); setPriorityFilter('all'); setSignalFilter('all'); setWeekFrom(minWeek); setWeekTo(maxWeek) }} className="text-xs text-zinc-500 hover:text-zinc-300 underline underline-offset-2 transition-colors">Reset</button>}
+        {(selectedSku !== 'all' || selectedSite !== 'all' || priorityFilter !== 'all' || signalFilter !== 'all' || weekFrom > minWeek || weekTo < maxWeek) && (
+          <button 
+            onClick={() => { setSelectedSku('all'); setSelectedSite('all'); setPriorityFilter('all'); setSignalFilter('all'); setWeekFrom(minWeek); setWeekTo(maxWeek) }} 
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-500 bg-red-50 border border-red-200 hover:bg-red-100/50 transition-colors ml-1"
+          >
+            Clear Filters
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
@@ -207,44 +214,44 @@ export default function Dashboard({ data, derived }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <ChartCard title="Shortage & Excess by Week (Units)" className="lg:col-span-2"><ResponsiveContainer width="100%" height={260}><BarChart data={m.weeklyData} barGap={2}><XAxis dataKey="week" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={{ stroke: '#1e293b' }} /><YAxis tick={{ fill: '#64748b', fontSize: 11 }} axisLine={{ stroke: '#1e293b' }} /><Tooltip content={<CustomTooltip />} /><Legend iconType="circle" iconSize={8} /><Bar dataKey="shortage" name="Shortage Units" fill={C.shortage} radius={[4, 4, 0, 0]} maxBarSize={32} /><Bar dataKey="excess" name="Excess Units" fill={C.excess} radius={[4, 4, 0, 0]} maxBarSize={32} /></BarChart></ResponsiveContainer></ChartCard>
-        <ChartCard title="Alert Distribution">{m.pieData.length > 0 ? <div className="flex flex-col items-center"><ResponsiveContainer width="100%" height={180}><PieChart><Pie data={m.pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={3} dataKey="value" strokeWidth={0}>{m.pieData.map((entry, i) => <Cell key={i} fill={entry.fill} />)}</Pie><Tooltip content={<CustomTooltip />} /></PieChart></ResponsiveContainer><div className="flex flex-col gap-2 w-full mt-2">{m.pieData.map((d, i) => <div key={i} className="flex items-center justify-between px-2"><div className="flex items-center gap-2"><div className="w-2.5 h-2.5 rounded-full" style={{ background: d.fill }} /><span className="text-[11px] text-zinc-400">{d.name}</span></div><span className="text-[11px] font-semibold text-zinc-300">{d.value}</span></div>)}</div></div> : <div className="h-[200px] flex items-center justify-center text-sm text-zinc-600">No alerts for current selection</div>}</ChartCard>
+        <ChartCard title="Alert Distribution">{m.pieData.length > 0 ? <div className="flex flex-col items-center"><ResponsiveContainer width="100%" height={180}><PieChart><Pie data={m.pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={3} dataKey="value" strokeWidth={0}>{m.pieData.map((entry, i) => <Cell key={i} fill={entry.fill} />)}</Pie><Tooltip content={<CustomTooltip />} /></PieChart></ResponsiveContainer><div className="flex flex-col gap-2 w-full mt-2">{m.pieData.map((d, i) => <div key={i} className="flex items-center justify-between px-2"><div className="flex items-center gap-2"><div className="w-2.5 h-2.5 rounded-full" style={{ background: d.fill }} /><span className="text-[11px] text-slate-600">{d.name}</span></div><span className="text-[11px] font-semibold text-slate-700">{d.value}</span></div>)}</div></div> : <div className="h-[200px] flex items-center justify-center text-sm text-slate-500">No alerts for current selection</div>}</ChartCard>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
-        <ChartCard title="Top SKUs - Shortage Units">{m.skuShortageTop.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.skuShortageTop} layout="vertical" margin={{ left: 0, right: 12 }}><XAxis type="number" tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} /><YAxis type="category" dataKey="sku" tick={{ fill: '#a1a1aa', fontSize: 10 }} axisLine={false} tickLine={false} width={72} /><Tooltip content={<CustomTooltip />} /><Bar dataKey="Shortage" name="Shortage Units" radius={[0, 4, 4, 0]} maxBarSize={18}>{m.skuShortageTop.map((_, i) => <Cell key={i} fill={i === 0 ? C.shortage : `${C.shortage}${Math.round(255 * (1 - i * 0.08)).toString(16).padStart(2, '0')}`} />)}</Bar></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-zinc-600">No shortage data</div>}</ChartCard>
-        <ChartCard title="Top SKUs - Excess Units">{m.skuExcessTop.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.skuExcessTop} layout="vertical" margin={{ left: 0, right: 12 }}><XAxis type="number" tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} /><YAxis type="category" dataKey="sku" tick={{ fill: '#a1a1aa', fontSize: 10 }} axisLine={false} tickLine={false} width={72} /><Tooltip content={<CustomTooltip />} /><Bar dataKey="Excess" name="Excess Units" radius={[0, 4, 4, 0]} maxBarSize={18}>{m.skuExcessTop.map((_, i) => <Cell key={i} fill={i === 0 ? C.excess : `${C.excess}${Math.round(255 * (1 - i * 0.08)).toString(16).padStart(2, '0')}`} />)}</Bar></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-zinc-600">No excess data</div>}</ChartCard>
-        <ChartCard title="Site Priority Breakdown">{m.siteBreakdown.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.siteBreakdown} margin={{ left: 0, right: 8 }}><XAxis dataKey="site" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={{ stroke: '#27272a' }} tickLine={false} /><YAxis tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} /><Tooltip content={<CustomTooltip />} /><Legend iconType="circle" iconSize={7} /><Bar dataKey="P1" name="P1 Critical" stackId="a" fill={C.P1} maxBarSize={28} /><Bar dataKey="P2" name="P2 At-Risk" stackId="a" fill={C.P2} maxBarSize={28} /><Bar dataKey="P3" name="P3 Potential" stackId="a" fill={C.P3} maxBarSize={28} radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-zinc-600">No site data</div>}</ChartCard>
+        <ChartCard title="Top SKUs - Shortage Units">{m.skuShortageTop.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.skuShortageTop} layout="vertical" margin={{ left: 0, right: 12 }}><XAxis type="number" tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} /><YAxis type="category" dataKey="sku" tick={{ fill: '#a1a1aa', fontSize: 10 }} axisLine={false} tickLine={false} width={72} /><Tooltip content={<CustomTooltip />} /><Bar dataKey="Shortage" name="Shortage Units" radius={[0, 4, 4, 0]} maxBarSize={18}>{m.skuShortageTop.map((_, i) => <Cell key={i} fill={i === 0 ? C.shortage : `${C.shortage}${Math.round(255 * (1 - i * 0.08)).toString(16).padStart(2, '0')}`} />)}</Bar></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-slate-500">No shortage data</div>}</ChartCard>
+        <ChartCard title="Top SKUs - Excess Units">{m.skuExcessTop.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.skuExcessTop} layout="vertical" margin={{ left: 0, right: 12 }}><XAxis type="number" tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} /><YAxis type="category" dataKey="sku" tick={{ fill: '#a1a1aa', fontSize: 10 }} axisLine={false} tickLine={false} width={72} /><Tooltip content={<CustomTooltip />} /><Bar dataKey="Excess" name="Excess Units" radius={[0, 4, 4, 0]} maxBarSize={18}>{m.skuExcessTop.map((_, i) => <Cell key={i} fill={i === 0 ? C.excess : `${C.excess}${Math.round(255 * (1 - i * 0.08)).toString(16).padStart(2, '0')}`} />)}</Bar></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-slate-500">No excess data</div>}</ChartCard>
+        <ChartCard title="Site Priority Breakdown">{m.siteBreakdown.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.siteBreakdown} margin={{ left: 0, right: 8 }}><XAxis dataKey="site" tick={{ fill: '#71717a', fontSize: 10 }} axisLine={{ stroke: '#27272a' }} tickLine={false} /><YAxis tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} /><Tooltip content={<CustomTooltip />} /><Legend iconType="circle" iconSize={7} /><Bar dataKey="P1" name="P1 Critical" stackId="a" fill={C.P1} maxBarSize={28} /><Bar dataKey="P2" name="P2 At-Risk" stackId="a" fill={C.P2} maxBarSize={28} /><Bar dataKey="P3" name="P3 Potential" stackId="a" fill={C.P3} maxBarSize={28} radius={[4, 4, 0, 0]} /></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-slate-500">No site data</div>}</ChartCard>
       </div>
 
       <div className="mt-6 mb-4">
-        <h3 className="text-sm font-semibold text-white">Alert Concentration</h3>
-        <p className="text-[11px] text-zinc-400 font-mono mt-1">Matrix shows repeated alert weeks for each SKU-site pair over the visible week window.</p>
+        <h3 className="text-sm font-semibold text-slate-900">Alert Concentration</h3>
+        <p className="text-[11px] text-slate-600 font-mono mt-1">Matrix shows repeated alert weeks for each SKU-site pair over the visible week window.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <ChartCard title="Top SKUs - Alert Occurrences">{m.riskSkuTop.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.riskSkuTop} layout="vertical" margin={{ left: 0, right: 12 }}><XAxis type="number" tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} allowDecimals={false} /><YAxis type="category" dataKey="sku" tick={{ fill: '#a1a1aa', fontSize: 10 }} axisLine={false} tickLine={false} width={84} /><Tooltip content={<CustomTooltip />} /><Bar dataKey="count" name="Alert Occurrences" radius={[0, 4, 4, 0]} fill={C.sku} maxBarSize={18} /></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-zinc-600">No alert occurrence data</div>}</ChartCard>
-        <ChartCard title="Top Sites - Alert Occurrences">{m.riskSiteTop.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.riskSiteTop} layout="vertical" margin={{ left: 0, right: 12 }}><XAxis type="number" tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} allowDecimals={false} /><YAxis type="category" dataKey="site" tick={{ fill: '#a1a1aa', fontSize: 10 }} axisLine={false} tickLine={false} width={84} /><Tooltip content={<CustomTooltip />} /><Bar dataKey="count" name="Alert Occurrences" radius={[0, 4, 4, 0]} fill={C.site} maxBarSize={18} /></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-zinc-600">No alert occurrence data</div>}</ChartCard>
+        <ChartCard title="Top SKUs - Alert Occurrences">{m.riskSkuTop.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.riskSkuTop} layout="vertical" margin={{ left: 0, right: 12 }}><XAxis type="number" tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} allowDecimals={false} /><YAxis type="category" dataKey="sku" tick={{ fill: '#a1a1aa', fontSize: 10 }} axisLine={false} tickLine={false} width={84} /><Tooltip content={<CustomTooltip />} /><Bar dataKey="count" name="Alert Occurrences" radius={[0, 4, 4, 0]} fill={C.sku} maxBarSize={18} /></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-slate-500">No alert occurrence data</div>}</ChartCard>
+        <ChartCard title="Top Sites - Alert Occurrences">{m.riskSiteTop.length > 0 ? <ResponsiveContainer width="100%" height={260}><BarChart data={m.riskSiteTop} layout="vertical" margin={{ left: 0, right: 12 }}><XAxis type="number" tick={{ fill: '#52525b', fontSize: 10 }} axisLine={false} tickLine={false} allowDecimals={false} /><YAxis type="category" dataKey="site" tick={{ fill: '#a1a1aa', fontSize: 10 }} axisLine={false} tickLine={false} width={84} /><Tooltip content={<CustomTooltip />} /><Bar dataKey="count" name="Alert Occurrences" radius={[0, 4, 4, 0]} fill={C.site} maxBarSize={18} /></BarChart></ResponsiveContainer> : <div className="h-[260px] flex items-center justify-center text-sm text-slate-500">No alert occurrence data</div>}</ChartCard>
       </div>
 
       <div className="mt-4">
         <ChartCard title="SKU x Site Alert Rate Matrix">
           <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-            <div className="text-[11px] font-mono text-zinc-400">{m.riskAlerts.toLocaleString()} alert occurrences in scope · denominator {m.matrixWeeks || 0} visible weeks</div>
-            <div className="flex items-center gap-3 text-[10px] font-mono text-zinc-400"><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-sage/60" /> low</span><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#d4a04a]/70" /> medium</span><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-coral/70" /> high</span></div>
+            <div className="text-[11px] font-mono text-slate-600">{m.riskAlerts.toLocaleString()} alert occurrences in scope · denominator {m.matrixWeeks || 0} visible weeks</div>
+            <div className="flex items-center gap-3 text-[10px] font-mono text-slate-600"><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-sage/60" /> low</span><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-orange-500/70" /> medium</span><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-coral/70" /> high</span></div>
           </div>
           {m.matrixRows.length > 0 && m.matrixSites.length > 0 ? (
             <div className="overflow-auto">
               <table className="w-full min-w-[760px] border-separate border-spacing-1">
                 <thead>
                   <tr>
-                    <th className="sticky left-0 z-10 bg-[#252320] text-left px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-300 min-w-[120px]">SKU</th>
-                    {m.matrixSites.map((site) => <th key={site} className="px-2 py-2 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-300 min-w-[96px]">{site}</th>)}
+                    <th className="sticky left-0 z-10 bg-white text-left px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-700 min-w-[120px]">SKU</th>
+                    {m.matrixSites.map((site) => <th key={site} className="px-2 py-2 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-slate-700 min-w-[96px]">{site}</th>)}
                   </tr>
                 </thead>
                 <tbody>
                   {m.matrixRows.map((row) => (
                     <tr key={row.sku}>
-                      <th className="sticky left-0 z-10 bg-[#252320] px-3 py-2 text-left align-top"><div className="text-[11px] font-semibold text-zinc-200">{row.sku}</div><div className="text-[10px] font-mono text-zinc-400">{row.total} alerts</div></th>
+                      <th className="sticky left-0 z-10 bg-white px-3 py-2 text-left align-top"><div className="text-[11px] font-semibold text-slate-800">{row.sku}</div><div className="text-[10px] font-mono text-slate-600">{row.total} alerts</div></th>
                       {row.cells.map((cell) => {
                         const style = heatStyle(cell.rate)
                         return (
@@ -261,7 +268,7 @@ export default function Dashboard({ data, derived }) {
                 </tbody>
               </table>
             </div>
-          ) : <div className="h-[220px] flex items-center justify-center text-sm text-zinc-600">No alert concentration data for the current filters</div>}
+          ) : <div className="h-[220px] flex items-center justify-center text-sm text-slate-500">No alert concentration data for the current filters</div>}
         </ChartCard>
       </div>
     </div>

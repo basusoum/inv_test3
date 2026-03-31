@@ -7,24 +7,24 @@ import AlertPreviewModal from './AlertPreviewModal'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const PRI = {
-  P1: { badge: 'badge-p1', label: 'Critical',  dot: 'bg-coral' },
-  P2: { badge: 'badge-p2', label: 'At-Risk',   dot: 'bg-[#d4a04a]' },
-  P3: { badge: 'badge-p3', label: 'Potential', dot: 'bg-steel' },
+  P1: { badge: 'badge-p1', label: 'Critical',  dot: 'bg-red-500' },
+  P2: { badge: 'badge-p2', label: 'At-Risk',   dot: 'bg-orange-500' },
+  P3: { badge: 'badge-p3', label: 'Potential', dot: 'bg-blue-300' },
 }
 
 const SCORE_BG = {
-  P1: 'linear-gradient(90deg, #e07461, #c75c4a)',
-  P2: 'linear-gradient(90deg, #d4a04a, #b8873a)',
-  P3: 'linear-gradient(90deg, #8b95a5, #6b7585)',
+  P1: 'linear-gradient(90deg, #EF4444, #B91C1C)',
+  P2: 'linear-gradient(90deg, #F97316, #C2410C)',
+  P3: 'linear-gradient(90deg, #3B82F6, #1E4ED8)',
 }
 
 const ALERT_TYPE_STYLE = {
-  'Critical MSTN': { bg: 'bg-coral/[0.12]',       text: 'text-coral',     border: 'border-coral/25' },
-  'High MSTN':     { bg: 'bg-[#d4a04a]/[0.12]',   text: 'text-[#d4a04a]', border: 'border-[#d4a04a]/25' },
-  'High ESTN':     { bg: 'bg-copper/[0.12]',       text: 'text-copper',    border: 'border-copper/25' },
-  'Medium MSTN':   { bg: 'bg-gold/[0.10]',         text: 'text-gold',      border: 'border-gold/20' },
-  'Low MSTN':      { bg: 'bg-sage/[0.10]',         text: 'text-sage',      border: 'border-sage/20' },
-  'Low ESTN':      { bg: 'bg-sage/[0.08]',         text: 'text-sage/80',   border: 'border-sage/15' },
+  'Critical MSTN': { bg: 'bg-red-100',       text: 'text-red-500',     border: 'border-red-200' },
+  'High MSTN':     { bg: 'bg-orange-500/[0.12]',   text: 'text-orange-500', border: 'border-orange-500/25' },
+  'High ESTN':     { bg: 'bg-orange-100',       text: 'text-orange-500',    border: 'border-orange-200' },
+  'Medium MSTN':   { bg: 'bg-blue-100',         text: 'text-blue-600',      border: 'border-blue-200' },
+  'Low MSTN':      { bg: 'bg-green-100',         text: 'text-green-600',      border: 'border-green-200' },
+  'Low ESTN':      { bg: 'bg-green-50',         text: 'text-green-600/80',   border: 'border-green-100' },
 }
 
 const ALL_COLS = [
@@ -42,11 +42,12 @@ const ALL_COLS = [
   { key: 'ESTN%',          label: 'ESTN%',       mono: true        },
   { key: '_trend',         label: 'Trend',       mono: true, computed: true },
   { key: 'RCA_Summary',    label: 'RCA',         wide: true        },
+  { key: 'Agentic_RCA',    label: 'Agentic RCA', wide: true        },
 ]
 
 const DEFAULT_VISIBLE = new Set([
   'Priority', 'Priority_Score', 'Alert_ID', 'SKU', 'Site',
-  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'RCA_Summary',
+  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'RCA_Summary', 'Agentic_RCA',
 ])
 
 const PAGE_SIZES = [25, 50, 100]
@@ -109,31 +110,31 @@ function ColumnFilterDropdown({ colKey, rows, colFilters, setColFilters, anchorR
     <div
       ref={ref}
       style={{ position: 'fixed', top, left, zIndex: 300 }}
-      className="w-56 max-h-72 bg-[#252320] border border-zinc-700/50 rounded-xl shadow-2xl flex flex-col overflow-hidden animate-slide-up"
+      className="w-56 max-h-72 bg-white border border-slate-200 rounded-xl shadow-2xl flex flex-col overflow-hidden animate-slide-up"
       onClick={e => e.stopPropagation()}
     >
-      <div className="p-2.5 border-b border-white/[0.06]">
+      <div className="p-2.5 border-b border-slate-200">
         <input
           autoFocus
           placeholder="Search values..."
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="w-full px-2.5 py-1.5 text-[11px] font-mono bg-[#2E2C28] border border-zinc-700/50 rounded-lg text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-gold/40"
+          className="w-full px-2.5 py-1.5 text-[11px] font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-300"
         />
       </div>
-      <div className="flex gap-1.5 px-2.5 py-1.5 border-b border-white/[0.06]">
-        <button onClick={selectAll} className="flex-1 py-1 text-[10px] font-mono font-bold text-gold bg-gold/5 border border-gold/15 rounded-md cursor-pointer hover:bg-gold/10 transition-colors">
+      <div className="flex gap-1.5 px-2.5 py-1.5 border-b border-slate-200">
+        <button onClick={selectAll} className="flex-1 py-1 text-[10px] font-mono font-bold text-blue-600 bg-blue-50 border border-blue-200 rounded-md cursor-pointer hover:bg-blue-100 transition-colors">
           Select All
         </button>
-        <button onClick={clearAll} className="flex-1 py-1 text-[10px] font-mono font-bold text-coral bg-coral/5 border border-coral/15 rounded-md cursor-pointer hover:bg-coral/10 transition-colors">
+        <button onClick={clearAll} className="flex-1 py-1 text-[10px] font-mono font-bold text-red-500 bg-red-50 border border-red-200 rounded-md cursor-pointer hover:bg-red-100 transition-colors">
           Clear All
         </button>
       </div>
       <div className="flex-1 overflow-y-auto py-1">
         {display.length === 0
-          ? <div className="px-3 py-4 text-center text-[11px] text-zinc-600">No matches</div>
+          ? <div className="px-3 py-4 text-center text-[11px] text-slate-500">No matches</div>
           : display.map(val => (
-            <label key={val} className="flex items-center gap-2 px-3 py-1.5 cursor-pointer hover:bg-white/[0.05] transition-colors">
+            <label key={val} className="flex items-center gap-2 px-3 py-1.5 cursor-pointer hover:bg-slate-100 transition-colors">
               <input
                 type="checkbox"
                 checked={isChecked(val)}
@@ -141,13 +142,13 @@ function ColumnFilterDropdown({ colKey, rows, colFilters, setColFilters, anchorR
                 className="w-3 h-3 rounded flex-shrink-0"
                 style={{ accentColor: '#c8a669' }}
               />
-              <span className="text-[11px] font-mono text-zinc-300 overflow-hidden text-ellipsis whitespace-nowrap">{val}</span>
+              <span className="text-[11px] font-mono text-slate-700 overflow-hidden text-ellipsis whitespace-nowrap">{val}</span>
             </label>
           ))
         }
       </div>
-      <div className="flex items-center justify-between px-2.5 py-2 border-t border-white/[0.06]">
-        <span className="text-[10px] font-mono text-zinc-600">
+      <div className="flex items-center justify-between px-2.5 py-2 border-t border-slate-200">
+        <span className="text-[10px] font-mono text-slate-500">
           {current ? `${current.size}/${allValues.length}` : `All ${allValues.length}`}
         </span>
         <button onClick={onClose} className="px-4 py-1 text-[10px] font-mono font-bold bg-gold text-[#09090b] rounded-md hover:bg-gold-bright transition-colors cursor-pointer">
@@ -183,20 +184,20 @@ function ColumnToggleDropdown({ visibleCols, setVisibleCols, onClose }) {
   return (
     <div
       ref={ref}
-      className="absolute top-9 right-0 z-50 w-52 max-h-80 bg-[#252320] border border-zinc-700/50 rounded-xl shadow-2xl flex flex-col overflow-hidden animate-slide-up"
+      className="absolute top-9 right-0 z-50 w-52 max-h-80 bg-white border border-slate-200 rounded-xl shadow-2xl flex flex-col overflow-hidden animate-slide-up"
       onClick={e => e.stopPropagation()}
     >
-      <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/[0.06]">
-        <span className="text-[9px] font-mono font-bold uppercase tracking-[0.15em] text-zinc-600">Columns</span>
+      <div className="flex items-center justify-between px-3 py-2.5 border-b border-slate-200">
+        <span className="text-[9px] font-mono font-bold uppercase tracking-[0.15em] text-slate-500">Columns</span>
         {hiddenCount > 0 && (
-          <button onClick={showAll} className="text-[10px] font-mono font-bold text-gold hover:text-gold-bright transition-colors">
+          <button onClick={showAll} className="text-[10px] font-mono font-bold text-blue-600 hover:text-blue-600-bright transition-colors">
             Show All
           </button>
         )}
       </div>
       <div className="flex-1 overflow-y-auto py-1">
         {ALL_COLS.map(col => (
-          <label key={col.key} className="flex items-center gap-2 px-3 py-1.5 cursor-pointer hover:bg-white/[0.05] transition-colors">
+          <label key={col.key} className="flex items-center gap-2 px-3 py-1.5 cursor-pointer hover:bg-slate-100 transition-colors">
             <input
               type="checkbox"
               checked={visibleCols.has(col.key)}
@@ -204,13 +205,13 @@ function ColumnToggleDropdown({ visibleCols, setVisibleCols, onClose }) {
               className="w-3 h-3 rounded flex-shrink-0"
               style={{ accentColor: '#c8a669' }}
             />
-            <span className="text-[11px] font-mono text-zinc-300">{col.label}</span>
+            <span className="text-[11px] font-mono text-slate-700">{col.label}</span>
           </label>
         ))}
       </div>
-      <div className="flex items-center justify-between px-3 py-2 border-t border-white/[0.06]">
-        <span className="text-[10px] font-mono text-zinc-600">{visibleCols.size}/{ALL_COLS.length} visible</span>
-        <button onClick={onClose} className="px-4 py-1 text-[10px] font-mono font-bold bg-gold text-[#09090b] rounded-md hover:bg-gold-bright transition-colors cursor-pointer">
+      <div className="flex items-center justify-between px-3 py-2 border-t border-slate-200">
+        <span className="text-[10px] font-mono text-slate-500">{visibleCols.size}/{ALL_COLS.length} visible</span>
+        <button onClick={onClose} className="px-4 py-1 text-[10px] font-mono font-bold bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors cursor-pointer shadow-sm">
           OK
         </button>
       </div>
@@ -426,52 +427,52 @@ export default function AlertTable({ data }) {
       case 'Priority_Score':
         return (
           <div className="flex items-center gap-2">
-            <div className="w-14 h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
-              <div className="h-full rounded-full" style={{ width: `${Math.min(100, val || 0)}%`, background: SCORE_BG[row.Priority] || '#52525b' }} />
+            <div className="w-14 h-1.5 rounded-full bg-slate-200 overflow-hidden">
+              <div className="h-full rounded-full" style={{ width: `${Math.min(100, val || 0)}%`, background: SCORE_BG[row.Priority] || '#94A3B8' }} />
             </div>
-            <span className="font-mono text-[11px] text-zinc-300">{val}</span>
+            <span className="font-mono text-[11px] text-slate-700">{val}</span>
           </div>
         )
 
       case 'Alert_ID':
-        return <span className="font-mono text-[10px] text-zinc-400">{val}</span>
+        return <span className="font-mono text-[10px] text-slate-600">{val}</span>
 
       case 'Week_Index':
-        return <span className="font-mono text-zinc-300">W{val}</span>
+        return <span className="font-mono text-slate-700">W{val}</span>
 
       case 'Alert Type': {
         const ts = ALERT_TYPE_STYLE[val]
         return ts
           ? <span className={clsx('text-[10px] font-semibold px-2 py-0.5 rounded-md border', ts.bg, ts.text, ts.border)}>{val}</span>
-          : <span className="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.05] text-zinc-400 border border-white/[0.06]">{val}</span>
+          : <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">{val}</span>
       }
 
       case 'Shortage':
         return val > 0
-          ? <span className="font-mono font-semibold text-coral">{Number(val).toLocaleString()}</span>
-          : <span className="text-zinc-700">—</span>
+          ? <span className="font-mono font-semibold text-red-500">{Number(val).toLocaleString()}</span>
+          : <span className="text-slate-400">—</span>
 
       case 'Excess':
         return val > 0
-          ? <span className="font-mono font-semibold text-[#d4a04a]">{Number(val).toLocaleString()}</span>
-          : <span className="text-zinc-700">—</span>
+          ? <span className="font-mono font-semibold text-orange-500">{Number(val).toLocaleString()}</span>
+          : <span className="text-slate-400">—</span>
 
       case 'MSTN%': {
         const p = Number(val)
-        const c = p < 50 ? 'text-coral' : p < 90 ? 'text-[#d4a04a]' : 'text-sage'
+        const c = p < 50 ? 'text-red-500' : p < 90 ? 'text-orange-500' : 'text-green-600'
         return <span className={clsx('font-mono text-[11px] font-semibold', c)}>{val}%</span>
       }
 
       case 'ESTN%': {
         const p = Number(val)
-        const c = p > 20 ? 'text-coral' : p > 0 ? 'text-[#d4a04a]' : 'text-zinc-400'
+        const c = p > 20 ? 'text-red-500' : p > 0 ? 'text-orange-500' : 'text-slate-600'
         return <span className={clsx('font-mono text-[11px]', p > 0 && 'font-semibold', c)}>{val}%</span>
       }
 
       case '_trend': {
         const delta = row._trendDelta
-        if (delta == null) return <span className="font-mono text-[10px] text-zinc-500">— no prev</span>
-        const c = delta > 5 ? 'text-sage' : delta > 0 ? 'text-sage/70' : delta === 0 ? 'text-zinc-400' : delta > -5 ? 'text-[#d4a04a]' : 'text-coral'
+        if (delta == null) return <span className="font-mono text-[10px] text-slate-500">— no prev</span>
+        const c = delta > 5 ? 'text-green-600' : delta > 0 ? 'text-green-600/70' : delta === 0 ? 'text-slate-600' : delta > -5 ? 'text-orange-500' : 'text-red-500'
         const arrow = delta > 5 ? '▲' : delta > 0 ? '↗' : delta === 0 ? '→' : delta > -5 ? '↘' : '▼'
         const str   = delta > 0 ? `+${delta}pp` : `${delta}pp`
         return <span className={clsx('font-mono text-[11px] font-semibold', c)}>{arrow} {str}</span>
@@ -479,11 +480,18 @@ export default function AlertTable({ data }) {
 
       case 'RCA_Summary':
         return val
-          ? <span className="text-[11px] text-zinc-300 leading-relaxed line-clamp-2">{val}</span>
-          : <span className="text-zinc-700">—</span>
+          ? <span className="text-[11px] text-slate-700 leading-relaxed line-clamp-2">{val}</span>
+          : <span className="text-slate-400">—</span>
+
+      case 'Agentic_RCA':
+        return val ? (
+          <div className="p-2 bg-blue-50/50 border border-blue-100/50 rounded-lg">
+            <span className="text-[11px] text-slate-700 leading-relaxed italic">{val}</span>
+          </div>
+        ) : <span className="text-slate-400">—</span>
 
       default:
-        return val ?? <span className="text-zinc-700">—</span>
+        return val ?? <span className="text-slate-400">—</span>
     }
   }
 
@@ -493,10 +501,10 @@ export default function AlertTable({ data }) {
       {/* Header */}
       <div className="mb-5 stagger stagger-1">
         <div className="flex items-center gap-3 mb-1">
-          <ShieldAlert className="w-5 h-5 text-coral flex-shrink-0" />
+          <ShieldAlert className="w-5 h-5 text-red-500 flex-shrink-0" />
           <div>
             <h2 className="text-2xl font-bold tracking-tight font-display">Alert Center</h2>
-            <p className="text-xs text-zinc-400 mt-0.5 font-mono">
+            <p className="text-xs text-slate-600 mt-0.5 font-mono">
               {colFiltered.length} of {alerts.length} alerts · Triage, analyze, and dispatch
             </p>
           </div>
@@ -511,17 +519,17 @@ export default function AlertTable({ data }) {
             onClick={() => setPriFilter(priFilter === key ? 'all' : key)}
             className={clsx(
               'glass-inner px-4 py-2.5 flex items-center gap-2.5 cursor-pointer transition-all duration-200',
-              priFilter === key ? 'ring-1 ring-gold/25 bg-gold/[0.04]' : 'hover:bg-white/[0.04]'
+              priFilter === key ? 'ring-1 ring-blue-600/25 bg-blue-50' : 'hover:bg-slate-50'
             )}
           >
             <div className={clsx('w-2 h-2 rounded-full flex-shrink-0', dot)} />
-            <span className="text-[9px] font-mono font-bold text-zinc-600">{key}</span>
-            <span className="text-xs font-semibold text-zinc-300">{label}</span>
-            <span className="text-sm font-bold text-white font-mono">{priCounts[key]}</span>
+            <span className="text-[9px] font-mono font-bold text-slate-500">{key}</span>
+            <span className="text-xs font-semibold text-slate-700">{label}</span>
+            <span className="text-sm font-bold text-slate-900 font-mono">{priCounts[key]}</span>
           </button>
         ))}
         {priFilter !== 'all' && (
-          <button onClick={() => setPriFilter('all')} className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
+          <button onClick={() => setPriFilter('all')} className="text-xs text-slate-500 hover:text-slate-700 transition-colors">
             Clear
           </button>
         )}
@@ -531,12 +539,12 @@ export default function AlertTable({ data }) {
       <div className="panel-featured p-5 mb-4 stagger stagger-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center">
-              <Send className="w-3.5 h-3.5 text-gold" />
+            <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+              <Send className="w-3.5 h-3.5 text-blue-600" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-white">Send Communication</h3>
-              <p className="text-[10px] text-zinc-400 font-mono">Dispatch alerts via Power Automate integration</p>
+              <h3 className="text-sm font-semibold text-slate-900">Send Communication</h3>
+              <p className="text-[10px] text-slate-600 font-mono">Dispatch alerts via Power Automate integration</p>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -545,7 +553,7 @@ export default function AlertTable({ data }) {
                 onClick={() => setSendMode('auto')}
                 className={clsx(
                   'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all',
-                  sendMode === 'auto' ? 'bg-sage/10 text-sage ring-1 ring-sage/20' : 'text-zinc-500 hover:text-zinc-300'
+                  sendMode === 'auto' ? 'bg-green-100 text-green-600 ring-1 ring-sage/20' : 'text-slate-500 hover:text-slate-700'
                 )}
               >
                 <Zap className="w-3 h-3" />
@@ -555,7 +563,7 @@ export default function AlertTable({ data }) {
                 onClick={() => { setSendMode('manual'); setSelected(new Set()); }}
                 className={clsx(
                   'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all',
-                  sendMode === 'manual' ? 'bg-gold/10 text-gold ring-1 ring-gold/20' : 'text-zinc-500 hover:text-zinc-300'
+                  sendMode === 'manual' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-700'
                 )}
               >
                 <Radio className="w-3 h-3" />
@@ -569,10 +577,10 @@ export default function AlertTable({ data }) {
           </div>
         </div>
         {sendMode === 'manual' && selected.size > 0 && (
-          <div className="mt-3 pt-3 border-t border-zinc-700/30 flex items-center gap-2 text-xs text-zinc-400">
-            <Radio className="w-3 h-3 text-gold" />
+          <div className="mt-3 pt-3 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-600">
+            <Radio className="w-3 h-3 text-blue-600" />
             {selected.size} alert{selected.size !== 1 ? 's' : ''} selected
-            <button onClick={() => setSelected(new Set())} className="ml-2 text-zinc-600 hover:text-zinc-400 underline transition-colors">
+            <button onClick={() => setSelected(new Set())} className="ml-2 text-slate-500 hover:text-slate-600 underline transition-colors">
               Clear
             </button>
           </div>
@@ -582,7 +590,7 @@ export default function AlertTable({ data }) {
       {/* Filter Bar */}
       <div className="flex items-center gap-2.5 mb-3 flex-wrap stagger stagger-4">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-600" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
           <input
             type="text"
             placeholder="Search ID, SKU, site, alert..."
@@ -610,30 +618,29 @@ export default function AlertTable({ data }) {
         {(activeTopFilterCount > 0 || activeColFilterCount > 0) && (
           <button
             onClick={() => { resetTopFilters(); clearAllColFilters() }}
-            className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-coral bg-coral/8 border border-coral/15 hover:bg-coral/12 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-500 bg-red-50 border border-red-200 hover:bg-red-100/50 transition-colors ml-1"
           >
-            <X className="w-3 h-3" />
-            Clear {activeTopFilterCount + activeColFilterCount}
+            Clear Filters
           </button>
         )}
       </div>
 
       {/* Pagination + Controls Bar */}
-      <div className="flex items-center justify-between mb-2 text-[11px] font-mono text-zinc-600">
+      <div className="flex items-center justify-between mb-2 text-[11px] font-mono text-slate-500">
         {/* Left: row count + page size */}
         <div className="flex items-center gap-3">
           <span>
             {totalRows === 0 ? 'No rows' : `${((safePage - 1) * pageSize) + 1}–${Math.min(safePage * pageSize, totalRows)} of ${totalRows.toLocaleString()} rows`}
           </span>
           <div className="flex items-center gap-1">
-            <span className="text-zinc-700 text-[10px]">Show</span>
+            <span className="text-slate-400 text-[10px]">Show</span>
             {PAGE_SIZES.map(s => (
               <button
                 key={s}
                 onClick={() => { setPageSize(s); setPage(1) }}
                 className={clsx(
                   'px-2 py-0.5 rounded text-[10px] border transition-all cursor-pointer',
-                  s === pageSize ? 'border-gold/40 bg-gold/8 text-gold font-bold' : 'border-white/[0.08] text-zinc-600 hover:text-zinc-400'
+                  s === pageSize ? 'border-blue-300 bg-blue-50 text-blue-600 font-bold' : 'border-slate-200 text-slate-500 hover:text-slate-600'
                 )}
               >{s}</button>
             ))}
@@ -641,7 +648,7 @@ export default function AlertTable({ data }) {
           {activeColFilterCount > 0 && (
             <button
               onClick={clearAllColFilters}
-              className="px-2.5 py-0.5 rounded text-[10px] border border-[#d4a04a]/20 bg-[#d4a04a]/8 text-[#d4a04a] font-bold cursor-pointer hover:bg-[#d4a04a]/12 transition-colors"
+              className="px-2.5 py-0.5 rounded text-[10px] border border-orange-500/20 bg-orange-500/8 text-orange-500 font-bold cursor-pointer hover:bg-orange-500/12 transition-colors"
             >
               Clear {activeColFilterCount} column filter{activeColFilterCount > 1 ? 's' : ''}
             </button>
@@ -654,25 +661,25 @@ export default function AlertTable({ data }) {
             return (
               <button key={i} onClick={() => setPage(target)} disabled={disabled}
                 className={clsx('w-7 h-7 flex items-center justify-center rounded-lg border text-[12px] transition-colors',
-                  disabled ? 'border-white/[0.06] text-zinc-700 cursor-default' : 'border-zinc-700 text-zinc-400 hover:border-zinc-600 cursor-pointer')}>
+                  disabled ? 'border-slate-200 text-slate-400 cursor-default' : 'border-slate-300 text-slate-600 hover:border-slate-300 cursor-pointer')}>
                 {lbl}
               </button>
             )
           })}
-          <span className="px-2 text-zinc-500">{safePage}/{totalPages}</span>
+          <span className="px-2 text-slate-500">{safePage}/{totalPages}</span>
           {[['›', safePage + 1], ['»', totalPages]].map(([lbl, target], i) => {
             const disabled = target > totalPages || target === safePage
             return (
               <button key={i} onClick={() => setPage(target)} disabled={disabled}
                 className={clsx('w-7 h-7 flex items-center justify-center rounded-lg border text-[12px] transition-colors',
-                  disabled ? 'border-white/[0.06] text-zinc-700 cursor-default' : 'border-zinc-700 text-zinc-400 hover:border-zinc-600 cursor-pointer')}>
+                  disabled ? 'border-slate-200 text-slate-400 cursor-default' : 'border-slate-300 text-slate-600 hover:border-slate-300 cursor-pointer')}>
                 {lbl}
               </button>
             )
           })}
           <input
             placeholder="#"
-            className="w-10 text-center px-1 py-1 bg-[#2E2C28] border border-white/[0.08] rounded-lg text-[10px] font-mono text-zinc-400 focus:border-gold/40 focus:outline-none"
+            className="w-10 text-center px-1 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[10px] font-mono text-slate-600 focus:border-blue-300 focus:outline-none"
             onKeyDown={e => {
               if (e.key === 'Enter') {
                 const p = parseInt(e.target.value)
@@ -689,8 +696,8 @@ export default function AlertTable({ data }) {
               className={clsx(
                 'w-7 h-7 flex items-center justify-center rounded-lg border transition-all cursor-pointer',
                 visibleCols.size < ALL_COLS.length
-                  ? 'border-gold/30 bg-gold/8 text-gold'
-                  : 'border-white/[0.08] text-zinc-600 hover:border-zinc-700 hover:text-zinc-400'
+                  ? 'border-blue-300 bg-blue-50 text-blue-600'
+                  : 'border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-600'
               )}
             >
               <Columns className="w-3.5 h-3.5" />
@@ -710,8 +717,8 @@ export default function AlertTable({ data }) {
       <div className="glass overflow-hidden flex-1 min-h-0 flex flex-col">
         <div className="flex-1 min-h-0 overflow-auto">
           <table className="w-full text-[12px]">
-            <thead className="sticky top-0 z-20" style={{ background: '#252320' }}>
-              <tr className="border-b border-white/[0.06]">
+            <thead className="sticky top-0 z-20" style={{ background: '#FFFFFF' }}>
+              <tr className="border-b border-slate-200">
                 {sendMode === 'manual' && (
                   <th className="w-10 px-3 py-3">
                     <input
@@ -721,7 +728,7 @@ export default function AlertTable({ data }) {
                         if (selected.size === paged.length) setSelected(new Set())
                         else setSelected(new Set(paged.map(a => a.Alert_ID)))
                       }}
-                      className="w-3.5 h-3.5 rounded border-zinc-600 bg-zinc-800"
+                      className="w-3.5 h-3.5 rounded border-slate-300 bg-white"
                       style={{ accentColor: '#c8a669' }}
                     />
                   </th>
@@ -736,7 +743,7 @@ export default function AlertTable({ data }) {
                           onClick={() => handleSort(col.key)}
                           className={clsx(
                             'text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors',
-                            isSorted ? 'text-gold' : 'text-zinc-300 hover:text-zinc-200'
+                            isSorted ? 'text-blue-600' : 'text-slate-700 hover:text-slate-800'
                           )}
                         >
                           {col.label}
@@ -747,8 +754,8 @@ export default function AlertTable({ data }) {
                             onClick={(e) => handleColFilterClick(col.key, e)}
                             className={clsx(
                               'cursor-pointer text-[11px] px-0.5 py-px rounded transition-colors leading-none',
-                              hasFilter ? 'text-gold' : 'text-zinc-700 hover:text-zinc-400',
-                              openColFilter === col.key && 'bg-zinc-700/30'
+                              hasFilter ? 'text-blue-600' : 'text-slate-400 hover:text-slate-600',
+                              openColFilter === col.key && 'bg-slate-100'
                             )}
                             title="Filter column"
                           >▼</span>
@@ -764,9 +771,9 @@ export default function AlertTable({ data }) {
               {paged.length === 0 ? (
                 <tr>
                   <td colSpan={activeCols.length + (sendMode === 'manual' ? 1 : 0)} className="py-16 text-center">
-                    <div className="text-3xl mb-3 text-zinc-700">◎</div>
-                    <div className="text-sm font-semibold text-zinc-500">No alerts match filters</div>
-                    <div className="text-xs text-zinc-700 mt-1">Try clearing some filters</div>
+                    <div className="text-3xl mb-3 text-slate-400">◎</div>
+                    <div className="text-sm font-semibold text-slate-500">No alerts match filters</div>
+                    <div className="text-xs text-slate-400 mt-1">Try clearing some filters</div>
                   </td>
                 </tr>
               ) : paged.map((row) => (
@@ -774,8 +781,8 @@ export default function AlertTable({ data }) {
                   key={`${row.Alert_ID}-${row.Week_Index}`}
                   onClick={() => { if (sendMode !== 'manual') setSelectedRow(row) }}
                   className={clsx(
-                    'border-b border-white/[0.04] transition-colors',
-                    sendMode === 'manual' && selected.has(row.Alert_ID) ? 'bg-gold/[0.05]' : 'hover:bg-white/[0.03]',
+                    'border-b border-slate-100 transition-colors',
+                    sendMode === 'manual' && selected.has(row.Alert_ID) ? 'bg-blue-50' : 'hover:bg-slate-50',
                     sendMode !== 'manual' && 'cursor-pointer'
                   )}
                 >
@@ -785,7 +792,7 @@ export default function AlertTable({ data }) {
                         type="checkbox"
                         checked={selected.has(row.Alert_ID)}
                         onChange={() => toggleSelect(row.Alert_ID)}
-                        className="w-3.5 h-3.5 rounded border-zinc-600 bg-zinc-800"
+                        className="w-3.5 h-3.5 rounded border-slate-300 bg-white"
                         style={{ accentColor: '#c8a669' }}
                       />
                     </td>
@@ -818,10 +825,10 @@ export default function AlertTable({ data }) {
       {showToast && (
         <div className="fixed bottom-6 right-6 z-50 animate-slide-up">
           <div className="panel-featured px-5 py-3.5 flex items-center gap-3 shadow-xl">
-            <CheckCircle className="w-5 h-5 text-sage" />
+            <CheckCircle className="w-5 h-5 text-green-600" />
             <div>
-              <p className="text-sm font-semibold text-white">Dispatched Successfully</p>
-              <p className="text-[11px] text-zinc-500">{toastMsg}</p>
+              <p className="text-sm font-semibold text-slate-900">Dispatched Successfully</p>
+              <p className="text-[11px] text-slate-500">{toastMsg}</p>
             </div>
           </div>
         </div>
