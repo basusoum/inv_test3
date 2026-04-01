@@ -35,3 +35,6 @@ Thumbs.db
 
 # Project specific
 backend/generated_data/
+sample_data.csv
+Alert_Center.xlsx
+Alert_Center_Validation.csv 
