@@ -315,10 +315,23 @@ export default function DataValidationTab({ validationState, setValidationState 
                           ))}
                         </div>
                       );
-                    } else if (isCompleteness) {
-                      tooltipContent = (value === "100.0%" || value === "100%") 
-                        ? "No missing values" 
-                        : "Missing values found in data";
+                    } else if (isCompleteness && isObject) {
+                      const hasMissing = Object.keys(value.missing_details || {}).length > 0;
+                      if (!hasMissing && (value.value === "100.0%" || value.value === "100%")) {
+                        tooltipContent = "No missing values";
+                      } else {
+                        tooltipContent = (
+                          <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[180px]">
+                            <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Missing Value Breakdown:</span>
+                            {Object.entries(value.missing_details).map(([col, count]) => (
+                              <div key={col} className="flex justify-between w-full gap-4 text-[9px] py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
+                                <span className="max-w-[150px] truncate">{col}:</span>
+                                <span className="font-mono text-amber-400 font-bold">{count}</span>
+                              </div>
+                            ))}
+                          </div>
+                        );
+                      }
                     } else if (isHorizon && isObject && value.weeks) {
                       tooltipContent = (
                         <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[140px]">

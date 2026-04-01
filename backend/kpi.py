@@ -185,9 +185,12 @@ def calculate_kpis(df):
 
     total_records = f"{len(df)} rows"
     total_cells = df.size
-    data_completeness = "N/A"
+    data_completeness = {"value": "N/A", "missing_details": {}}
     if total_cells > 0:
-        data_completeness = f"{(df.notnull().sum().sum() / total_cells) * 100:.1f}%"
+        pct_val = f"{(df.notnull().sum().sum() / total_cells) * 100:.1f}%"
+        missing_counts = df.isnull().sum()
+        details = {str(col): int(count) for col, count in missing_counts.items() if count > 0}
+        data_completeness = {"value": pct_val, "missing_details": details}
 
     # consistency is now an object
     consistency_data = calculate_data_consistency(df)
