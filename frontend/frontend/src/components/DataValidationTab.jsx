@@ -11,6 +11,88 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+// Helper Component for KPI Cards with Tooltips
+const KPICard = ({ name, value }) => {
+  const isConsistency = name === "Data Consistency";
+  const isCompleteness = name === "Data Completeness";
+  const isHorizon = name === "Planning Horizon";
+  const isDuplicates = name === "Duplicates Found";
+  const showTooltip = isConsistency || isCompleteness || isHorizon;
+  
+  const isObject = typeof value === 'object' && value !== null;
+  const displayValue = isObject ? value.value || value.overall : value;
+  
+  let tooltipContent = null;
+  
+  if (isConsistency && isObject && value.sub_metrics) {
+    tooltipContent = (
+      <div className="flex flex-col gap-1 items-start min-w-[180px]">
+        <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Calculation Math:</span>
+        {Object.entries(value.sub_metrics).map(([rule, pct]) => (
+          <div key={rule} className="flex justify-between w-full gap-4 text-[9px]">
+            <span>{rule}:</span>
+            <span className="font-mono text-blue-300 font-bold">{pct}</span>
+          </div>
+        ))}
+      </div>
+    );
+  } else if (isCompleteness && isObject) {
+    const hasMissing = Object.keys(value.missing_details || {}).length > 0;
+    if (!hasMissing) {
+      tooltipContent = (
+        <div className="flex items-center gap-2 text-green-400 font-bold">
+          <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+          No missing values
+        </div>
+      );
+    } else {
+      tooltipContent = (
+        <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[180px]">
+          <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Missing Value Breakdown:</span>
+          {Object.entries(value.missing_details).map(([col, count]) => (
+            <div key={col} className="flex justify-between w-full gap-4 text-[9px] py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
+              <span className="max-w-[150px] truncate">{col}:</span>
+              <span className="font-mono text-amber-400 font-bold">{count}</span>
+            </div>
+          ))}
+        </div>
+      );
+    }
+  } else if (isHorizon && isObject && value.weeks) {
+    tooltipContent = (
+      <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[140px]">
+        <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Weeks Detected:</span>
+        <div className="grid grid-cols-1 gap-1 w-full">
+          {value.weeks.map((w, idx) => (
+            <div key={idx} className="text-[9px] font-mono text-blue-200 py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
+              {w}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="glass p-6 rounded-2xl flex flex-col items-start min-h-[110px] relative group border border-slate-200/50 hover:border-blue-400/30 transition-all duration-300">
+      {showTooltip && tooltipContent && (
+        <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-900/95 backdrop-blur-xl text-white text-[10px] py-4 px-4 rounded-xl left-1/2 -translate-x-1/2 pointer-events-auto z-50 shadow-2xl border border-white/10 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-slate-900/95 ${(isConsistency || isHorizon) ? '-top-40' : '-top-14'} transform group-hover:-translate-y-1`}>
+          {tooltipContent}
+        </div>
+      )}
+      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.1em] mb-4 font-mono">{name}</p>
+      <p className="text-xl font-bold text-[#0F172A] leading-tight flex items-baseline gap-2">
+        <span>{typeof displayValue === 'string' ? displayValue : displayValue?.toLocaleString()}</span>
+        {isDuplicates && (
+          <span className="text-[10px] font-medium text-slate-400 font-mono tracking-tight">
+            (SKU+Site+Week)
+          </span>
+        )}
+      </p>
+    </div>
+  );
+};
+
 export default function DataValidationTab({ validationState, setValidationState }) {
   const { 
     dataSource, 
@@ -24,8 +106,12 @@ export default function DataValidationTab({ validationState, setValidationState 
 
   const [loading, setLoading] = useState(false);
   const [testLoading, setTestLoading] = useState(false);
+  const [expandedMetric, setExpandedMetric] = useState(null);
 
-  // Helper to update the shared state
+  // Helper to toggle variability metric expansion
+  const toggleMetric = (name) => {
+    setExpandedMetric(expandedMetric === name ? null : name);
+  };
   const updateState = (updates) => {
     setValidationState(prev => ({ ...prev, ...updates }));
   };
@@ -288,79 +374,26 @@ export default function DataValidationTab({ validationState, setValidationState 
           {result ? (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8 flex-1">
               
-              {/* KPI Cards Grid (6 side-by-side) */}
+              {/* KPI Cards (2-Row Layout) */}
               {result.kpis && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-                  {Object.entries(result.kpis).map(([key, value]) => {
-                    const isConsistency = key === "Data Consistency";
-                    const isCompleteness = key === "Data Completeness";
-                    const isHorizon = key === "Planning Horizon";
-                    const showTooltip = isConsistency || isCompleteness || isHorizon;
-                    
-                    // Handle structured values
-                    const isObject = typeof value === 'object' && value !== null;
-                    const displayValue = isObject ? value.value || value.overall : value;
-                    
-                    let tooltipContent = null;
-                    
-                    if (isConsistency && isObject && value.sub_metrics) {
-                      tooltipContent = (
-                        <div className="flex flex-col gap-1 items-start min-w-[180px]">
-                          <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Calculation Math:</span>
-                          {Object.entries(value.sub_metrics).map(([rule, pct]) => (
-                            <div key={rule} className="flex justify-between w-full gap-4 text-[9px]">
-                              <span>{rule}:</span>
-                              <span className="font-mono text-blue-300 font-bold">{pct}</span>
-                            </div>
-                          ))}
-                        </div>
-                      );
-                    } else if (isCompleteness && isObject) {
-                      const hasMissing = Object.keys(value.missing_details || {}).length > 0;
-                      if (!hasMissing && (value.value === "100.0%" || value.value === "100%")) {
-                        tooltipContent = "No missing values";
-                      } else {
-                        tooltipContent = (
-                          <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[180px]">
-                            <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Missing Value Breakdown:</span>
-                            {Object.entries(value.missing_details).map(([col, count]) => (
-                              <div key={col} className="flex justify-between w-full gap-4 text-[9px] py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
-                                <span className="max-w-[150px] truncate">{col}:</span>
-                                <span className="font-mono text-amber-400 font-bold">{count}</span>
-                              </div>
-                            ))}
-                          </div>
-                        );
-                      }
-                    } else if (isHorizon && isObject && value.weeks) {
-                      tooltipContent = (
-                        <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[140px]">
-                          <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Weeks Detected:</span>
-                          <div className="grid grid-cols-1 gap-1 w-full">
-                            {value.weeks.map((w, idx) => (
-                              <div key={idx} className="text-[9px] font-mono text-blue-200 py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
-                                {w}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    }
+                <div className="space-y-4">
+                  {/* Row 1: Audit Metrics (3 Cards) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {["Total Records", "Data Completeness", "Data Consistency"].map((key) => {
+                      const value = result.kpis[key];
+                      if (!value) return null;
+                      return <KPICard key={key} name={key} value={value} />;
+                    })}
+                  </div>
 
-                    return (
-                      <div key={key} className="glass p-6 rounded-2xl flex flex-col items-start min-h-[110px] relative group border border-slate-200/50 hover:border-blue-400/30 transition-all duration-300">
-                        {showTooltip && tooltipContent && (
-                          <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-900/95 backdrop-blur-xl text-white text-[10px] py-4 px-4 rounded-xl left-1/2 -translate-x-1/2 pointer-events-auto z-50 shadow-2xl border border-white/10 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-slate-900/95 ${(isConsistency || isHorizon) ? '-top-40' : '-top-14'} transform group-hover:-translate-y-1`}>
-                            {tooltipContent}
-                          </div>
-                        )}
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.1em] mb-4 font-mono">{key}</p>
-                        <p className="text-xl font-bold text-[#0F172A] leading-tight">
-                          {typeof displayValue === 'string' ? displayValue : displayValue?.toLocaleString()}
-                        </p>
-                      </div>
-                    );
-                  })}
+                  {/* Row 2: Scope Metrics (4 Cards) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {["SKUs", "Sites", "Planning Horizon", "Duplicates Found"].map((key) => {
+                      const value = result.kpis[key];
+                      if (!value) return null;
+                      return <KPICard key={key} name={key} value={value} />;
+                    })}
+                  </div>
                 </div>
               )}
 
@@ -376,21 +409,78 @@ export default function DataValidationTab({ validationState, setValidationState 
                     </div>
                     
                     <div className="space-y-6">
-                      {Object.entries(result.variability_metrics).map(([key, value]) => (
-                        <div key={key} className="flex flex-col gap-2 py-1">
-                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{key.split(' ')[0]}</span>
-                          <div>
-                             <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${
-                               value === 'High' ? 'bg-red-50 text-red-600 border border-red-100' :
-                               value === 'Moderate' ? 'bg-amber-50 text-amber-600 border border-amber-100' :
-                               value === 'Low' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' :
-                               'bg-slate-50 text-slate-400 border border-slate-100'
-                             }`}>
-                               {value}
-                             </span>
+                      {Object.entries(result.variability_metrics).map(([key, value]) => {
+                        const isExpanded = expandedMetric === key;
+                        const isObject = typeof value === 'object' && value !== null;
+                        const status = isObject ? value.status : value;
+                        // Always allow expansion if it's an object and has a status, regardless of N/A
+                        const showDetails = isExpanded && isObject;
+
+                        return (
+                          <div key={key} className="flex flex-col gap-2 py-1">
+                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{key.split(' ')[0]}</span>
+                            <div>
+                               <button 
+                                 onClick={(e) => {
+                                   e.preventDefault();
+                                   e.stopPropagation();
+                                   toggleMetric(key);
+                                 }}
+                                 className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm border ${
+                                 status === 'High' ? 'bg-red-50 text-red-600 border-red-200 cursor-pointer hover:bg-red-100' :
+                                 status === 'Moderate' ? 'bg-amber-50 text-amber-600 border-amber-200 cursor-pointer hover:bg-amber-100' :
+                                 status === 'Low' ? 'bg-emerald-50 text-emerald-600 border-emerald-200 cursor-pointer hover:bg-emerald-100' :
+                                 'bg-slate-50 text-slate-400 border-slate-200 cursor-default'
+                               }`}>
+                                 {status}
+                               </button>
+                            </div>
+
+                            {/* Detail Panel (Click-to-Expand) */}
+                            {showDetails && (
+                              <motion.div 
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                transition={{ duration: 0.25, ease: "circOut" }}
+                                className="overflow-hidden bg-white/40 backdrop-blur-sm rounded-xl border border-slate-200/50 mt-2 p-3 space-y-3 shadow-inner"
+                              >
+                                <div className="flex justify-between items-center bg-slate-100/50 p-2 rounded-lg border border-slate-200/30">
+                                  <span className="text-[9px] font-bold text-slate-500 uppercase tracking-tight">Exact Score:</span>
+                                  <span className="text-[10px] font-mono font-bold text-slate-700">CV = {value.cv || 0}</span>
+                                </div>
+
+                                <div className="space-y-2">
+                                  {value.sku_highlights && (
+                                    <div className="flex gap-2 items-start">
+                                      <span className="text-[10px] text-amber-500">⚠</span>
+                                      <span className="text-[10px] font-medium text-slate-600 leading-tight">{value.sku_highlights} show high volatility</span>
+                                    </div>
+                                  )}
+                                  
+                                  {value.top_sites && value.top_sites.length > 0 && (
+                                    <div className="flex gap-2 items-start">
+                                      <span className="text-[10px] text-amber-500">⚠</span>
+                                      <span className="text-[10px] font-medium text-slate-600 leading-tight">
+                                        {value.top_sites.join(' and ')} driving variability
+                                      </span>
+                                    </div>
+                                  )}
+
+                                  {/* Dynamic Spike Detection based on uploaded data */}
+                                  {value.spikes && value.spikes.length > 0 && (
+                                    <div className="flex gap-2 items-start">
+                                      <span className="text-[10px] text-amber-500">⚠</span>
+                                      <span className="text-[10px] font-medium text-slate-600 leading-tight">
+                                        Demand spikes observed in {value.spikes.slice(0,3).join(', ')}
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+                              </motion.div>
+                            )}
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 )}
