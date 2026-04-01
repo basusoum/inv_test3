@@ -16,64 +16,38 @@ const pageVariants = {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('validation')
-  const { pivotData, flatData, dcFlatData, derived, loading, error } = useData()
+  const [activeTab] = useState('validation')
+  // const { pivotData, flatData, dcFlatData, derived, loading, error } = useData() 
+  // 👆 Frozen to save quota/time
+
+  // 📝 Persisted state for Data Validation tab
+  const [validationState, setValidationState] = useState({
+    dataSource: 'file',
+    file: null,
+    dbConfig: {
+      db_type: 'oracle', host: '', port: '', database: '', username: '', password: '', query: ''
+    },
+    result: null,
+    error: null,
+    connectionStatus: null,
+    connectionMsg: ''
+  });
 
   return (
     <AlertProvider>
-      {loading ? (
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <img src="/BD.png" alt="BD" className="h-14 w-auto mx-auto mb-5 loading-text" />
-            <h2 className="font-display text-xl font-bold text-slate-900 mb-1 loading-text">BD Pulse</h2>
-            <p className="text-[10px] text-slate-500 font-mono uppercase tracking-[0.22em] mb-7 loading-sub">
-              Inventory Intelligence
-            </p>
-            <div className="w-32 h-px bg-slate-300 mx-auto overflow-hidden loading-sub">
-              <div className="h-full bg-gold" style={{ width: '45%', animation: 'scan 1.8s ease-in-out infinite' }} />
-            </div>
+      <div className="min-h-screen flex bg-[#F8F9FA]">
+        {/* Sidebar frozen for now */}
+        {/* <Sidebar activeTab={activeTab} /> */}
+        
+        <main className="flex-1 h-screen overflow-hidden flex flex-col">
+          <div className="p-7 flex-1 flex flex-col min-h-0">
+            <DataValidationTab 
+              validationState={validationState} 
+              setValidationState={setValidationState} 
+            />
           </div>
-        </div>
-      ) : error ? (
-        <div className="min-h-screen flex items-center justify-center p-8">
-          <div className="glass p-8 max-w-lg text-center animate-fade-in">
-            <div className="w-12 h-12 rounded-xl bg-coral/10 flex items-center justify-center mx-auto mb-4">
-              <AlertCircle className="w-6 h-6 text-coral" />
-            </div>
-            <h2 className="text-xl font-bold text-coral mb-2 font-display">Data Load Error</h2>
-            <p className="text-slate-600 mb-5 text-sm">{error}</p>
-            <div className="bg-slate-50 rounded-xl p-4 text-left border border-slate-200">
-              <p className="text-xs text-slate-500 mb-3">Run these commands to set up:</p>
-              <code className="text-xs text-gold font-mono block mb-1.5">cd pulse-dashboard</code>
-              <code className="text-xs text-gold font-mono block mb-1.5">npm install</code>
-              <code className="text-xs text-gold font-mono block mb-1.5">npm run setup</code>
-              <code className="text-xs text-gold font-mono block">npm run dev</code>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="min-h-screen flex">
-          <Sidebar activeTab={activeTab} onTabChange={setActiveTab} alertCount={derived?.totalAlerts} />
-          <main className="flex-1 ml-[68px] h-screen overflow-hidden flex flex-col" style={{ background: '#F8F9FA' }}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                variants={pageVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="p-7 flex-1 flex flex-col min-h-0"
-              >
-                {activeTab === 'allocation' && <AllocationTable data={pivotData} />}
-                {activeTab === 'alerts'     && <AlertTable data={dcFlatData} />}
-                {activeTab === 'dashboard'  && <Dashboard data={dcFlatData} derived={derived} />}
-                {activeTab === 'validation' && <DataValidationTab />}
-              </motion.div>
-            </AnimatePresence>
-          </main>
-        </div>
-      )}
+        </main>
+      </div>
     </AlertProvider>
   )
 }

@@ -37,7 +37,12 @@ app = FastAPI(title="Inventory Recommendation Agent", version="3.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173", 
+        "http://127.0.0.1:5173",
+        "http://localhost:5001",
+        "http://127.0.0.1:5001"
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -229,13 +234,10 @@ async def validate_file_endpoint(file: UploadFile = File(...)):
             
         validation_results = validate_data(df)
         kpi_results = calculate_kpis(df)
-        preview_data = df.fillna("").head(5).to_dict(orient='records')
-        
         return {
             "status": "success",
             "validation": validation_results,
-            "kpis": kpi_results,
-            "preview_data": preview_data
+            "kpis": kpi_results
         }
     except Exception as e:
         traceback.print_exc()
@@ -260,13 +262,10 @@ async def validate_db_endpoint(payload: DBConnectionPayload):
         
         validation_results = validate_data(df)
         kpi_results = calculate_kpis(df)
-        preview_data = df.fillna("").head(5).to_dict(orient='records')
-        
         return {
             "status": "success",
             "validation": validation_results,
-            "kpis": kpi_results,
-            "preview_data": preview_data
+            "kpis": kpi_results
         }
     except Exception as e:
         traceback.print_exc()
@@ -288,12 +287,9 @@ async def test_db_connection_endpoint(payload: DBConnectionPayload):
             
         engine = create_engine(uri)
         df = pd.read_sql(payload.query, engine)
-        preview_data = df.fillna("").head(5).to_dict(orient='records')
-        
         return {
             "status": "success",
-            "message": "Connected successfully",
-            "preview_data": preview_data
+            "message": "Connected successfully"
         }
     except Exception as e:
         traceback.print_exc()

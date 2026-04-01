@@ -2,28 +2,32 @@ import React, { useState } from 'react';
 import { UploadCloud, CheckCircle2, AlertTriangle, XCircle, FileSpreadsheet, Database, DatabaseZap, Activity } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export default function DataValidationTab() {
-  const [dataSource, setDataSource] = useState('file'); // 'file' or 'db'
-  const [file, setFile] = useState(null);
-  
-  const [dbConfig, setDbConfig] = useState({
-    db_type: 'oracle',
-    host: '',
-    port: '',
-    database: '',
-    username: '',
-    password: '',
-    query: ''
-  });
+export default function DataValidationTab({ validationState, setValidationState }) {
+  const { 
+    dataSource, 
+    file, 
+    dbConfig, 
+    result, 
+    error, 
+    connectionStatus, 
+    connectionMsg 
+  } = validationState;
 
   const [loading, setLoading] = useState(false);
   const [testLoading, setTestLoading] = useState(false);
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState(null);
 
-  // Connection feedback states
-  const [connectionStatus, setConnectionStatus] = useState(null); // 'success' | 'error'
-  const [connectionMsg, setConnectionMsg] = useState('');
+  // Helper to update the shared state
+  const updateState = (updates) => {
+    setValidationState(prev => ({ ...prev, ...updates }));
+  };
+
+  const setDataSource = (val) => updateState({ dataSource: val });
+  const setFile = (val) => updateState({ file: val });
+  const setDbConfig = (val) => updateState({ dbConfig: val });
+  const setResult = (val) => updateState({ result: val });
+  const setError = (val) => updateState({ error: val });
+  const setConnectionStatus = (val) => updateState({ connectionStatus: val });
+  const setConnectionMsg = (val) => updateState({ connectionMsg: val });
 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
@@ -62,8 +66,6 @@ export default function DataValidationTab() {
       if (data.status === 'success') {
         setConnectionStatus('success');
         setConnectionMsg(data.message || 'Connected successfully');
-        // Setting just preview_data so the right pane renders it
-        setResult({ preview_data: data.preview_data }); 
       } else {
         setConnectionStatus('error');
         setConnectionMsg(data.message || 'Connection failed - check credentials');
@@ -123,13 +125,13 @@ export default function DataValidationTab() {
 
   const renderIcon = (msg) => {
     if (msg.includes('✅') || msg.includes('🎉')) return <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 shrink-0" />;
-    if (msg.includes('❌')) return <XCircle className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />;
+    if (msg.includes('❌') || msg.includes('🚩')) return <XCircle className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />;
     if (msg.includes('⚠️')) return <AlertTriangle className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />;
     return <CheckCircle2 className="w-5 h-5 text-slate-600 mt-0.5 shrink-0" />;
   };
 
   const cleanMessage = (msg) => {
-    return msg.replace(/[✅❌⚠️🎉]/g, '').trim();
+    return msg.replace(/[✅❌⚠️🎉🚩]/g, '').trim();
   };
 
   return (
@@ -285,13 +287,13 @@ export default function DataValidationTab() {
           {result ? (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               
-              {/* KPIs Grid - only show if kpis exist */}
+              {/* KPIs Grid - 4 cards side-by-side */}
               {result.kpis && Object.keys(result.kpis).length > 0 && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {Object.entries(result.kpis).map(([key, value]) => (
-                    <div key={key} className="glass p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
-                      <p className="text-[10px] uppercase tracking-wider text-slate-500 font-mono mb-1 truncate" title={key}>{key}</p>
-                      <p className="text-lg font-bold text-slate-900">
+                    <div key={key} className="glass p-5 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-center min-h-[90px]">
+                      <p className="text-[10px] uppercase tracking-wider text-slate-500 font-mono mb-2" title={key}>{key}</p>
+                      <p className="text-base font-bold text-slate-900 leading-tight">
                         {typeof value === 'number' ? value.toLocaleString() : value}
                       </p>
                     </div>
@@ -299,35 +301,7 @@ export default function DataValidationTab() {
                 </div>
               )}
 
-              {/* Data Preview */}
-              {result.preview_data && result.preview_data.length > 0 && (
-                <div className="glass p-6 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-                  <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
-                    <DatabaseZap className="w-4 h-4 text-blue-600" /> 
-                    Data Preview (Top {result.preview_data.length} Rows)
-                  </h3>
-                  <div className="overflow-x-auto max-w-full">
-                    <table className="w-full text-xs text-left whitespace-nowrap border-collapse">
-                      <thead>
-                        <tr className="bg-slate-50 text-slate-600 border-b border-slate-200">
-                          {Object.keys(result.preview_data[0]).map(col => (
-                            <th key={col} className="px-3 py-2 font-medium">{col}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {result.preview_data.map((row, i) => (
-                          <tr key={i} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
-                            {Object.values(row).map((val, j) => (
-                              <td key={j} className="px-3 py-2 text-slate-700 truncate max-w-[200px]">{String(val)}</td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
+
 
               {/* Validation Messages - only show if validation exists */}
               {result.validation && result.validation.length > 0 && (

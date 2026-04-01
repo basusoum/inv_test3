@@ -2,65 +2,72 @@ import pandas as pd
 
 def validate_data(df):
     """
-    Validates supply chain inventory data.
-    Returns a list of validation message strings.
+    Executes a detailed inventory population and risk audit.
+    Identifies specific SKU-Week combinations that are below safety stock.
     """
+    if df.empty:
+        return ["⚠️ Data source is empty - no validation performed."]
+        
+    # 🟢 Column Mapping (Matching synthetic_data.csv)
+    sku_col = 'Material / SKU ID'
+    site_col = 'Site ID'
+    week_col = 'Week_Index'
+    forecast_col = 'Forecast quantity'
+    ss_col = 'Safety Stock (SS)'
+    oh_col = 'Current on-hand inventory quantity'
+    conf_supply_col = 'Confirmed supply quantities'
+    plan_supply_col = 'Planned supply quantities'
+    
+    available_cols = df.columns.tolist()
     results = []
     
-    expected_columns = [
-        "Start Inventory", "Total Forecast/Order", "Start Backorder", 
-        "Total Demand", "Planned Prod", "Confirm Prod", "Total Supply", 
-        "End. Backorder", "End. Inventory", "MSTN Thresold", 
-        "ESTN Thresold", "MSTN%", "ESTN%", "Shortage", "Excess"
-    ]
-    
-    # 1. Check for missing columns
-    missing_cols = [col for col in expected_columns if col not in df.columns]
-    if missing_cols:
-        results.append(f"❌ Missing expected columns: {', '.join(missing_cols)}")
-    else:
-        results.append("✅ All expected columns are present.")
+    # 1. 12-Week Time Horizon Check
+    if all(c in available_cols for c in [sku_col, site_col, week_col]):
+        expected_weeks = set(range(1, 13))
+        grouped = df.groupby([sku_col, site_col])[week_col].apply(set)
         
-    # Proceed to data checks only for available key columns
-    available_cols = [col for col in expected_columns if col in df.columns]
-    
-    # 2. Check for missing (NaN/Null) values
-    null_counts = df[available_cols].isnull().sum()
-    cols_with_nulls = null_counts[null_counts > 0]
-    
-    if not cols_with_nulls.empty:
-        for col, count in cols_with_nulls.items():
-            results.append(f"⚠️ Column '{col}' contains {count} missing values.")
-    else:
-        results.append("✅ No missing values found in key columns.")
+        all_ok = True
+        for (sku, site), weeks in grouped.items():
+            missing = expected_weeks - weeks
+            if missing:
+                all_ok = False
+                for m_week in sorted(list(missing)):
+                    results.append(f"❌ Data unavailable for {sku}-Week{m_week} (Site: {site})")
         
-    # 3. Check for unexpected negative values
-    non_negative_cols = [
-        "Start Inventory", "Total Forecast/Order", "Total Demand", 
-        "Total Supply", "End. Inventory", "MSTN Thresold", 
-        "ESTN Thresold", "Shortage", "Excess"
-    ]
-    
-    negative_issues = False
-    for col in non_negative_cols:
-        if col in available_cols:
-            if pd.api.types.is_numeric_dtype(df[col]):
-                negative_count = (df[col] < 0).sum()
-                if negative_count > 0:
-                    results.append(f"⚠️ Column '{col}' contains {negative_count} negative values, which is unexpected.")
-                    negative_issues = True
-                    
-    if not negative_issues:
-        results.append("✅ All applicable inventory and demand metrics are non-negative.")
+        if all_ok:
+            results.append("✅ 12 week data available for all SKUs.")
+            
+    # 2. Duplicate Records Check (SKU + Site + Week)
+    if all(c in available_cols for c in [sku_col, site_col, week_col]):
+        duplicate_rows = df[df.duplicated(subset=[sku_col, site_col, week_col], keep=False)]
         
-    # 4. Check mathematical logic (e.g. Total Supply = Planned + Confirmed)
-    if all(c in available_cols for c in ["Planned Prod", "Confirm Prod", "Total Supply"]):
-        if pd.api.types.is_numeric_dtype(df["Total Supply"]) and pd.api.types.is_numeric_dtype(df["Planned Prod"]):
-            mismatch_supply = (df["Total Supply"] != (df["Planned Prod"].fillna(0) + df["Confirm Prod"].fillna(0))).sum()
-            if mismatch_supply > 0:
-                results.append(f"⚠️ Found {mismatch_supply} rows where Total Supply does not equal Planned Prod + Confirm Prod.")
-                
-    if not any("❌" in r or "⚠️" in r for r in results):
-        results.append("🎉 Data validation passed with no major issues!")
+        if not duplicate_rows.empty:
+            # Group by the unique tuple to avoid printing the same duplicate row twice
+            duplicate_keys = duplicate_rows[[sku_col, site_col, week_col]].drop_duplicates()
+            for _, row in duplicate_keys.iterrows():
+                results.append(f"❌ Duplicate entry detected for {row[sku_col]} at {row[site_col]} for Week {row[week_col]}.")
+        else:
+            results.append("✅ No duplicate records found. Each SKU+Site+Week is unique.")
         
+
+    # 4. Zero Forecast for Active SKUs
+    if all(c in available_cols for c in [sku_col, forecast_col]):
+        sku_forecasts = df.groupby(sku_col)[forecast_col].sum()
+        zero_forecast_skus = sku_forecasts[sku_forecasts == 0].index.tolist()
+        
+        if zero_forecast_skus:
+            results.append(f"⚠️ Zero forecast for active SKUs: {', '.join(zero_forecast_skus)}. Check if demand was correctly loaded.")
+        else:
+            results.append("✅ All SKUs have non-zero forecast across the horizon.")
+            
+    # 5. Suspicious Safety Stock = 0
+    if all(c in available_cols for c in [sku_col, ss_col]):
+        ss_zero_skus = df[df[ss_col] == 0][sku_col].unique().tolist()
+        if ss_zero_skus:
+            results.append(f"⚠️ Safety Stock = 0 alert: SKUs {', '.join(ss_zero_skus)} have no buffer stock.")
+        else:
+            results.append("✅ No zero safety stock values found.")
+            
+
+
     return results
