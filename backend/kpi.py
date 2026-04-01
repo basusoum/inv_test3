@@ -1,49 +1,252 @@
 import pandas as pd
+import numpy as np
+import re
 
-def calculate_kpis(df):
+def get_categorical_variability(cv_value):
     """
-    Calculates essential population metrics for the inventory dashboard.
-    Returns exactly 4 summary metrics as requested.
+    Maps a CV value (Coefficient of Variation) to a descriptive level.
+    """
+    if pd.isna(cv_value):
+        return "N/A"
+    
+    if cv_value < 0.3:
+        return "Low"
+    elif cv_value < 0.6:
+        return "Moderate"
+    else:
+        return "High"
+
+def calculate_group_variability(df, group_col, metric_col):
+    """
+    Calculates the average Coefficient of Variation (CV) across all groups for a metric.
+    """
+    if df.empty or not metric_col or not group_col or metric_col not in df.columns:
+        return "N/A"
+    
+    temp_df = df.copy()
+    temp_df[metric_col] = pd.to_numeric(temp_df[metric_col], errors='coerce').fillna(0)
+    stats = temp_df.groupby(group_col)[metric_col].agg(['std', 'mean']).reset_index()
+    
+    def calc_cv(row):
+        if row['mean'] <= 0:
+            return 1.0 if row['std'] > 0 else 0.0
+        return row['std'] / row['mean']
+    
+    stats['cv'] = stats.apply(calc_cv, axis=1)
+    avg_cv = stats['cv'].mean()
+    return get_categorical_variability(avg_cv)
+
+def calculate_data_consistency(df):
+    """
+    Checks mathematical integrity and returns structured sub-metrics.
+    Returns: {"overall": "...", "sub_metrics": {"Rule Name": "...", ...}}
     """
     if df.empty:
-        return {}
+        return {"overall": "N/A", "sub_metrics": {}}
     
-    # 🟢 Column Mapping (Matching synthetic_data.csv)
-    sku_col = 'Material / SKU ID'
-    site_id_col = 'Site ID'
-    loc_type_col = 'Location type'
-    week_col = 'Week_Index'
+    cols = df.columns.tolist()
+    date_cols = [c for c in cols if re.match(r'\d{4}-\d{2}-\d{2}', str(c))]
     
+    def find_in_list(possible):
+        for c in cols:
+            if str(c).strip().lower() in [p.lower() for p in possible]:
+                return c
+        return None
+
+    figure_col = find_in_list(['Figure Name', 'Metric', 'Indicator'])
+    sku_col = find_in_list(['SKU', 'Material', 'Material / SKU ID'])
+    site_col = find_in_list(['Site', 'Site ID', 'Location'])
+
+    rule_stats = {"Balance": [], "Supply (Plan+Confirm)": [], "Demand": []}
+    
+    # 🟢 CASE 1: Pivoted Format
+    if figure_col and date_cols and sku_col:
+        group_cols = [sku_col]
+        if site_col: group_cols.append(site_col)
+        
+        all_checks_passed = None # For overall
+        
+        for d_col in date_cols:
+            sub_df = df[group_cols + [figure_col, d_col]].copy()
+            sub_df[d_col] = pd.to_numeric(sub_df[d_col], errors='coerce').fillna(0)
+            
+            pivoted = sub_df.pivot_table(index=group_cols, columns=figure_col, values=d_col, aggfunc='sum').reset_index()
+            p_cols = pivoted.columns.tolist()
+            
+            def get_p_col(possible):
+                return next((c for c in p_cols if str(c).strip().lower() in [p.lower() for p in possible]), None)
+
+            s_inv = get_p_col(['Start Inventory', 'Opening Stock'])
+            t_sup = get_p_col(['Total Supply', 'Total_Supply', 'Supply'])
+            t_dem = get_p_col(['Total Demand', 'Total_Demand', 'Demand'])
+            e_inv = get_p_col(['End. Inventory', 'End Inventory', 'Closing Stock'])
+            c_prd = get_p_col(['Confirm Prod', 'Confirmed supply quantities', 'Confirmed'])
+            p_prd = get_p_col(['Planned Prod', 'Planned supply quantities', 'Planned', 'Dist. Receipt Planned'])
+            f_cast = get_p_col(['Total Forecast/Order', 'Forecast quantity', 'Forecast'])
+            b_ord = get_p_col(['Start Backorder', 'Back Order quantity', 'Backorder', 'Start_Backorder'])
+
+            day_checks = []
+            if all([s_inv, t_sup, t_dem, e_inv]):
+                p = (pivoted[s_inv] + pivoted[t_sup] - pivoted[t_dem]).round(2) == pivoted[e_inv].round(2)
+                rule_stats["Balance"].append(p)
+                day_checks.append(p)
+            if all([c_prd, p_prd, t_sup]):
+                p = (pivoted[c_prd] + pivoted[p_prd]).round(2) == pivoted[t_sup].round(2)
+                rule_stats["Supply (Plan+Confirm)"].append(p)
+                day_checks.append(p)
+            elif all([c_prd, t_sup]): # Fallback if only confirm exists
+                p = pivoted[c_prd].round(2) == pivoted[t_sup].round(2)
+                rule_stats["Supply (Plan+Confirm)"].append(p)
+                day_checks.append(p)
+
+            if all([f_cast, b_ord, t_dem]):
+                p = (pivoted[f_cast] + pivoted[b_ord]).round(2) == pivoted[t_dem].round(2)
+                rule_stats["Demand"].append(p)
+                day_checks.append(p)
+            
+            if day_checks:
+                day_pass = day_checks[0]
+                for r in day_checks[1:]: day_pass = day_pass & r
+                all_checks_passed = day_pass if all_checks_passed is None else (all_checks_passed & day_pass)
+
+        # Final Score Aggregation
+        sub_results = {}
+        for k, v in rule_stats.items():
+            if v:
+                # v is a list of series (one per date)
+                total_pos = sum(s.size for s in v)
+                total_pass = sum(s.sum() for s in v)
+                sub_results[k] = f"{(total_pass / total_pos) * 100:.1f}%"
+            else:
+                sub_results[k] = "N/A"
+        
+        overall = f"{(all_checks_passed.mean() * 100):.1f}%" if all_checks_passed is not None else "N/A"
+        return {"overall": overall, "sub_metrics": sub_results}
+
+    # 🟢 CASE 2: Tabular Format
+    else:
+        start_inv = find_in_list(['Start Inventory', 'Opening Stock'])
+        total_supply = find_in_list(['Total Supply', 'Total_Supply'])
+        total_demand = find_in_list(['Total Demand', 'Total_Demand'])
+        end_inv = find_in_list(['End. Inventory', 'End Inventory'])
+        confirm_prod = find_in_list(['Confirm Prod', 'Confirmed supply quantities', 'Confirmed'])
+        planned_prod = find_in_list(['Planned Prod', 'Planned supply quantities', 'Planned', 'Dist. Receipt Planned'])
+        forecast = find_in_list(['Total Forecast/Order', 'Forecast quantity'])
+        backorder = find_in_list(['Start Backorder', 'Back Order quantity', 'Start_Backorder'])
+
+        check_df = df.copy()
+        for col in [start_inv, total_supply, total_demand, end_inv, confirm_prod, planned_prod, forecast, backorder]:
+            if col: check_df[col] = pd.to_numeric(check_df[col], errors='coerce').fillna(0)
+
+        results = []
+        sub_results = {}
+        
+        if all([start_inv, total_supply, total_demand, end_inv]):
+            p = (check_df[start_inv] + check_df[total_supply] - check_df[total_demand]).round(2) == check_df[end_inv].round(2)
+            sub_results["Balance"] = f"{p.mean()*100:.1f}%"
+            results.append(p)
+        if all([confirm_prod, planned_prod, total_supply]):
+            p = (check_df[confirm_prod] + check_df[planned_prod]).round(2) == check_df[total_supply].round(2)
+            sub_results["Supply (Plan+Confirm)"] = f"{p.mean()*100:.1f}%"
+            results.append(p)
+        elif all([confirm_prod, total_supply]):
+            p = check_df[confirm_prod].round(2) == check_df[total_supply].round(2)
+            sub_results["Supply (Plan+Confirm)"] = f"{p.mean()*100:.1f}%"
+            results.append(p)
+        
+        if all([forecast, backorder, total_demand]):
+            p = (check_df[forecast] + check_df[backorder]).round(2) == check_df[total_demand].round(2)
+            sub_results["Demand"] = f"{p.mean()*100:.1f}%"
+            results.append(p)
+
+        if not results: return {"overall": "N/A", "sub_metrics": {}}
+        
+        final_pass = results[0]
+        for r in results[1:]: final_pass = final_pass & r
+        return {"overall": f"{final_pass.mean()*100:.1f}%", "sub_metrics": sub_results}
+
+def calculate_kpis(df):
+    if df.empty: return {}
     available_cols = df.columns.tolist()
     
-    # 1. Total Records
-    total_records = f"{len(df)} rows"
-    
-    # 2. SKUs
-    unique_skus = "N/A"
-    if sku_col in available_cols:
-        unique_skus = f"{df[sku_col].nunique()} unique"
-    
-    # 3. Sites (Breakdown)
-    sites_str = "N/A"
-    if all(c in available_cols for c in [site_id_col, loc_type_col]):
-        total_sites = df[site_id_col].nunique()
-        dcs = df[df[loc_type_col] == 'DC'][site_id_col].nunique()
-        factory = df[df[loc_type_col] == 'Factory'][site_id_col].nunique()
-        sites_str = f"{total_sites} ({dcs} DCs + {factory} Factory)"
-    
-    # 4. Planning Horizon
-    time_str = "N/A"
-    if week_col in available_cols:
-        total_weeks = df[week_col].nunique()
-        time_str = f"{total_weeks} Weeks"
-    elif 'Week' in available_cols:
-        total_weeks = df['Week'].nunique()
-        time_str = f"{total_weeks} Weeks"
+    def find_col(possible_names):
+        for col in available_cols:
+            if str(col).strip().lower() in [n.lower() for n in possible_names]:
+                return col
+        return None
 
-    return {
+    date_headers = [c for c in available_cols if re.match(r'\d{4}-\d{2}-\d{2}', str(c))]
+    is_pivoted = len(date_headers) > 1
+    
+    sku_col = find_col(['SKU', 'Material', 'Material / SKU ID'])
+    site_col = find_col(['Site', 'Site ID', 'Location'])
+    loc_type_col = find_col(['Location type', 'Site Type', 'Type'])
+    week_col = find_col(['Week_Index', 'Week', 'Week Index', 'Week Number'])
+
+    total_records = f"{len(df)} rows"
+    total_cells = df.size
+    data_completeness = "N/A"
+    if total_cells > 0:
+        data_completeness = f"{(df.notnull().sum().sum() / total_cells) * 100:.1f}%"
+
+    # consistency is now an object
+    consistency_data = calculate_data_consistency(df)
+
+    unique_skus = f"{df[sku_col].nunique()} unique" if sku_col else "N/A"
+    sites_str = "N/A"
+    if site_col:
+        total_sites = df[site_col].nunique()
+        if loc_type_col:
+            dcs = df[df[loc_type_col].astype(str).str.upper().isin(['DC', 'DC_SITE', 'DC SITE'])][site_col].nunique()
+            factory = df[df[loc_type_col].astype(str).str.upper().isin(['FACTORY', 'FAC_SITE', 'FACTORY_SITE', 'FACTORY SITE'])][site_col].nunique()
+            sites_str = f"{total_sites} ({dcs} DCs + {factory} Factory)"
+        else:
+            sites_str = f"{total_sites} sites"
+            
+    if is_pivoted:
+        # Natural sorting for dates or strings like "Week_1"
+        def natural_sort_key(x):
+            try: return pd.to_datetime(str(x)).timestamp()
+            except:
+                # Extract all numbers and convert to ints for comparison
+                parts = re.findall(r'\d+|\D+', str(x))
+                return [int(p) if p.isdigit() else p.lower() for p in parts]
+        
+        sorted_weeks = sorted(date_headers, key=natural_sort_key)
+        time_data = {
+            "value": f"{len(date_headers)} Weeks (Pivoted)",
+            "weeks": sorted_weeks
+        }
+    elif week_col:
+        unique_weeks = df[week_col].dropna().unique().tolist()
+        def natural_sort_key_val(x):
+            parts = re.findall(r'\d+|\D+', str(x))
+            return [int(p) if p.isdigit() else p.lower() for p in parts]
+        
+        sorted_weeks_data = sorted(unique_weeks, key=natural_sort_key_val)
+        time_data = {
+            "value": f"{len(sorted_weeks_data)} Weeks",
+            "weeks": [str(w) for w in sorted_weeks_data]
+        }
+    else:
+        time_data = "N/A"
+
+    kpis = {
         "Total Records": total_records,
+        "Data Completeness": data_completeness,
+        "Data Consistency": consistency_data,
         "SKUs": unique_skus,
         "Sites": sites_str,
-        "Planning Horizon": time_str
+        "Planning Horizon": time_data
     }
+
+    variability_metrics = {"Demand Variability": "N/A", "Forecast Variability": "N/A", "Supply Variability": "N/A"}
+    if not is_pivoted and sku_col:
+        demand_col = find_col(['Total Demand', 'Demand'])
+        forecast_col = find_col(['Total Forecast/Order', 'Forecast'])
+        supply_col = find_col(['Total Supply', 'Supply', 'Confirmed supply quantities'])
+        variability_metrics["Demand Variability"] = calculate_group_variability(df, sku_col, demand_col) if demand_col else "N/A"
+        variability_metrics["Forecast Variability"] = calculate_group_variability(df, sku_col, forecast_col) if forecast_col else "N/A"
+        variability_metrics["Supply Variability"] = calculate_group_variability(df, sku_col, supply_col) if supply_col else "N/A"
+
+    return {"kpis": kpis, "variability_metrics": variability_metrics}

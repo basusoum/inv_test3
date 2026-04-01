@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { UploadCloud, CheckCircle2, AlertTriangle, XCircle, FileSpreadsheet, Database, DatabaseZap, Activity } from 'lucide-react';
+import { 
+  UploadCloud, 
+  CheckCircle2, 
+  AlertTriangle, 
+  XCircle, 
+  FileSpreadsheet, 
+  Database, 
+  Activity,
+  FileText
+} from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function DataValidationTab({ validationState, setValidationState }) {
@@ -37,7 +46,6 @@ export default function DataValidationTab({ validationState, setValidationState 
 
   const handleDbChange = (e) => {
     setDbConfig({ ...dbConfig, [e.target.name]: e.target.value });
-    // Reset connection status if fields change
     if (connectionStatus) {
       setConnectionStatus(null);
       setConnectionMsg('');
@@ -53,7 +61,7 @@ export default function DataValidationTab({ validationState, setValidationState 
     setError(null);
     setConnectionStatus(null);
     setConnectionMsg('');
-    setResult(null); // Clear previous results
+    setResult(null);
 
     try {
       const response = await fetch('http://127.0.0.1:8000/api/test_db_connection', {
@@ -81,7 +89,6 @@ export default function DataValidationTab({ validationState, setValidationState 
   const handleValidation = async () => {
     setLoading(true);
     setError(null);
-    // Don't fully clear result, so we keep preview data if we had it, or we just overwrite.
     
     try {
       let response;
@@ -112,7 +119,7 @@ export default function DataValidationTab({ validationState, setValidationState 
 
       const data = await response.json();
       if (data.status === 'success') {
-        setResult(data); // Overwrites test result with full result including validation and KPIs
+        setResult(data);
       } else {
         setError(data.message || 'Validation failed');
       }
@@ -124,10 +131,8 @@ export default function DataValidationTab({ validationState, setValidationState 
   };
 
   const renderIcon = (msg) => {
-    if (msg.includes('✅') || msg.includes('🎉')) return <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 shrink-0" />;
-    if (msg.includes('❌') || msg.includes('🚩')) return <XCircle className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />;
-    if (msg.includes('⚠️')) return <AlertTriangle className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />;
-    return <CheckCircle2 className="w-5 h-5 text-slate-600 mt-0.5 shrink-0" />;
+    if (msg.includes('✅') || msg.includes('🎉') || !msg.includes('❌')) return <CheckCircle2 className="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" />;
+    return <XCircle className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />;
   };
 
   const cleanMessage = (msg) => {
@@ -136,195 +141,287 @@ export default function DataValidationTab({ validationState, setValidationState 
 
   return (
     <div className="flex flex-col h-full overflow-y-auto pr-2 custom-scrollbar no-scrollbar">
+      {/* Header Section */}
       <div className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-slate-900 tracking-tight mb-2">Data Source Configuration</h2>
-        <p className="text-sm text-slate-600">Connect a database or upload a file to run integrity checks and generate KPIs.</p>
+        <h2 className="text-3xl font-display font-bold text-[#0F172A] tracking-tight mb-2">Data Source Configuration</h2>
+        <p className="text-base text-slate-600">Connect a database or upload a file to run integrity checks and generate KPIs.</p>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        {/* Source Configuration Section */}
-        <div className="xl:col-span-4 space-y-4">
-          <div className="glass p-6 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col items-stretch outline-none">
-            {/* Toggle */}
-            <div className="flex bg-slate-100 p-1 rounded-xl mb-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        {/* Configuration Panel (Left - 1/3) */}
+        <div className="xl:col-span-4 glass p-8 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col items-center">
+          {/* Tabs Toggle */}
+          <div className="flex bg-slate-100/80 p-1.5 rounded-2xl w-full mb-8">
+            <button
+              onClick={() => { setDataSource('file'); setError(null); setConnectionStatus(null); }}
+              className={`flex-1 flex items-center justify-center gap-2.5 py-3 text-sm font-semibold rounded-xl transition-all ${
+                dataSource === 'file' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+              }`}
+            >
+              <UploadCloud className="w-4.5 h-4.5" /> File Upload
+            </button>
+            <button
+              onClick={() => { setDataSource('db'); setError(null); }}
+              className={`flex-1 flex items-center justify-center gap-2.5 py-3 text-sm font-semibold rounded-xl transition-all ${
+                dataSource === 'db' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+              }`}
+            >
+              <Database className="w-4.5 h-4.5" /> Database
+            </button>
+          </div>
+          
+          {/* File Upload Section */}
+          {dataSource === 'file' && (
+            <div className="w-full">
+              <div className="relative border-2 border-dotted border-slate-200 rounded-3xl p-12 hover:bg-slate-50/50 transition-colors text-center group mb-8 flex flex-col items-center justify-center min-h-[220px]">
+                <input
+                  type="file"
+                  accept=".csv, .xlsx, .xls"
+                  onChange={handleFileChange}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                />
+                
+                {file ? (
+                  <div className="flex flex-col items-center animate-fade-in">
+                    <FileSpreadsheet className="w-12 h-12 text-blue-500 mb-4" />
+                    <p className="text-sm text-[#0F172A] font-bold mb-1 max-w-[200px] truncate">{file.name}</p>
+                    <p className="text-xs text-slate-400 font-mono">{(file.size / 1024 / 1024).toFixed(4)} MB</p>
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center">
+                    <UploadCloud className="w-12 h-12 text-slate-300 mb-4 group-hover:text-blue-400 transition-colors" />
+                    <p className="text-sm text-[#0F172A] font-bold mb-1">Choose CSV or Excel file</p>
+                    <p className="text-xs text-slate-400">Drag and drop or click to browse</p>
+                  </div>
+                )}
+              </div>
               <button
-                onClick={() => { setDataSource('file'); setError(null); setConnectionStatus(null); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-lg transition-all ${
-                  dataSource === 'file' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-                }`}
+                onClick={handleValidation}
+                disabled={loading}
+                className="w-full btn-primary py-4 px-6 text-base font-bold flex justify-center items-center gap-3"
               >
-                <UploadCloud className="w-4 h-4" /> File Upload
-              </button>
-              <button
-                onClick={() => { setDataSource('db'); setError(null); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-medium rounded-lg transition-all ${
-                  dataSource === 'db' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-                }`}
-              >
-                <Database className="w-4 h-4" /> Database
+                {loading ? "Processing..." : "Run Validation & KPIs"}
               </button>
             </div>
-            
-            {/* File Upload Form */}
-            {dataSource === 'file' && (
-              <>
-                <div className="relative border-2 border-dashed border-slate-200 rounded-xl p-8 hover:bg-slate-50 transition-colors text-center group mb-4">
-                  <input
-                    type="file"
-                    accept=".csv, .xlsx, .xls"
-                    onChange={handleFileChange}
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                  />
-                  <FileSpreadsheet className="w-8 h-8 text-slate-400 mx-auto mb-3 group-hover:text-blue-600 transition-colors" />
-                  <p className="text-sm text-slate-900 font-medium mb-1 truncate px-2">
-                    {file ? file.name : "Choose CSV or Excel file"}
-                  </p>
-                  <p className="text-xs text-slate-500">
-                    {file ? `${(file.size / 1024 / 1024).toFixed(2)} MB` : "Drag and drop or click to browse"}
-                  </p>
-                </div>
-                <button
-                  onClick={handleValidation}
-                  disabled={loading}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all flex justify-center items-center gap-2"
-                >
-                  {loading ? "Processing..." : "Run Validation & KPIs"}
-                </button>
-              </>
-            )}
+          )}
 
-            {/* DB Connection Form */}
-            {dataSource === 'db' && (
-              <div className="space-y-4 animate-fade-in">
+          {/* Database Section */}
+          {dataSource === 'db' && (
+            <div className="w-full space-y-5 animate-fade-in">
+              {/* Database configuration inputs (skipped for brevity but maintained logic) */}
+              <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Database Type</label>
-                  <select name="db_type" value={dbConfig.db_type} onChange={handleDbChange} className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer shadow-sm">
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Database Type</label>
+                  <select name="db_type" value={dbConfig.db_type} onChange={handleDbChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-[#0F172A] focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer">
                     <option value="oracle">Oracle Database</option>
                     <option value="sqlserver">SQL Server</option>
                   </select>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Host</label>
-                    <input type="text" name="host" value={dbConfig.host} onChange={handleDbChange} placeholder="localhost" className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-sm" />
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Host</label>
+                    <input type="text" name="host" value={dbConfig.host} onChange={handleDbChange} placeholder="localhost" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Port</label>
-                    <input type="text" name="port" value={dbConfig.port} onChange={handleDbChange} placeholder={dbConfig.db_type === 'oracle' ? '1521' : '1433'} className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-sm" />
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Port</label>
+                    <input type="text" name="port" value={dbConfig.port} onChange={handleDbChange} placeholder={dbConfig.db_type === 'oracle' ? '1521' : '1433'} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">{dbConfig.db_type === 'oracle' ? 'Service Name / SID' : 'Database Name'}</label>
-                  <input type="text" name="database" value={dbConfig.database} onChange={handleDbChange} placeholder="ORCL" className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-sm" />
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Database / SID</label>
+                  <input type="text" name="database" value={dbConfig.database} onChange={handleDbChange} placeholder="DB_NAME" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Username</label>
-                    <input type="text" name="username" value={dbConfig.username} onChange={handleDbChange} className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-sm" />
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Username</label>
+                    <input type="text" name="username" value={dbConfig.username} onChange={handleDbChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
-                    <input type="password" name="password" value={dbConfig.password} onChange={handleDbChange} className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-sm" />
+                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Password</label>
+                    <input type="password" name="password" value={dbConfig.password} onChange={handleDbChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Query or Table Name</label>
-                  <textarea name="query" value={dbConfig.query} onChange={handleDbChange} placeholder="SELECT * FROM inventory_table" rows="2" className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 shadow-sm resize-none"></textarea>
-                </div>
-                
-                {/* Connection Feedback Banner */}
-                {connectionStatus === 'success' && (
-                  <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-700 text-xs font-medium flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    {connectionMsg}
-                  </div>
-                )}
-                {connectionStatus === 'error' && (
-                  <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-xs font-medium flex items-center gap-2">
-                    <XCircle className="w-4 h-4 text-red-500 shrink-0" />
-                    {connectionMsg}
-                  </div>
-                )}
-
-                {/* DB Actions */}
-                <div className="flex flex-col gap-2 mt-2">
-                  <button
-                    onClick={handleTestConnection}
-                    disabled={testLoading}
-                    className="w-full bg-slate-50 border border-slate-200 hover:bg-slate-100/50 text-slate-700 font-semibold py-2.5 px-4 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all flex justify-center items-center gap-2 shadow-sm"
-                  >
-                    <Activity className="w-4 h-4" />
-                    {testLoading ? "Testing Connection..." : "Test Connection"}
-                  </button>
-                  <button
-                    onClick={handleValidation}
-                    disabled={loading || connectionStatus !== 'success'}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-all flex justify-center items-center gap-2"
-                  >
-                    {loading ? "Processing Data..." : "Run Full Validation"}
-                  </button>
+                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">SQL Query</label>
+                  <textarea name="query" value={dbConfig.query} onChange={handleDbChange} rows="3" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
                 </div>
               </div>
-            )}
+              
+              {connectionStatus && (
+                <div className={`p-4 rounded-xl text-xs font-bold flex items-center gap-3 border ${
+                  connectionStatus === 'success' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-red-50 text-red-700 border-red-100'
+                }`}>
+                  {connectionStatus === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
+                  {connectionMsg}
+                </div>
+              )}
 
-            {error && dataSource === 'file' && (
-              <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-xs font-medium flex items-center gap-2">
-                <XCircle className="w-4 h-4 text-red-500 shrink-0" />
-                {error}
+              <div className="flex flex-col gap-3">
+                <button
+                  onClick={handleTestConnection}
+                  disabled={testLoading}
+                  className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-6 rounded-xl transition-all flex justify-center items-center gap-2.5"
+                >
+                  <Activity className="w-4 h-4" /> {testLoading ? "Testing..." : "Test Connection"}
+                </button>
+                <button
+                  onClick={handleValidation}
+                  disabled={loading || connectionStatus !== 'success'}
+                  className="btn-primary w-full py-4 text-base font-bold"
+                >
+                  {loading ? "Processing..." : "Run Database Validation"}
+                </button>
               </div>
-            )}
-            {error && dataSource === 'db' && !connectionStatus && (
-               <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-xs font-medium flex items-center gap-2">
-                 <AlertTriangle className="w-4 h-4 text-red-500 shrink-0" />
-                 {error}
-               </div>
-            )}
-          </div>
+            </div>
+          )}
+
+          {error && (
+            <div className="mt-6 w-full p-4 bg-red-50 border border-red-100 rounded-2xl text-red-600 text-sm font-semibold flex items-center gap-3 animate-slide-up">
+              <AlertTriangle className="w-5 h-5 text-red-500 shrink-0" />
+              {error}
+            </div>
+          )}
         </div>
 
-        {/* Results Section */}
-        <div className="xl:col-span-8 space-y-6 pb-12">
+        {/* Results Panel (Right - 2/3) */}
+        <div className="xl:col-span-8 space-y-8 h-full flex flex-col">
           {result ? (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8 flex-1">
               
-              {/* KPIs Grid - 4 cards side-by-side */}
-              {result.kpis && Object.keys(result.kpis).length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {Object.entries(result.kpis).map(([key, value]) => (
-                    <div key={key} className="glass p-5 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-center min-h-[90px]">
-                      <p className="text-[10px] uppercase tracking-wider text-slate-500 font-mono mb-2" title={key}>{key}</p>
-                      <p className="text-base font-bold text-slate-900 leading-tight">
-                        {typeof value === 'number' ? value.toLocaleString() : value}
-                      </p>
-                    </div>
-                  ))}
+              {/* KPI Cards Grid (6 side-by-side) */}
+              {result.kpis && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+                  {Object.entries(result.kpis).map(([key, value]) => {
+                    const isConsistency = key === "Data Consistency";
+                    const isCompleteness = key === "Data Completeness";
+                    const isHorizon = key === "Planning Horizon";
+                    const showTooltip = isConsistency || isCompleteness || isHorizon;
+                    
+                    // Handle structured values
+                    const isObject = typeof value === 'object' && value !== null;
+                    const displayValue = isObject ? value.value || value.overall : value;
+                    
+                    let tooltipContent = null;
+                    
+                    if (isConsistency && isObject && value.sub_metrics) {
+                      tooltipContent = (
+                        <div className="flex flex-col gap-1 items-start min-w-[180px]">
+                          <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Calculation Math:</span>
+                          {Object.entries(value.sub_metrics).map(([rule, pct]) => (
+                            <div key={rule} className="flex justify-between w-full gap-4 text-[9px]">
+                              <span>{rule}:</span>
+                              <span className="font-mono text-blue-300 font-bold">{pct}</span>
+                            </div>
+                          ))}
+                        </div>
+                      );
+                    } else if (isCompleteness) {
+                      tooltipContent = (value === "100.0%" || value === "100%") 
+                        ? "No missing values" 
+                        : "Missing values found in data";
+                    } else if (isHorizon && isObject && value.weeks) {
+                      tooltipContent = (
+                        <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[140px]">
+                          <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Weeks Detected:</span>
+                          <div className="grid grid-cols-1 gap-1 w-full">
+                            {value.weeks.map((w, idx) => (
+                              <div key={idx} className="text-[9px] font-mono text-blue-200 py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
+                                {w}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <div key={key} className="glass p-6 rounded-2xl flex flex-col items-start min-h-[110px] relative group border border-slate-200/50 hover:border-blue-400/30 transition-all duration-300">
+                        {showTooltip && tooltipContent && (
+                          <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-900/95 backdrop-blur-xl text-white text-[10px] py-4 px-4 rounded-xl left-1/2 -translate-x-1/2 pointer-events-auto z-50 shadow-2xl border border-white/10 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-slate-900/95 ${(isConsistency || isHorizon) ? '-top-40' : '-top-14'} transform group-hover:-translate-y-1`}>
+                            {tooltipContent}
+                          </div>
+                        )}
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.1em] mb-4 font-mono">{key}</p>
+                        <p className="text-xl font-bold text-[#0F172A] leading-tight">
+                          {typeof displayValue === 'string' ? displayValue : displayValue?.toLocaleString()}
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
+              {/* Side-by-Side: Variability (Left) & Report (Right) */}
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+                
+                {/* Variability Metrics Section (Left - 1/4) */}
+                {result.variability_metrics && (
+                  <div className="lg:col-span-1 glass p-8 rounded-[2rem] border border-slate-200/60 bg-white/50 shadow-sm h-full flex flex-col">
+                    <div className="flex flex-col gap-1 mb-6">
+                      <h3 className="text-base font-bold text-[#0F172A]">Variability Metrics</h3>
+                      <div className="h-px w-24 bg-slate-200 mt-1"></div>
+                    </div>
+                    
+                    <div className="space-y-6">
+                      {Object.entries(result.variability_metrics).map(([key, value]) => (
+                        <div key={key} className="flex flex-col gap-2 py-1">
+                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{key.split(' ')[0]}</span>
+                          <div>
+                             <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${
+                               value === 'High' ? 'bg-red-50 text-red-600 border border-red-100' :
+                               value === 'Moderate' ? 'bg-amber-50 text-amber-600 border border-amber-100' :
+                               value === 'Low' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' :
+                               'bg-slate-50 text-slate-400 border border-slate-100'
+                             }`}>
+                               {value}
+                             </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
+                {/* Inspection Report Grid (Right - 3/4) */}
+                <div className={`${result.variability_metrics ? 'lg:col-span-3' : 'lg:col-span-4'} glass p-10 rounded-[2.5rem] h-full flex flex-col`}>
+                  <div className="flex items-center gap-4 mb-10">
+                    <div className="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center border border-blue-100">
+                      <CheckCircle2 className="w-4.5 h-4.5 text-blue-600" />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#0F172A]">Inspection Report</h3>
+                  </div>
 
-              {/* Validation Messages - only show if validation exists */}
-              {result.validation && result.validation.length > 0 && (
-                <div className="glass p-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
-                  <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600" /> 
-                    Inspection Report
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {result.validation.map((msg, i) => (
-                      <div key={i} className="flex gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200 items-start">
-                        {renderIcon(msg)}
-                        <p className="text-sm text-slate-700 leading-snug pt-0.5">{cleanMessage(msg)}</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {(result.validation || []).map((msg, i) => (
+                      <div key={i} className="flex gap-4 bg-slate-50/70 p-6 rounded-2xl border border-slate-100/80 items-center">
+                        <div className="shrink-0">
+                          {renderIcon(msg)}
+                        </div>
+                        <p className="text-sm font-medium text-slate-700 leading-normal">
+                          {cleanMessage(msg)}
+                        </p>
                       </div>
                     ))}
+                    {(!result.validation || result.validation.length === 0) && (
+                      <div className="col-span-2 py-10 text-center">
+                        <p className="text-slate-400 font-medium">No validation messages found.</p>
+                      </div>
+                    )}
                   </div>
                 </div>
-              )}
+              </div>
 
             </motion.div>
           ) : (
-             <div className="h-full min-h-[300px] flex items-center justify-center border border-dashed border-slate-200 rounded-2xl bg-white shadow-sm mt-0">
-                <p className="text-sm text-slate-500 font-medium tracking-wide">Configure a data source to see validation insights and preview data.</p>
+             <div className="flex-1 flex items-center justify-center border-2 border-dotted border-slate-200 rounded-[2.5rem] bg-white group min-h-[500px]">
+                <div className="text-center group-hover:scale-105 transition-transform duration-500">
+                  <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <Activity className="w-8 h-8 text-slate-300" />
+                  </div>
+                  <p className="text-base text-slate-400 font-medium max-w-xs mx-auto">
+                    Configure a data source to see validation insights and preview data.
+                  </p>
+                </div>
              </div>
           )}
         </div>

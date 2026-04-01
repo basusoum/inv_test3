@@ -237,7 +237,7 @@ async def validate_file_endpoint(file: UploadFile = File(...)):
         return {
             "status": "success",
             "validation": validation_results,
-            "kpis": kpi_results
+            **kpi_results
         }
     except Exception as e:
         traceback.print_exc()
@@ -265,7 +265,7 @@ async def validate_db_endpoint(payload: DBConnectionPayload):
         return {
             "status": "success",
             "validation": validation_results,
-            "kpis": kpi_results
+            **kpi_results
         }
     except Exception as e:
         traceback.print_exc()
