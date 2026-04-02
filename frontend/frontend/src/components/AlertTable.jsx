@@ -40,6 +40,7 @@ const ALL_COLS = [
   { key: 'Excess',         label: 'Excess',      mono: true        },
   { key: 'MSTN%',          label: 'MSTN%',       mono: true        },
   { key: 'ESTN%',          label: 'ESTN%',       mono: true        },
+  { key: 'Value Impact',   label: 'Impact ($)',  mono: true        },
   { key: '_trend',         label: 'Trend',       mono: true, computed: true },
   { key: 'RCA_Summary',    label: 'RCA',         wide: true        },
   { key: 'Agentic_RCA',    label: 'Agentic RCA', wide: true        },
@@ -47,7 +48,7 @@ const ALL_COLS = [
 
 const DEFAULT_VISIBLE = new Set([
   'Priority', 'Priority_Score', 'Alert_ID', 'SKU', 'Site',
-  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'RCA_Summary', 'Agentic_RCA',
+  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'Value Impact', 'RCA_Summary', 'Agentic_RCA',
 ])
 
 const PAGE_SIZES = [25, 50, 100]
@@ -467,6 +468,15 @@ export default function AlertTable({ data }) {
         const p = Number(val)
         const c = p > 20 ? 'text-red-500' : p > 0 ? 'text-orange-500' : 'text-slate-600'
         return <span className={clsx('font-mono text-[11px]', p > 0 && 'font-semibold', c)}>{val}%</span>
+      }
+
+      case 'Value Impact': {
+        const isShortage = Number(row['Shortage'] || 0) > 0
+        return val > 0
+          ? <span className={clsx('font-mono font-bold', isShortage ? 'text-red-500' : 'text-amber-600')}>
+              ${Number(val).toLocaleString()}
+            </span>
+          : <span className="text-slate-400">—</span>
       }
 
       case '_trend': {

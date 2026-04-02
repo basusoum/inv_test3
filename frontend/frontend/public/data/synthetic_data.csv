@@ -1,361 +1,361 @@
-﻿Material / SKU ID,Material description,Business Unit,Site ID,Site Description,Location type,Category,Safety Stock (SS),Maximum Stock (Max),Replenishment / transportation lead time,Current on-hand inventory quantity,Safety Stock (Days),Cycle Stock (Units),Cycle Stock (Days),Maximum Stock (Days),Week,Week_Index,Forecast quantity,Confirmed supply quantities,Planned supply quantities,Supply status
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_1,1,44,0,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_2,2,26,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_3,3,33,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_4,4,42,91,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_5,5,33,96,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_6,6,45,0,75,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_7,7,44,231,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_8,8,28,0,111,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_9,9,39,0,52,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_10,10,44,75,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_11,11,26,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,Week_12,12,32,234,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_1,1,18,52,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_2,2,16,0,17,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_3,3,19,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_4,4,20,35,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_5,5,12,34,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_6,6,21,121,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_7,7,20,0,42,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_8,8,18,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_9,9,17,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_10,10,22,29,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_11,11,17,105,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,70,161,4,10,28,70,28,64,Week_12,12,16,0,31,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_1,1,28,66,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_2,2,39,99,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_3,3,37,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_4,4,42,97,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_5,5,43,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_6,6,35,63,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_7,7,42,0,69,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_8,8,32,0,42,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_9,9,37,208,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_10,10,33,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_11,11,34,176,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,137,365,4,1,28,137,28,75,Week_12,12,22,82,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_1,1,85,749,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_2,2,98,168,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_3,3,104,246,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_4,4,98,0,241,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_5,5,125,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_6,6,70,270,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_7,7,78,234,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_8,8,87,0,198,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_9,9,111,249,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_10,10,74,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_11,11,90,283,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,393,1440,3,276,28,295,21,103,Week_12,12,80,0,227,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_1,1,54,0,62,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_2,2,66,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_3,3,37,362,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_4,4,65,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_5,5,58,91,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_6,6,65,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_7,7,54,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_8,8,39,134,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_9,9,44,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_10,10,40,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_11,11,43,0,78,None
-SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,210,547,3,88,28,158,21,73,Week_12,12,54,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_1,1,267,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_2,2,608,791,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_3,3,223,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_4,4,221,721,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_5,5,454,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_6,6,465,959,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_7,7,134,1711,0,Confirmed
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_8,8,457,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_9,9,104,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_10,10,564,0,0,None
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_11,11,316,0,387,None
-SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,962,3059,5,791,28,1202,35,89,Week_12,12,0,610,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_1,1,102,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_2,2,164,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_3,3,87,0,200,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_4,4,107,204,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_5,5,59,0,99,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_6,6,99,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_7,7,94,0,208,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_8,8,72,146,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_9,9,137,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_10,10,127,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_11,11,112,535,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,372,870,2,836,28,186,14,65,Week_12,12,81,143,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_1,1,22,46,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_2,2,35,165,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_3,3,31,209,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_4,4,33,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_5,5,19,54,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_6,6,36,0,32,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_7,7,29,0,53,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_8,8,30,0,49,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_9,9,35,0,46,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_10,10,19,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_11,11,28,42,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,107,413,3,31,28,80,21,108,Week_12,12,31,0,58,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_1,1,122,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_2,2,135,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_3,3,116,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_4,4,134,192,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_5,5,126,237,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_6,6,105,0,315,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_7,7,105,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_8,8,111,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_9,9,104,315,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_10,10,141,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_11,11,77,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,480,1910,3,385,28,360,21,111,Week_12,12,90,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_1,1,105,0,225,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_2,2,73,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_3,3,91,0,226,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_4,4,75,159,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_5,5,111,0,133,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_6,6,97,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_7,7,90,180,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_8,8,90,187,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_9,9,96,0,103,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_10,10,78,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_11,11,73,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,322,1190,2,658,28,161,14,103,Week_12,12,83,130,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_1,1,27,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_2,2,19,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_3,3,13,0,43,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_4,4,28,48,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_5,5,23,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_6,6,18,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_7,7,25,64,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_8,8,20,65,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_9,9,22,51,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_10,10,22,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_11,11,28,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,88,227,4,253,28,88,28,72,Week_12,12,26,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_1,1,165,0,0,None
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_2,2,209,954,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_3,3,603,914,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_4,4,291,1127,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_5,5,0,841,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_6,6,244,931,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_7,7,398,994,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_8,8,366,875,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_9,9,0,2878,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_10,10,577,775,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_11,11,273,1328,0,Confirmed
-SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1369,4610,4,2163,28,1369,28,94,Week_12,12,0,2849,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_1,1,122,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_2,2,158,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_3,3,99,206,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_4,4,145,583,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_5,5,122,0,176,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_6,6,108,257,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_7,7,143,831,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_8,8,112,0,295,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_9,9,101,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_10,10,172,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_11,11,119,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,458,1299,3,691,28,344,21,79,Week_12,12,132,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_1,1,44,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_2,2,38,0,85,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_3,3,50,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_4,4,47,0,45,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_5,5,29,99,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_6,6,52,258,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_7,7,61,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_8,8,32,106,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_9,9,50,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_10,10,40,0,111,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_11,11,31,97,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,168,474,3,347,28,126,21,79,Week_12,12,31,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_1,1,54,159,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_2,2,55,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_3,3,66,201,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_4,4,56,172,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_5,5,72,0,181,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_6,6,76,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_7,7,77,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_8,8,60,201,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_9,9,55,187,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_10,10,48,168,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_11,11,49,424,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,288,662,2,520,28,144,14,64,Week_12,12,74,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_1,1,148,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_2,2,85,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_3,3,67,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_4,4,75,219,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_5,5,107,179,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_6,6,93,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_7,7,113,289,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_8,8,100,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_9,9,108,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_10,10,114,0,286,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_11,11,79,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,391,1430,2,690,28,196,14,102,Week_12,12,110,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_1,1,37,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_2,2,30,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_3,3,52,0,87,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_4,4,22,63,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_5,5,54,0,99,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_6,6,32,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_7,7,33,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_8,8,27,98,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_9,9,40,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_10,10,42,68,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_11,11,42,235,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,148,335,2,5,28,74,14,63,Week_12,12,38,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_1,1,0,1062,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_2,2,407,1269,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_3,3,1037,2516,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_4,4,278,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_5,5,515,3496,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_6,6,1120,0,1046,None
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_7,7,405,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_8,8,187,1303,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_9,9,236,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_10,10,756,0,0,None
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_11,11,0,952,0,Confirmed
-SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1453,4200,7,2253,28,2543,49,81,Week_12,12,0,1266,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_1,1,57,0,168,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_2,2,65,0,91,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_3,3,88,0,214,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_4,4,61,0,174,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_5,5,66,122,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_6,6,95,209,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_7,7,66,208,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_8,8,68,397,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_9,9,83,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_10,10,55,203,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_11,11,61,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,303,729,3,576,28,227,21,67,Week_12,12,79,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_1,1,110,0,267,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_2,2,94,224,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_3,3,114,462,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_4,4,81,215,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_5,5,94,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_6,6,102,0,151,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_7,7,78,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_8,8,64,556,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_9,9,67,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_10,10,122,649,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_11,11,140,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,Week_12,12,131,0,158,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_1,1,70,525,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_2,2,66,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_3,3,65,0,96,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_4,4,83,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_5,5,80,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_6,6,43,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_7,7,69,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_8,8,70,0,125,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_9,9,60,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_10,10,65,0,190,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_11,11,88,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,277,807,4,419,28,277,28,82,Week_12,12,82,505,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_1,1,48,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_2,2,50,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_3,3,47,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_4,4,56,120,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_5,5,51,114,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_6,6,54,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_7,7,43,127,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_8,8,68,0,144,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_9,9,62,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_10,10,63,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_11,11,49,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,206,506,2,403,28,103,14,69,Week_12,12,44,88,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_1,1,33,0,92,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_2,2,33,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_3,3,38,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_4,4,50,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_5,5,39,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_6,6,50,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_7,7,45,91,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_8,8,40,252,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_9,9,43,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_10,10,38,99,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_11,11,23,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,164,555,3,68,28,123,21,95,Week_12,12,38,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_1,1,224,1208,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_2,2,462,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_3,3,335,1056,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_4,4,236,725,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_5,5,209,0,963,None
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_6,6,426,2239,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_7,7,1205,3153,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_8,8,0,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_9,9,951,0,0,None
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_10,10,0,0,657,None
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_11,11,593,1320,0,Confirmed
-SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1329,3614,4,2683,28,1329,28,76,Week_12,12,0,0,801,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_1,1,64,427,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_2,2,56,122,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_3,3,79,403,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_4,4,64,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_5,5,63,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_6,6,75,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_7,7,55,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_8,8,79,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_9,9,56,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_10,10,80,103,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_11,11,45,305,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,248,991,3,278,28,186,21,112,Week_12,12,50,94,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_1,1,79,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_2,2,83,233,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_3,3,95,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_4,4,76,0,237,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_5,5,98,0,107,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_6,6,105,141,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_7,7,69,235,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_8,8,98,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_9,9,102,0,209,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_10,10,70,146,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_11,11,117,0,219,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,319,714,4,817,28,319,28,63,Week_12,12,94,360,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_1,1,99,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_2,2,100,199,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_3,3,68,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_4,4,80,172,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_5,5,84,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_6,6,98,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_7,7,85,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_8,8,113,708,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_9,9,105,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_10,10,115,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_11,11,114,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,377,1486,4,787,28,377,28,110,Week_12,12,116,265,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_1,1,101,734,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_2,2,108,287,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_3,3,105,203,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_4,4,132,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_5,5,76,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_6,6,120,0,265,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_7,7,116,687,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_8,8,106,0,302,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_9,9,95,719,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_10,10,109,249,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_11,11,130,295,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,421,1553,3,1499,28,316,21,103,Week_12,12,73,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_1,1,71,0,84,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_2,2,86,479,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_3,3,92,0,241,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_4,4,97,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_5,5,87,0,93,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_6,6,72,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_7,7,76,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_8,8,62,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_9,9,94,146,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_10,10,77,199,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_11,11,95,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,322,1062,4,398,28,322,28,92,Week_12,12,74,225,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_1,1,1320,1226,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_2,2,606,2560,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_3,3,172,0,1190,None
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_4,4,0,0,811,None
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_5,5,141,1348,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_6,6,922,0,892,None
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_7,7,708,979,0,Confirmed
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_8,8,865,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_9,9,697,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_10,10,600,0,813,None
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_11,11,944,0,0,None
-SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1687,5806,4,3779,28,1687,28,96,Week_12,12,0,0,0,None
+﻿Material / SKU ID,Material description,Business Unit,Site ID,Site Description,Location type,Category,Safety Stock (SS),Maximum Stock (Max),Replenishment / transportation lead time,Current on-hand inventory quantity,Safety Stock (Days),Cycle Stock (Units),Cycle Stock (Days),Maximum Stock (Days),Unit Price,Week,Week_Index,Forecast quantity,Confirmed supply quantities,Planned supply quantities,Supply status
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_1,1,49,0,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_2,2,36,0,84,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_3,3,33,96,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_4,4,45,0,75,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_5,5,44,231,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_6,6,28,0,111,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_7,7,39,0,52,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_8,8,44,75,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_9,9,26,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_10,10,32,234,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_11,11,40,113,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,152,546,4,182,28,152,28,101,27.91,Week_12,12,35,0,38,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_1,1,47,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_2,2,50,87,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_3,3,29,84,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_4,4,52,295,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_5,5,49,0,103,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_6,6,45,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_7,7,42,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_8,8,56,71,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_9,9,43,257,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_10,10,40,0,77,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_11,11,36,82,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,171,395,4,471,28,171,28,65,28.03,Week_12,12,49,123,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_1,1,55,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_2,2,61,142,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_3,3,64,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_4,4,52,92,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_5,5,63,0,101,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_6,6,47,0,62,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_7,7,54,305,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_8,8,48,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_9,9,50,258,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_10,10,33,121,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_11,11,43,383,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,201,663,2,458,28,100,14,92,16.37,Week_12,12,50,86,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_1,1,64,151,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_2,2,60,0,148,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_3,3,77,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_4,4,43,165,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_5,5,48,143,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_6,6,53,0,121,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_7,7,68,152,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_8,8,45,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_9,9,55,173,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_10,10,49,0,139,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_11,11,62,0,71,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,241,960,2,885,28,120,14,112,10.21,Week_12,12,76,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_1,1,70,680,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_2,2,121,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_3,3,110,171,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_4,4,122,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_5,5,101,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_6,6,74,252,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_7,7,83,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_8,8,76,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_9,9,81,0,146,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_10,10,101,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_11,11,103,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,394,1017,4,1102,28,394,28,72,20.99,Week_12,12,114,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_1,1,229,2401,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_2,2,351,0,866,None
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_3,3,552,2062,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_4,4,374,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_5,5,252,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_6,6,457,0,0,None
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_7,7,146,0,466,None
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_8,8,688,735,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_9,9,355,2170,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_10,10,578,1068,0,Confirmed
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_11,11,209,0,410,None
+SKU_0001,Medical Device for SKU_0001,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1159,3581,4,3332,28,1159,28,87,16.91,Week_12,12,0,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_1,1,45,182,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_2,2,45,270,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_3,3,52,345,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_4,4,39,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_5,5,40,0,55,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_6,6,32,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_7,7,43,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_8,8,39,208,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_9,9,42,0,124,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_10,10,37,0,52,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_11,11,46,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,176,534,3,583,28,132,21,85,30.91,Week_12,12,63,0,93,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_1,1,75,171,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_2,2,82,0,89,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_3,3,99,509,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_4,4,97,0,252,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_5,5,81,252,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_6,6,96,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_7,7,103,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_8,8,113,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_9,9,97,0,228,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_10,10,104,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_11,11,95,166,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,348,1189,4,1316,28,348,28,96,22.59,Week_12,12,105,179,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_1,1,90,587,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_2,2,81,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_3,3,66,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_4,4,74,687,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_5,5,87,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_6,6,79,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_7,7,117,166,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_8,8,98,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_9,9,61,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_10,10,95,183,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_11,11,82,0,106,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,355,1325,2,312,28,178,14,105,28.84,Week_12,12,146,260,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_1,1,15,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_2,2,20,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_3,3,21,50,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_4,4,24,0,49,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_5,5,23,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_6,6,18,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_7,7,16,36,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_8,8,21,0,34,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_9,9,18,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_10,10,12,49,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_11,11,11,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,69,227,3,178,28,52,21,92,36.6,Week_12,12,20,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_1,1,40,0,86,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_2,2,36,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_3,3,54,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_4,4,53,100,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_5,5,39,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_6,6,47,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_7,7,29,138,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_8,8,53,0,114,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_9,9,41,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_10,10,38,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_11,11,46,96,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,192,528,3,560,28,144,21,77,19.84,Week_12,12,42,118,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_1,1,270,0,840,None
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_2,2,904,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_3,3,787,2062,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_4,4,252,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_5,5,0,1089,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_6,6,340,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_7,7,208,0,0,None
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_8,8,0,2773,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_9,9,232,0,300,None
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_10,10,262,1032,0,Confirmed
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_11,11,557,0,623,None
+SKU_0002,Medical Device for SKU_0002,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1140,3803,7,2949,28,1995,49,93,20.6,Week_12,12,0,1122,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_1,1,25,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_2,2,78,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_3,3,73,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_4,4,125,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_5,5,86,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_6,6,96,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_7,7,87,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_8,8,75,0,169,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_9,9,99,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_10,10,93,0,90,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_11,11,57,196,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_01,Chicago Distribution Center,DC,Surgical & Mechanical,332,1041,2,1034,28,166,14,88,14.02,Week_12,12,103,510,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_1,1,166,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_2,2,88,288,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_3,3,136,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_4,4,108,0,300,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_5,5,84,263,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_6,6,83,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_7,7,85,252,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_8,8,87,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_9,9,104,318,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_10,10,89,271,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_11,11,114,0,286,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_02,Dallas Distribution Center,DC,Surgical & Mechanical,454,959,3,749,28,340,21,59,39.99,Week_12,12,120,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_1,1,109,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_2,2,85,284,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_3,3,77,265,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_4,4,67,238,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_5,5,69,599,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_6,6,105,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_7,7,154,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_8,8,89,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_9,9,70,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_10,10,78,228,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_11,11,111,187,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_03,Atlanta Distribution Center,DC,Surgical & Mechanical,407,1557,4,1067,28,407,28,107,21.34,Week_12,12,97,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_1,1,38,99,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_2,2,34,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_3,3,37,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_4,4,39,0,98,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_5,5,27,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_6,6,37,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_7,7,33,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_8,8,27,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_9,9,47,0,79,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_10,10,20,57,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_11,11,49,0,90,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_04,Los Angeles Distribution Center,DC,Surgical & Mechanical,134,388,3,44,28,100,21,81,28.19,Week_12,12,29,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_1,1,111,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_2,2,93,330,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_3,3,136,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_4,4,140,229,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_5,5,142,786,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_6,6,129,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_7,7,137,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_8,8,131,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_9,9,93,0,180,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_10,10,83,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_11,11,153,0,341,None
+SKU_0003,Medical Device for SKU_0003,SM,DC_05,New York Distribution Center,DC,Surgical & Mechanical,495,1859,3,1744,28,371,21,105,10.67,Week_12,12,101,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_1,1,902,1194,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_2,2,265,1588,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_3,3,467,1430,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_4,4,1648,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_5,5,0,1659,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_6,6,252,1682,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_7,7,0,1272,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_8,8,318,0,664,None
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_9,9,556,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_10,10,383,0,0,None
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_11,11,510,3191,0,Confirmed
+SKU_0003,Medical Device for SKU_0003,SM,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Surgical & Mechanical,1822,5804,6,4638,28,2733,42,89,33.66,Week_12,12,0,1076,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_1,1,75,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_2,2,92,272,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_3,3,95,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_4,4,115,189,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_5,5,75,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_6,6,63,510,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_7,7,88,206,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_8,8,126,167,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_9,9,43,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_10,10,93,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_11,11,89,283,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,379,1017,3,1217,28,284,21,75,18.64,Week_12,12,73,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_1,1,103,293,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_2,2,102,183,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_3,3,102,0,262,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_4,4,91,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_5,5,60,0,140,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_6,6,77,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_7,7,74,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_8,8,86,178,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_9,9,122,188,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_10,10,129,258,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_11,11,92,0,123,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,412,950,2,209,28,206,14,65,28.34,Week_12,12,113,266,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_1,1,41,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_2,2,42,77,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_3,3,26,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_4,4,54,201,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_5,5,50,259,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_6,6,25,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_7,7,25,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_8,8,35,112,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_9,9,47,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_10,10,39,76,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_11,11,57,182,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,160,552,4,339,28,160,28,97,37.56,Week_12,12,45,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_1,1,33,185,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_2,2,46,0,97,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_3,3,49,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_4,4,30,69,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_5,5,47,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_6,6,54,130,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_7,7,28,0,60,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_8,8,33,0,100,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_9,9,39,246,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_10,10,32,0,97,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_11,11,64,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,182,699,4,91,28,182,28,108,21.23,Week_12,12,42,70,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_1,1,123,248,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_2,2,76,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_3,3,102,286,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_4,4,115,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_5,5,76,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_6,6,101,0,240,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_7,7,94,0,320,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_8,8,105,0,230,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_9,9,118,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_10,10,123,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_11,11,108,329,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,442,1258,2,296,28,221,14,80,37.77,Week_12,12,73,0,266,None
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_1,1,532,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_2,2,286,882,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_3,3,459,0,484,None
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_4,4,259,3615,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_5,5,640,0,752,None
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_6,6,206,3377,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_7,7,457,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_8,8,434,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_9,9,334,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_10,10,794,2999,0,Confirmed
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_11,11,336,0,0,None
+SKU_0004,Medical Device for SKU_0004,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1575,4476,6,2152,28,2362,42,80,39.98,Week_12,12,0,3404,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_1,1,129,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_2,2,101,852,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_3,3,90,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_4,4,105,708,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_5,5,130,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_6,6,116,234,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_7,7,100,0,121,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_8,8,124,0,324,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_9,9,121,0,227,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_10,10,122,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_11,11,113,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_01,Chicago Distribution Center,DC,Medical Devices & Diagnostics,446,1450,2,555,28,223,14,91,10.73,Week_12,12,73,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_1,1,69,155,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_2,2,62,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_3,3,38,0,148,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_4,4,46,109,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_5,5,56,274,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_6,6,57,139,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_7,7,55,0,152,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_8,8,47,0,151,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_9,9,64,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_10,10,55,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_11,11,56,0,71,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_02,Dallas Distribution Center,DC,Medical Devices & Diagnostics,219,871,4,468,28,219,28,111,21.52,Week_12,12,73,109,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_1,1,38,102,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_2,2,31,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_3,3,32,0,76,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_4,4,40,0,50,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_5,5,34,0,63,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_6,6,31,98,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_7,7,33,77,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_8,8,31,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_9,9,40,0,92,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_10,10,31,0,92,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_11,11,34,58,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_03,Atlanta Distribution Center,DC,Medical Devices & Diagnostics,145,521,4,28,28,145,28,101,33.02,Week_12,12,49,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_1,1,80,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_2,2,126,0,242,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_3,3,112,367,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_4,4,83,202,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_5,5,93,0,245,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_6,6,113,0,115,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_7,7,57,632,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_8,8,81,0,251,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_9,9,100,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_10,10,123,165,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_11,11,121,247,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_04,Los Angeles Distribution Center,DC,Medical Devices & Diagnostics,367,1086,2,412,28,184,14,83,12.75,Week_12,12,46,701,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_1,1,135,238,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_2,2,132,177,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_3,3,74,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_4,4,125,0,196,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_5,5,82,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_6,6,135,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_7,7,121,168,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_8,8,119,0,200,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_9,9,89,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_10,10,78,234,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_11,11,92,806,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,DC_05,New York Distribution Center,DC,Medical Devices & Diagnostics,408,1242,2,2,28,204,14,85,24.02,Week_12,12,123,259,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_1,1,1029,875,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_2,2,367,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_3,3,1019,1534,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_4,4,274,1221,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_5,5,471,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_6,6,877,0,0,None
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_7,7,0,1438,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_8,8,0,1501,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_9,9,399,3672,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_10,10,1111,3397,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_11,11,1069,3537,0,Confirmed
+SKU_0005,Medical Device for SKU_0005,MDS,FAC_01,BD Manufacturing Facility - New Jersey,Factory,Medical Devices & Diagnostics,1585,5170,6,1465,28,2378,42,91,16.0,Week_12,12,0,840,0,Confirmed

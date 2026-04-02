@@ -64,6 +64,7 @@ def _dc_params(ss, ms, lt):
         "cs_units": int(round(lt * avg_wk)),
         "cs_days":  lt * 7,
         "ms_days":  int(round(ms / avg_day)) if avg_day > 0 else 0,
+        "unit_price": float(np.random.uniform(10.0, 40.0)),
     }
 
 
@@ -105,6 +106,7 @@ def _base_row(sku, bu, site_id, site_type, p):
         "Cycle Stock (Units)":                      p["cs_units"],
         "Cycle Stock (Days)":                       p["cs_days"],
         "Maximum Stock (Days)":                     p["ms_days"],
+        "Unit Price":                               round(p.get("unit_price", 0), 2),
     }
 
 
@@ -200,6 +202,7 @@ def generate_mass_data():
             "cs_units": int(round(fac_lt * fac_avg_wk)),
             "cs_days":  fac_lt * 7,
             "ms_days":  int(round(total_ms / fac_avg_day)) if fac_avg_day > 0 else 0,
+            "unit_price": float(np.random.uniform(10.0, 40.0)),
         }
         fac_base = _base_row(sku, bu, FACTORY_ID, "Factory", fac_p)
 

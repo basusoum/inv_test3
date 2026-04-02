@@ -6,6 +6,7 @@ const CAT = {
   Inv:    { bg: 'bg-gold/[0.04]',   text: 'text-blue-600/80',   accent: 'border-l-gold/20' },
   Demand: { bg: 'bg-copper/[0.04]', text: 'text-orange-500/80', accent: 'border-l-copper/20' },
   Supply: { bg: 'bg-sage/[0.04]',   text: 'text-green-600/80',   accent: 'border-l-sage/20' },
+  Val:    { bg: 'bg-purple-500/[0.03]', text: 'text-purple-600/80', accent: 'border-l-purple-300' },
   '':     { bg: '',                  text: 'text-slate-500',  accent: 'border-l-slate-300' },
 }
 
@@ -16,6 +17,9 @@ function formatVal(val, figureName) {
   const n = Number(val)
   if (isNaN(n)) return val
   if (figureName?.includes('%')) return (n * 100).toFixed(0) + '%'
+  if (figureName?.includes('Price') || figureName?.includes('Impact')) {
+    return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+  }
   if (Number.isInteger(n)) return n.toLocaleString()
   return n.toLocaleString(undefined, { maximumFractionDigits: 1 })
 }
@@ -299,12 +303,20 @@ export default function AllocationTable({ data }) {
                             const isNeg = !isNaN(num) && num < 0
                             const isZero = num === 0
 
+                            let overrideColor = null
+                            if (figureName === 'Value Impact' && !isZero) {
+                              const sRow = block.rows.find(r => r['Figure Name'] === 'Shortage')
+                              const eRow = block.rows.find(r => r['Figure Name'] === 'Excess')
+                              if (sRow && Number(sRow[w]) > 0) overrideColor = 'text-red-500 font-bold'
+                              else if (eRow && Number(eRow[w]) > 0) overrideColor = 'text-amber-600 font-bold'
+                            }
+
                             return (
                               <td key={w} className={clsx(
                                 'px-3 py-[6px] text-right tabular-nums font-mono text-[11px]',
                                 isKeyMetric
                                   ? 'text-blue-600/90 font-semibold'
-                                  : isNeg ? 'text-red-400' : isZero ? 'text-slate-500' : 'text-slate-700'
+                                  : overrideColor ? overrideColor : (isNeg ? 'text-red-400' : isZero ? 'text-slate-500' : 'text-slate-700')
                               )}>
                                 {formatted}
                               </td>

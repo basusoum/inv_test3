@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const targetDir = join(__dirname, '..', 'public', 'data')
-const sourceDir = join(__dirname, '..', 'generated_data')
+const sourceDir = join(__dirname, '..', '..', '..', 'backend', 'generated_data')
 
 const ROLE_PATTERNS = {
   pivot: [/^pivot_visualization\.csv$/i],

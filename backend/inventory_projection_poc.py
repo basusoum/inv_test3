@@ -142,6 +142,7 @@ def _project_sku_pass1(sku, dc, sku_weekly, first):
     ss          = first["Safety Stock (SS)"]
     ms          = first["Maximum Stock (Max)"]
     lead_time   = first["Replenishment / transportation lead time"]
+    unit_price  = first.get("Unit Price", 0)
     initial_inv = first.get("Current on-hand inventory quantity", 0)
     current_inv = max(0, initial_inv)
     prev_end_backorder = max(0, -initial_inv)
@@ -211,6 +212,8 @@ def _project_sku_pass1(sku, dc, sku_weekly, first):
             "estn_qty":         estn_qty,
             "shortage_units":   max(0, ss - net_position),
             "excess_units":     max(0, net_position - ms),
+            "unit_price":       unit_price,
+            "value_impact":     max(0, ss - net_position) * unit_price if (ss - net_position) > 0 else max(0, net_position - ms) * unit_price,
             "mstn_flag":        _mstn_flag_level(mstn_pct),
             "estn_flag":        _estn_flag_level(estn_pct),
             "mstn_alert":       mstn_alert,
@@ -299,22 +302,10 @@ def _project_sku_pass3(sku, dc, sku_rows):
                 avg_demand = avg_demand,
             )
             
-            # 🔹 Agentic RCA Integration (Full)
-            print(f"Generating Agentic RCA for {sku} at {dc} (Week {r['week_idx']})...")
-            r["agentic_rca"] = generate_agentic_insights(
-                sku=sku,
-                current_dc=dc,
-                alert_details={
-                    'Priority': r["priority"],
-                    'opening_inv': r["opening_inv"],
-                    'supply': r["total_supply"],
-                    'demand': r["total_demand"],
-                    'closing_inv': r["closing_inv"],
-                    'ss': r["ss"],
-                    'ms': r["ms"]
-                },
-                network_context={} # Placeholder for expanded future context
-            )
+            # 🔹 Agentic RCA Integration (Full) - FROZEN
+            # print(f"Generating Agentic RCA for {sku} at {dc} (Week {r['week_idx']})...")
+            # r["agentic_rca"] = generate_agentic_insights(...)
+            r["agentic_rca"] = ""
         else:
             r["rca_summary"] = ""
             r["agentic_rca"] = ""
@@ -405,6 +396,8 @@ def _to_final_row(r, snapshot_date, alert_id):
         "W3_Days_to_Alert":                  w3_time,
         "W4_SKU_Importance":                 w4_imp,
         "Priority_Score":                    priority_score,
+        "Unit Price":                        r.get("unit_price", 0),
+        "Value Impact":                      int(r.get("value_impact", 0)),
         "RCA_Summary":                       r.get("rca_summary", ""),
         "Agentic_RCA":                       r.get("agentic_rca", ""),
     }
@@ -436,6 +429,8 @@ FIGURE_MAP = [
     ("ESTN%",                          "",       lambda r: round(r["estn_qty"] / r["ms"], 6) if r["ms"] > 0 else 0),
     ("Shortage",                       "Inv",    lambda r: int(max(0, r["shortage_units"]))),
     ("Excess",                         "Inv",    lambda r: int(max(0, r["excess_units"]))),
+    ("Unit Price",                     "Val",    lambda r: round(r.get("unit_price", 0), 2)),
+    ("Value Impact",                   "Val",    lambda r: int(r.get("value_impact", 0))),
 ]
 
 
