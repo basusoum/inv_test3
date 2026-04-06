@@ -7,12 +7,17 @@ import {
   FileSpreadsheet, 
   Database, 
   Activity,
-  FileText
+  FileText,
+  Search,
+  Download,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import Papa from 'papaparse';
+import { motion, AnimatePresence } from 'framer-motion';
 
 // Helper Component for KPI Cards with Tooltips
-const KPICard = ({ name, value }) => {
+const KPICard = ({ name, value, onClick, isSelected }) => {
   const isConsistency = name === "Data Consistency";
   const isCompleteness = name === "Data Completeness";
   const isHorizon = name === "Planning Horizon";
@@ -47,12 +52,15 @@ const KPICard = ({ name, value }) => {
       );
     } else {
       tooltipContent = (
-        <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[180px]">
+        <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[200px]">
           <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Missing Value Breakdown:</span>
-          {Object.entries(value.missing_details).map(([col, count]) => (
+          {Object.entries(value.missing_details).map(([col, data]) => (
             <div key={col} className="flex justify-between w-full gap-4 text-[9px] py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
               <span className="max-w-[150px] truncate">{col}:</span>
-              <span className="font-mono text-amber-400 font-bold">{count}</span>
+              <div className="flex gap-2 items-baseline">
+                <span className="font-mono text-amber-400 font-bold">{data.count}</span>
+                <span className="text-[7px] text-slate-400 uppercase font-black tracking-tighter">({data.pct})</span>
+              </div>
             </div>
           ))}
         </div>
@@ -74,7 +82,16 @@ const KPICard = ({ name, value }) => {
   }
 
   return (
-    <div className="glass p-6 rounded-2xl flex flex-col items-start min-h-[110px] relative group border border-slate-200/50 hover:border-blue-400/30 transition-all duration-300">
+    <div 
+      onClick={onClick}
+      className={`glass p-6 rounded-2xl flex flex-col items-start min-h-[110px] relative group border transition-all duration-300 ${
+        onClick ? 'cursor-pointer hover:scale-[1.02] active:scale-[0.98]' : ''
+      } ${
+        isSelected 
+          ? 'border-blue-500 bg-blue-50/30' 
+          : 'border-slate-200/50 hover:border-blue-400/30'
+      }`}
+    >
       {showTooltip && tooltipContent && (
         <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-900/95 backdrop-blur-xl text-white text-[10px] py-4 px-4 rounded-xl left-1/2 -translate-x-1/2 pointer-events-auto z-50 shadow-2xl border border-white/10 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-slate-900/95 ${(isConsistency || isHorizon) ? '-top-40' : '-top-14'} transform group-hover:-translate-y-1`}>
           {tooltipContent}
@@ -107,6 +124,10 @@ export default function DataValidationTab({ validationState, setValidationState 
   const [loading, setLoading] = useState(false);
   const [testLoading, setTestLoading] = useState(false);
   const [expandedMetric, setExpandedMetric] = useState(null);
+  const [selectedKPI, setSelectedKPI] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState('');
+  const rowsPerPage = 10;
 
   // Helper to toggle variability metric expansion
   const toggleMetric = (name) => {
@@ -294,7 +315,6 @@ export default function DataValidationTab({ validationState, setValidationState 
           {/* Database Section */}
           {dataSource === 'db' && (
             <div className="w-full space-y-5 animate-fade-in">
-              {/* Database configuration inputs (skipped for brevity but maintained logic) */}
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Database Type</label>
@@ -382,7 +402,15 @@ export default function DataValidationTab({ validationState, setValidationState 
                     {["Total Records", "Data Completeness", "Data Consistency"].map((key) => {
                       const value = result.kpis[key];
                       if (!value) return null;
-                      return <KPICard key={key} name={key} value={value} />;
+                      return (
+                        <KPICard 
+                          key={key} 
+                          name={key} 
+                          value={value} 
+                          onClick={key === "Data Completeness" ? () => setSelectedKPI(selectedKPI === key ? null : key) : null}
+                          isSelected={selectedKPI === key}
+                        />
+                      );
                     })}
                   </div>
 
@@ -395,6 +423,181 @@ export default function DataValidationTab({ validationState, setValidationState 
                     })}
                   </div>
                 </div>
+              )}
+
+              {/* Missing Data Drill-down Table (Conditional) */}
+              {selectedKPI === 'Data Completeness' && result.kpis['Data Completeness']?.missing_rows && (
+                <motion.div 
+                  initial={{ opacity: 0, y: -20 }} 
+                  animate={{ opacity: 1, y: 0 }}
+                  className="glass p-10 rounded-[2.5rem] bg-white border border-blue-100 shadow-xl shadow-blue-900/5 mb-8"
+                >
+                  <div className="flex flex-col gap-6 mb-8">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center border border-blue-100">
+                        <FileText className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-[#0F172A] tracking-tight">Missing Data Drill-down Table</h3>
+                        <p className="text-sm text-slate-500 font-medium">Identifying specific records with integrity gaps</p>
+                      </div>
+                    </div>
+
+                    {/* Search & Export Header */}
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                      {/* Search Bar */}
+                      <div className="relative w-full sm:w-72 group">
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                        <input
+                          type="text"
+                          placeholder="Search SKU or Site..."
+                          value={searchTerm}
+                          onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1); // Reset to page 1 on search
+                          }}
+                          className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all font-medium"
+                        />
+                      </div>
+
+                      {/* Export Button */}
+                      <button
+                        onClick={() => {
+                          const csv = Papa.unparse(result.kpis['Data Completeness'].missing_rows.map(r => ({
+                            SKU: r.SKU,
+                            Site: r.Site,
+                            Week: r.Week,
+                            ...r.RowData
+                          })));
+                          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                          const link = document.createElement('a');
+                          const url = URL.createObjectURL(blob);
+                          link.setAttribute('href', url);
+                          link.setAttribute('download', `missing_data_audit_${new Date().toISOString().split('T')[0]}.csv`);
+                          link.style.visibility = 'hidden';
+                          document.body.appendChild(link);
+                          link.click();
+                          document.body.removeChild(link);
+                        }}
+                        className="flex items-center gap-2 px-5 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm active:scale-95 group"
+                      >
+                        <Download className="w-4 h-4 text-blue-500 group-hover:translate-y-0.5 transition-transform" />
+                        Export Full Audit (.csv)
+                      </button>
+                    </div>
+                    
+                    {/* Insights Summary Section */}
+                    <div className="flex flex-wrap gap-3">
+                      <div className="flex items-center gap-2.5 text-sm font-bold text-red-600 bg-red-50/50 px-4 py-2.5 rounded-2xl border border-red-100/50">
+                        <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                        ⚠️ {result.kpis['Data Completeness'].total_affected_rows} rows have missing values
+                      </div>
+                      {Object.entries(result.kpis['Data Completeness'].missing_details).map(([col, data]) => (
+                        <div key={col} className="flex items-center gap-2.5 text-xs font-bold text-slate-600 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-100">
+                          <AlertTriangle className="w-4 h-4 text-amber-500" />
+                          ⚠️ {col} missing in {data.count} rows
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Drill-down Table Header */}
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-6 h-6 rounded-full bg-pink-500 shadow-lg shadow-pink-500/20" />
+                    <h4 className="text-2xl font-bold text-[#0F172A]">Minimum columns:</h4>
+                  </div>
+
+                  <div className="overflow-x-auto custom-scrollbar">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">SKU</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">Site</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">Week</th>
+                          {Object.keys(result.kpis['Data Completeness']?.missing_details || {}).map(col => (
+                            <th key={col} className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center">{col}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-50">
+                        {(() => {
+                           const filteredRows = result.kpis['Data Completeness']?.missing_rows?.filter(r => 
+                             r.SKU.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                             r.Site.toLowerCase().includes(searchTerm.toLowerCase())
+                           ) || [];
+                           
+                           const startIndex = (currentPage - 1) * rowsPerPage;
+                           const paginatedRows = filteredRows.slice(startIndex, startIndex + rowsPerPage);
+                           const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+                           return (
+                             <>
+                               {paginatedRows.map((row, idx) => (
+                                 <tr key={idx} className="group hover:bg-slate-50/50 transition-colors">
+                                   <td className="py-5 px-4 text-sm font-mono text-slate-900 font-bold tracking-tight whitespace-nowrap">{row.SKU}</td>
+                                   <td className="py-5 px-4 text-sm font-semibold text-slate-600 whitespace-nowrap">{row.Site}</td>
+                                   <td className="py-5 px-4 text-sm font-bold text-blue-600 font-mono italic whitespace-nowrap">{row.Week}</td>
+                                   {Object.keys(result.kpis['Data Completeness']?.missing_details || {}).map(col => {
+                                     const val = row.RowData?.[col];
+                                     const isMissing = !val || val === "" || val === "nan" || val === "None";
+                                     return (
+                                       <td key={col} className={`py-5 px-4 text-[11px] text-center border-l border-slate-50/20 ${isMissing ? 'bg-red-50/30' : ''}`}>
+                                         {isMissing ? (
+                                           <span className="w-1.5 h-1.5 rounded-full bg-red-400 opacity-40 inline-block" />
+                                         ) : (
+                                           <span className="font-mono text-slate-600 font-bold">{val}</span>
+                                         )}
+                                       </td>
+                                     );
+                                   })}
+                                 </tr>
+                               ))}
+                               {filteredRows.length > rowsPerPage && (
+                                 <tr>
+                                   <td colSpan={3 + Object.keys(result.kpis['Data Completeness'].missing_details).length} className="pt-8">
+                                     <div className="flex items-center justify-between bg-slate-50/50 p-4 rounded-2xl border border-slate-100">
+                                       <button 
+                                         disabled={currentPage === 1}
+                                         onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                                         className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-600 disabled:opacity-30 disabled:cursor-not-not-allowed hover:text-blue-600 transition-colors"
+                                       >
+                                         <ChevronLeft className="w-4 h-4" /> Previous
+                                       </button>
+                                       
+                                       <div className="flex gap-2 items-center">
+                                         {[...Array(totalPages)].map((_, i) => (
+                                           <button
+                                             key={i}
+                                             onClick={() => setCurrentPage(i + 1)}
+                                             className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                                               currentPage === i + 1 
+                                                 ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' 
+                                                 : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                                             }`}
+                                           >
+                                             {i + 1}
+                                           </button>
+                                         ))}
+                                       </div>
+
+                                       <button 
+                                         disabled={currentPage === totalPages}
+                                         onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                                         className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-600 disabled:opacity-30 disabled:cursor-not-not-allowed hover:text-blue-600 transition-colors"
+                                       >
+                                         Next <ChevronRight className="w-4 h-4" />
+                                       </button>
+                                     </div>
+                                   </td>
+                                 </tr>
+                               )}
+                             </>
+                           );
+                        })()}
+                      </tbody>
+                    </table>
+                  </div>
+                </motion.div>
               )}
 
               {/* Side-by-Side: Variability (Left) & Report (Right) */}
@@ -413,7 +616,6 @@ export default function DataValidationTab({ validationState, setValidationState 
                         const isExpanded = expandedMetric === key;
                         const isObject = typeof value === 'object' && value !== null;
                         const status = isObject ? value.status : value;
-                        // Always allow expansion if it's an object and has a status, regardless of N/A
                         const showDetails = isExpanded && isObject;
 
                         return (
@@ -436,7 +638,6 @@ export default function DataValidationTab({ validationState, setValidationState 
                                </button>
                             </div>
 
-                            {/* Detail Panel (Click-to-Expand) */}
                             {showDetails && (
                               <motion.div 
                                 initial={{ height: 0, opacity: 0 }}
@@ -448,7 +649,6 @@ export default function DataValidationTab({ validationState, setValidationState 
                                   <span className="text-[9px] font-bold text-slate-500 uppercase tracking-tight">Exact Score:</span>
                                   <span className="text-[10px] font-mono font-bold text-slate-700">CV = {value.cv || 0}</span>
                                 </div>
-
                                 <div className="space-y-2">
                                   {value.sku_highlights && (
                                     <div className="flex gap-2 items-start">
@@ -456,7 +656,6 @@ export default function DataValidationTab({ validationState, setValidationState 
                                       <span className="text-[10px] font-medium text-slate-600 leading-tight">{value.sku_highlights} show high volatility</span>
                                     </div>
                                   )}
-                                  
                                   {value.top_sites && value.top_sites.length > 0 && (
                                     <div className="flex gap-2 items-start">
                                       <span className="text-[10px] text-amber-500">⚠</span>
@@ -465,8 +664,6 @@ export default function DataValidationTab({ validationState, setValidationState 
                                       </span>
                                     </div>
                                   )}
-
-                                  {/* Dynamic Spike Detection based on uploaded data */}
                                   {value.spikes && value.spikes.length > 0 && (
                                     <div className="flex gap-2 items-start">
                                       <span className="text-[10px] text-amber-500">⚠</span>

@@ -203,19 +203,41 @@ def calculate_kpis(df):
     loc_type_col = find_col(['Location type', 'Site Type', 'Type'])
     week_col = find_col(['Week_Index', 'Week', 'Week Index', 'Week Number'])
     figure_col = find_col(['Figure Name', 'Metric', 'Indicator'])
+    
+    # ── Core Variables ──────────────────────────────────────────────────────
     duplicates_found = 0
     if is_pivoted and sku_col and site_col and figure_col:
         duplicates_found = df.duplicated(subset=[sku_col, site_col, figure_col]).sum()
     elif not is_pivoted and sku_col and site_col and week_col:
         duplicates_found = df.duplicated(subset=[sku_col, site_col, week_col]).sum()
+    
     total_records = f"{len(df)} rows"
     total_cells = df.size
-    completeness_data = {"value": "N/A", "missing_details": {}}
+
+    # ── Data Completeness Calculation ───────────────────────────────────────
+    completeness_data = {"value": "N/A", "missing_details": {}, "total_affected_rows": 0, "missing_rows": []}
     if total_cells > 0:
         pct_val = f"{(df.notnull().sum().sum() / total_cells) * 100:.1f}%"
-        missing_counts = df.isnull().sum()
-        details = {str(col): int(count) for col, count in missing_counts.items() if count > 0}
-        completeness_data = {"value": pct_val, "missing_details": details}
+        null_counts = df.isnull().sum()
+        details = {str(c): {"count": int(v), "pct": f"{(v/len(df))*100:.1f}%"} for c, v in null_counts.items() if v > 0}
+        
+        null_mask = df.isnull()
+        affected_rows_mask = null_mask.any(axis=1)
+        total_affected = int(affected_rows_mask.sum())
+        sample_df = df[affected_rows_mask].head(1000)
+        missing_rows_sample = []
+        for idx, row in sample_df.iterrows():
+            row_nulls = null_mask.loc[idx]
+            missed_cols = [str(c) for c in df.columns if row_nulls[c]]
+            missing_rows_sample.append({
+                "SKU": str(row[sku_col]) if sku_col and sku_col in df.columns else "N/A",
+                "Site": str(row[site_col]) if site_col and site_col in df.columns else "N/A",
+                "Week": str(row[week_col]) if week_col and week_col in df.columns else ("Multiple" if is_pivoted else "N/A"),
+                "MissingColumns": missed_cols,
+                "RowData": {str(c): str(row[c]) for c in df.columns if not pd.isna(row[c])}
+            })
+        completeness_data = {"value": pct_val, "missing_details": details, "total_affected_rows": total_affected, "missing_rows": missing_rows_sample}
+
     consistency_data = calculate_data_consistency(df)
     unique_skus = f"{df[sku_col].nunique()} unique" if sku_col else "N/A"
     sites_str = "N/A"
@@ -226,6 +248,7 @@ def calculate_kpis(df):
             factory = df[df[loc_type_col].astype(str).str.upper().isin(['FACTORY', 'FAC_SITE', 'FACTORY_SITE', 'FACTORY SITE'])][site_col].nunique()
             sites_str = f"{total_sites} ({dcs} DCs + {factory} Factory)"
         else: sites_str = f"{total_sites} sites"
+        
     if is_pivoted:
         def natural_sort_key(x):
             try: return pd.to_datetime(str(x)).timestamp()
@@ -242,6 +265,7 @@ def calculate_kpis(df):
         sorted_w = sorted(unique_weeks, key=natural_sort_key_val)
         time_data = {"value": f"{len(sorted_w)} Weeks", "weeks": [str(w) for w in sorted_w]}
     else: time_data = "N/A"
+    
     kpis = {
         "Total Records": total_records,
         "Data Completeness": completeness_data,
@@ -251,6 +275,7 @@ def calculate_kpis(df):
         "Planning Horizon": time_data,
         "Duplicates Found": str(duplicates_found)
     }
+    
     v_metrics = {"Demand Variability": "N/A", "Forecast Variability": "N/A", "Supply Variability": "N/A"}
     demand_col = find_col(['Total Demand', 'Demand', 'Total Forecast/Order', 'Forecast'])
     forecast_col = find_col(['Total Forecast/Order', 'Forecast'])
