@@ -90,9 +90,9 @@ export default function AllocationTable({ data }) {
           sku: row.SKU, 
           site: siteId,
           siteType: type,
-          region: row.Region || 'N/A',
-          location: row.Location || 'N/A',
-          skuType: row['SKU Category'] || 'N/A',
+          region: row.Region || row.region || 'Global',
+          location: row.Location || row.location || 'Various',
+          skuType: (row.SKU_Category || row.sku_category || row['SKU Category']) || 'Standard',
           rows: [],
         })
       }
@@ -447,22 +447,22 @@ export default function AllocationTable({ data }) {
                 <div className="space-y-6">
                   <div className="grid grid-cols-2 gap-x-8 gap-y-4">
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Region:</label>
+                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Region:</label>
                       <select 
                         value={modalFilters.region}
                         onChange={e => setModalFilters(prev => ({...prev, region: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All Regions</option>
                         {regions.map(r => <option key={r} value={r}>{r}</option>)}
                       </select>
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Location:</label>
+                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Location:</label>
                       <select 
                         value={modalFilters.location}
                         onChange={e => setModalFilters(prev => ({...prev, location: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All Locations</option>
                         {locations.map(l => <option key={l} value={l}>{l}</option>)}
@@ -470,22 +470,22 @@ export default function AllocationTable({ data }) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Sku type:</label>
+                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku type:</label>
                       <select 
                         value={modalFilters.skuType}
                         onChange={e => setModalFilters(prev => ({...prev, skuType: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All SKU Types</option>
                         {skuTypes.map(t => <option key={t} value={t}>{t}</option>)}
                       </select>
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Sku site:</label>
+                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku site:</label>
                       <select 
                         value={modalFilters.site}
                         onChange={e => setModalFilters(prev => ({...prev, site: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All Sites</option>
                         {Array.from(siteMap.values()).flatMap(s => Array.from(s)).sort().map(s => <option key={s} value={s}>{s}</option>)}
@@ -493,30 +493,30 @@ export default function AllocationTable({ data }) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Sku:</label>
+                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku:</label>
                       <select 
                         value={modalFilters.part}
                         onChange={e => setModalFilters(prev => ({...prev, part: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All SKUs</option>
                         {skus.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Week:</label>
+                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Week:</label>
                       <select 
                         value={modalFilters.week}
                         onChange={e => setModalFilters(prev => ({...prev, week: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All Weeks</option>
                         {weekCols.map(w => <option key={w} value={w}>{w}</option>)}
                       </select>
                     </div>
                     
-                    <div className="col-span-2 pt-2 mt-2 pb-1 border-b border-slate-100 flex items-center justify-between">
-                      <span className="text-[10px] font-black text-blue-600/60 uppercase tracking-[0.2em]">Risk & Metric Thresholds</span>
+                    <div className="col-span-2 pt-2 mt-2 pb-1 border-b border-slate-200 flex items-center justify-between">
+                      <span className="text-[10px] font-black text-blue-700 uppercase tracking-[0.2em]">Risk & Metric Thresholds</span>
                       <ShieldAlert className="w-3.5 h-3.5 text-blue-600/40" />
                     </div>
 
@@ -524,8 +524,8 @@ export default function AllocationTable({ data }) {
                       {/* Visual Range Selector style */}
                       <div className="glass-inner-dark p-3 rounded-xl border border-slate-100 bg-slate-50/50">
                         <div className="flex items-center gap-2 mb-3">
-                          <Package className="w-3.5 h-3.5 text-red-500" />
-                          <span className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Shortage Range</span>
+                          <Package className="w-3.5 h-3.5 text-red-600" />
+                          <span className="text-[10px] font-black text-slate-800 uppercase tracking-widest">Shortage Range</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <div className="flex-1 relative">
@@ -554,8 +554,8 @@ export default function AllocationTable({ data }) {
 
                       <div className="glass-inner-dark p-3 rounded-xl border border-slate-100 bg-slate-50/50">
                         <div className="flex items-center gap-2 mb-3">
-                          <Zap className="w-3.5 h-3.5 text-orange-500" />
-                          <span className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Excess Range</span>
+                          <Zap className="w-3.5 h-3.5 text-orange-600" />
+                          <span className="text-[10px] font-black text-slate-800 uppercase tracking-widest">Excess Range</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <div className="flex-1 relative">
@@ -584,8 +584,8 @@ export default function AllocationTable({ data }) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5 ml-1">
-                        <Coins className="w-3.5 h-3.5 text-amber-500" />
+                      <label className="text-[10px] font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5 ml-1">
+                        <Coins className="w-3.5 h-3.5 text-amber-600" />
                         OOS Value Min ($):
                       </label>
                       <input 
@@ -593,13 +593,13 @@ export default function AllocationTable({ data }) {
                         value={modalFilters.oosValueMin}
                         onChange={e => setModalFilters(prev => ({...prev, oosValueMin: e.target.value}))}
                         placeholder="e.g. 500"
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-blue-500 outline-none"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5 ml-1">
-                        <TrendingUp className="w-3.5 h-3.5 text-blue-500" />
+                      <label className="text-[10px] font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5 ml-1">
+                        <TrendingUp className="w-3.5 h-3.5 text-blue-700" />
                         MSTN Category:
                       </label>
                       <div className="flex p-1 bg-slate-100 rounded-xl">
