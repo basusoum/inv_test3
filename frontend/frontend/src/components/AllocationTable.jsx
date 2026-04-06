@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, Fragment } from 'react'
-import { Search, Building2, Warehouse, Table2 } from 'lucide-react'
+import { Search, Building2, Warehouse, Table2, Download, X, Settings, Filter, FileSpreadsheet, ChevronRight, ShieldAlert, Package, Zap, Coins, TrendingUp } from 'lucide-react'
 import clsx from 'clsx'
 
 const CAT = {
@@ -43,8 +43,26 @@ export default function AllocationTable({ data }) {
   const [collapsedBlocks, setCollapsedBlocks] = useState(new Set())
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(12)
+  
+  // Data Filter View Modal State
+  const [isDataModalOpen, setIsDataModalOpen] = useState(false)
+  const [modalView, setModalView] = useState('settings') // 'settings' or 'preview'
+  const [modalFilters, setModalFilters] = useState({
+    region: 'all',
+    location: 'all',
+    skuType: 'all',
+    site: 'all',
+    part: 'all',
+    week: 'all',
+    shortageMin: '',
+    shortageMax: '',
+    excessMin: '',
+    excessMax: '',
+    oosValueMin: '',
+    mstnFilter: 'all', // all, high, low
+  })
 
-  const { blocks, skus, siteMap, weekCols } = useMemo(() => {
+  const { blocks, skus, regions, locations, skuTypes, siteMap, weekCols } = useMemo(() => {
     if (!data?.length) return { blocks: [], skus: [], siteMap: new Map(), weekCols: [] }
 
     const fixed = new Set([
@@ -72,6 +90,9 @@ export default function AllocationTable({ data }) {
           sku: row.SKU, 
           site: siteId,
           siteType: type,
+          region: row.Region || 'N/A',
+          location: row.Location || 'N/A',
+          skuType: row['SKU Category'] || 'N/A',
           rows: [],
         })
       }
@@ -85,6 +106,9 @@ export default function AllocationTable({ data }) {
     return {
       blocks,
       skus: [...new Set(blocks.map(b => b.sku))].sort(),
+      regions: [...new Set(blocks.map(b => b.region))].sort(),
+      locations: [...new Set(blocks.map(b => b.location))].sort(),
+      skuTypes: [...new Set(blocks.map(b => b.skuType))].sort(),
       siteMap,
       weekCols,
     }
@@ -139,6 +163,21 @@ export default function AllocationTable({ data }) {
   )
   const pageStart = filtered.length === 0 ? 0 : ((safePage - 1) * pageSize) + 1
   const pageEnd = Math.min(safePage * pageSize, filtered.length)
+
+  const handleDownloadCSV = (rows) => {
+    if (!rows.length) return
+    const keys = Object.keys(rows[0])
+    const csv = [keys.join(','), ...rows.map(r => keys.map(k => r[k] || '0').join(','))].join('\n')
+    const blob = new Blob([csv], { type: 'text/csv' })
+    const url = window.URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.setAttribute('hidden', '')
+    a.setAttribute('href', url)
+    a.setAttribute('download', `inventory_data_${new Date().toISOString().slice(0,10)}.csv`)
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+  }
 
   const toggleBlock = (key) => {
     setCollapsedBlocks(prev => {
@@ -196,6 +235,14 @@ export default function AllocationTable({ data }) {
             Clear Filters
           </button>
         )}
+        
+        <button
+          onClick={() => { setIsDataModalOpen(true); setModalView('settings'); }}
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-all ml-auto"
+        >
+          <FileSpreadsheet className="w-4 h-4" />
+          Data filter view
+        </button>
       </div>
 
       <div className="flex items-center justify-between gap-3 mb-3 text-[11px] font-mono text-slate-600 stagger stagger-3 flex-wrap">
@@ -373,6 +420,343 @@ export default function AllocationTable({ data }) {
           </table>
         </div>
       </div>
+
+      {/* Data Filter View Modal */}
+      {isDataModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-slate-200">
+            {/* Modal Header */}
+            <div className="bg-slate-100 px-6 py-4 flex items-center justify-between border-b border-slate-200">
+              <div className="flex items-center gap-2">
+                <div className="bg-blue-600 p-1 rounded">
+                  <FileSpreadsheet className="w-4 h-4 text-white" />
+                </div>
+                <h3 className="font-bold text-slate-800 tracking-tight">Data Settings</h3>
+              </div>
+              <button 
+                onClick={() => setIsDataModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 transition-colors p-1 hover:bg-slate-200 rounded-lg"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="flex-1 overflow-y-auto p-6">
+              {modalView === 'settings' ? (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Region:</label>
+                      <select 
+                        value={modalFilters.region}
+                        onChange={e => setModalFilters(prev => ({...prev, region: e.target.value}))}
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                      >
+                        <option value="all">All Regions</option>
+                        {regions.map(r => <option key={r} value={r}>{r}</option>)}
+                      </select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Location:</label>
+                      <select 
+                        value={modalFilters.location}
+                        onChange={e => setModalFilters(prev => ({...prev, location: e.target.value}))}
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                      >
+                        <option value="all">All Locations</option>
+                        {locations.map(l => <option key={l} value={l}>{l}</option>)}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Sku type:</label>
+                      <select 
+                        value={modalFilters.skuType}
+                        onChange={e => setModalFilters(prev => ({...prev, skuType: e.target.value}))}
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                      >
+                        <option value="all">All SKU Types</option>
+                        {skuTypes.map(t => <option key={t} value={t}>{t}</option>)}
+                      </select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Sku site:</label>
+                      <select 
+                        value={modalFilters.site}
+                        onChange={e => setModalFilters(prev => ({...prev, site: e.target.value}))}
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                      >
+                        <option value="all">All Sites</option>
+                        {Array.from(siteMap.values()).flatMap(s => Array.from(s)).sort().map(s => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Sku:</label>
+                      <select 
+                        value={modalFilters.part}
+                        onChange={e => setModalFilters(prev => ({...prev, part: e.target.value}))}
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                      >
+                        <option value="all">All SKUs</option>
+                        {skus.map(s => <option key={s} value={s}>{s}</option>)}
+                      </select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">Week:</label>
+                      <select 
+                        value={modalFilters.week}
+                        onChange={e => setModalFilters(prev => ({...prev, week: e.target.value}))}
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
+                      >
+                        <option value="all">All Weeks</option>
+                        {weekCols.map(w => <option key={w} value={w}>{w}</option>)}
+                      </select>
+                    </div>
+                    
+                    <div className="col-span-2 pt-2 mt-2 pb-1 border-b border-slate-100 flex items-center justify-between">
+                      <span className="text-[10px] font-black text-blue-600/60 uppercase tracking-[0.2em]">Risk & Metric Thresholds</span>
+                      <ShieldAlert className="w-3.5 h-3.5 text-blue-600/40" />
+                    </div>
+
+                    <div className="col-span-2 grid grid-cols-2 gap-4">
+                      {/* Visual Range Selector style */}
+                      <div className="glass-inner-dark p-3 rounded-xl border border-slate-100 bg-slate-50/50">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Package className="w-3.5 h-3.5 text-red-500" />
+                          <span className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Shortage Range</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 relative">
+                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">MIN</span>
+                            <input 
+                              type="number"
+                              value={modalFilters.shortageMin}
+                              onChange={e => setModalFilters(prev => ({...prev, shortageMin: e.target.value}))}
+                              className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-2 py-1.5 text-xs font-mono"
+                              placeholder="0"
+                            />
+                          </div>
+                          <div className="w-2 h-0.5 bg-slate-300" />
+                          <div className="flex-1 relative">
+                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">MAX</span>
+                            <input 
+                              type="number"
+                              value={modalFilters.shortageMax}
+                              onChange={e => setModalFilters(prev => ({...prev, shortageMax: e.target.value}))}
+                              className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-2 py-1.5 text-xs font-mono"
+                              placeholder="∞"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="glass-inner-dark p-3 rounded-xl border border-slate-100 bg-slate-50/50">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Zap className="w-3.5 h-3.5 text-orange-500" />
+                          <span className="text-[10px] font-black text-slate-700 uppercase tracking-wider">Excess Range</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 relative">
+                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">MIN</span>
+                            <input 
+                              type="number"
+                              value={modalFilters.excessMin}
+                              onChange={e => setModalFilters(prev => ({...prev, excessMin: e.target.value}))}
+                              className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-2 py-1.5 text-xs font-mono"
+                              placeholder="0"
+                            />
+                          </div>
+                          <div className="w-2 h-0.5 bg-slate-300" />
+                          <div className="flex-1 relative">
+                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">MAX</span>
+                            <input 
+                              type="number"
+                              value={modalFilters.excessMax}
+                              onChange={e => setModalFilters(prev => ({...prev, excessMax: e.target.value}))}
+                              className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-2 py-1.5 text-xs font-mono"
+                              placeholder="∞"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5 ml-1">
+                        <Coins className="w-3.5 h-3.5 text-amber-500" />
+                        OOS Value Min ($):
+                      </label>
+                      <input 
+                        type="number"
+                        value={modalFilters.oosValueMin}
+                        onChange={e => setModalFilters(prev => ({...prev, oosValueMin: e.target.value}))}
+                        placeholder="e.g. 500"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-blue-500 outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5 ml-1">
+                        <TrendingUp className="w-3.5 h-3.5 text-blue-500" />
+                        MSTN Category:
+                      </label>
+                      <div className="flex p-1 bg-slate-100 rounded-xl">
+                        {['all', 'high', 'low'].map(v => (
+                          <button
+                            key={v}
+                            onClick={() => setModalFilters(prev => ({...prev, mstnFilter: v}))}
+                            className={clsx(
+                              'flex-1 py-1 text-[10px] font-black uppercase rounded-lg transition-all',
+                              modalFilters.mstnFilter === v ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-400 hover:text-slate-600'
+                            )}
+                          >
+                            {v}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-3 pt-6 border-t border-slate-100">
+                    <button 
+                      onClick={() => setModalView('preview')}
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-lg shadow-lg shadow-blue-200 transition-all text-sm ml-auto"
+                    >
+                      OK
+                    </button>
+                    <button 
+                      onClick={() => setIsDataModalOpen(false)}
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded-lg transition-all text-sm"
+                    >
+                      Cancel
+                    </button>
+                    <button className="bg-white border border-slate-200 text-slate-400 font-medium py-2 px-4 rounded-lg text-xs cursor-not-allowed">
+                      Help
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col h-full">
+                  {/* Data Preview View */}
+                  {(() => {
+                    // FLATTEN LOGIC - Alert center view
+                    const flattened = []
+                    for (const b of blocks) {
+                      // Initial Filtering based on hierarchy
+                      if (modalFilters.region !== 'all' && b.region !== modalFilters.region) continue
+                      if (modalFilters.location !== 'all' && b.location !== modalFilters.location) continue
+                      if (modalFilters.skuType !== 'all' && b.skuType !== modalFilters.skuType) continue
+                      if (modalFilters.site !== 'all' && b.site !== modalFilters.site) continue
+                      if (modalFilters.part !== 'all' && b.sku !== modalFilters.part) continue
+
+                      for (const week of weekCols) {
+                        if (modalFilters.week !== 'all' && week !== modalFilters.week) continue
+
+                        const rowData = { 
+                          SKU: b.sku, 
+                          Site: b.site, 
+                          'Site Type': b.siteType, 
+                          Week: week 
+                        }
+                        // Collect all figures into columns
+                        for (const r of b.rows) {
+                           rowData[r['Figure Name']] = r[week]
+                        }
+
+                        // Advanced Risk Filters
+                        const shortage = Number(rowData['Shortage'] || 0)
+                        if (modalFilters.shortageMin && shortage < Number(modalFilters.shortageMin)) continue
+                        if (modalFilters.shortageMax && shortage > Number(modalFilters.shortageMax)) continue
+
+                        const excess = Number(rowData['Excess'] || 0)
+                        if (modalFilters.excessMin && excess < Number(modalFilters.excessMin)) continue
+                        if (modalFilters.excessMax && excess > Number(modalFilters.excessMax)) continue
+
+                        const oosVal = Number(rowData['Out of stock Value($)'] || 0)
+                        if (modalFilters.oosValueMin && oosVal < Number(modalFilters.oosValueMin)) continue
+                        
+                        const excVal = Number(rowData['Excess and over($)'] || 0)
+                        if (modalFilters.excessValueMin && excVal < Number(modalFilters.excessValueMin)) continue
+
+                        const mstn = Number(rowData['MSTN%'] || 0)
+                        if (modalFilters.mstnFilter === 'high' && mstn < 90) continue
+                        if (modalFilters.mstnFilter === 'low' && mstn > 50) continue
+
+                        flattened.push(rowData)
+                      }
+                    }
+
+                    return (
+                      <>
+                        <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-100">
+                          <div className="flex items-center gap-2">
+                            <button 
+                              onClick={() => setModalView('settings')}
+                              className="text-blue-600 hover:text-blue-700 font-bold text-xs flex items-center gap-1"
+                            >
+                              <ChevronRight className="w-3.5 h-3.5 rotate-180" />
+                              Back to Settings
+                            </button>
+                            <h4 className="text-sm font-bold text-slate-800 ml-4">Preview: Column-Level Data ({flattened.length} rows)</h4>
+                          </div>
+                          <button 
+                            onClick={() => handleDownloadCSV(flattened)}
+                            className="flex items-center gap-1.5 bg-green-50 text-green-700 border border-green-200 px-3 py-1.5 rounded-lg hover:bg-green-100 transition-colors text-xs font-bold"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            Download Data
+                          </button>
+                        </div>
+
+                        <div className="flex-1 overflow-auto rounded-xl border border-slate-100 bg-slate-50/50">
+                          {flattened.length === 0 ? (
+                            <div className="h-64 flex flex-col items-center justify-center text-slate-400 gap-2">
+                              <Settings className="w-8 h-8 opacity-20" />
+                              <span className="text-sm">No data matching these settings</span>
+                            </div>
+                          ) : (
+                            <table className="w-full text-xs text-left border-collapse">
+                              <thead className="sticky top-0 bg-white border-b border-slate-200">
+                                <tr>
+                                  <th className="px-3 py-3 font-bold text-slate-700">SKU</th>
+                                  <th className="px-3 py-3 font-bold text-slate-700">Site</th>
+                                  <th className="px-3 py-3 font-bold text-slate-700">Week</th>
+                                  <th className="px-3 py-3 font-bold text-slate-700 text-right">Shortage</th>
+                                  <th className="px-3 py-3 font-bold text-slate-700 text-right">Excess</th>
+                                  <th className="px-3 py-3 font-bold text-slate-700 text-right">MSTN%</th>
+                                  <th className="px-3 py-3 font-bold text-slate-700 text-right">OOS Value</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {flattened.slice(0, 50).map((r, i) => (
+                                  <tr key={i} className="border-b border-slate-50 hover:bg-white transition-colors">
+                                    <td className="px-3 py-2 text-slate-600 font-medium">{r.SKU}</td>
+                                    <td className="px-3 py-2 text-slate-500">{r.Site}</td>
+                                    <td className="px-3 py-2 text-slate-500 font-mono text-[10px]">{r.Week}</td>
+                                    <td className={clsx("px-3 py-2 text-right font-mono", r['Shortage'] > 0 ? "text-red-500 font-bold" : "text-slate-400")}>{r['Shortage'] || '—'}</td>
+                                    <td className={clsx("px-3 py-2 text-right font-mono", r['Excess'] > 0 ? "text-orange-500 font-bold" : "text-slate-400")}>{r['Excess'] || '—'}</td>
+                                    <td className={clsx("px-3 py-2 text-right font-mono", r['MSTN%'] < 50 ? "text-red-500" : "text-slate-500")}>{r['MSTN%']}%</td>
+                                    <td className={clsx("px-3 py-2 text-right font-mono text-slate-700", r['Out of stock Value($)'] > 0 && "font-bold")}>{formatVal(r['Out of stock Value($)'], 'Value')}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          )}
+                        </div>
+                        <div className="mt-4 text-[10px] text-slate-400 italic text-center">
+                          {flattened.length > 50 ? "Note: Showing first 50 rows. Download for full dataset." : "Preview of filtered data."}
+                        </div>
+                      </>
+                    )
+                  })()}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
