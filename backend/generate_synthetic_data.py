@@ -13,16 +13,25 @@ HORIZON_WEEKS = 12
 _BASE      = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(_BASE, "generated_data")
 
-FACTORY_ID = "FAC_01"
-DC_IDS     = [f"DC_{str(i).zfill(2)}" for i in range(1, NUM_DCS + 1)]
+FACTORY_ID = "F1"
+DC_IDS     = [f"DC{i}" for i in range(1, NUM_DCS + 1)]
 
 SITE_DESC = {
-    "FAC_01": "BD Manufacturing Facility - New Jersey",
-    "DC_01":  "Chicago Distribution Center",
-    "DC_02":  "Dallas Distribution Center",
-    "DC_03":  "Atlanta Distribution Center",
-    "DC_04":  "Los Angeles Distribution Center",
-    "DC_05":  "New York Distribution Center",
+    "F1":  "Midwest Manufacturing Hub - Gary",
+    "DC1": "Chicago Regional DC",
+    "DC2": "Aurora Distribution Center",
+    "DC3": "Naperville Logistics Hub",
+    "DC4": "Joliet Fulfillment Center",
+    "DC5": "Elgin Distribution Center",
+}
+
+SITE_LOCATIONS = {
+    "F1":  {"Location": "Gary",       "Region": "Midwest", "Lat": 41.5934, "Long": -87.3464},
+    "DC1": {"Location": "Chicago",    "Region": "Midwest", "Lat": 41.8781, "Long": -87.6298},
+    "DC2": {"Location": "Aurora",     "Region": "Midwest", "Lat": 41.7606, "Long": -88.3201},
+    "DC3": {"Location": "Naperville", "Region": "Midwest", "Lat": 41.7508, "Long": -88.1535},
+    "DC4": {"Location": "Joliet",     "Region": "Midwest", "Lat": 41.5250, "Long": -88.0817},
+    "DC5": {"Location": "Elgin",      "Region": "Midwest", "Lat": 42.0350, "Long": -88.2826},
 }
 
 BU_CATEGORY = {
@@ -64,7 +73,6 @@ def _dc_params(ss, ms, lt):
         "cs_units": int(round(lt * avg_wk)),
         "cs_days":  lt * 7,
         "ms_days":  int(round(ms / avg_day)) if avg_day > 0 else 0,
-        "unit_price": float(np.random.uniform(10.0, 40.0)),
     }
 
 
@@ -88,15 +96,16 @@ def _weekly_supply(avg_wk, confirmed_low=1.5, confirmed_high=3.0,
     return confirmed, planned
 
 
-def _base_row(sku, bu, site_id, site_type, p):
+def _base_row(sku, bu, sku_cat, site_id, site_type, p):
     """Return fixed (non-weekly) fields shared across all weeks for a site."""
+    importance_map = {"A": 3, "B": 2, "C": 1}
     return {
         "Material / SKU ID":                        sku,
         "Material description":                     f"Medical Device for {sku}",
         "Business Unit":                            bu,
+        "SKU Category":                             sku_cat,
+        "SKU Importance":                           importance_map.get(sku_cat, 1),
         "Site ID":                                  site_id,
-        "Site Description":                         SITE_DESC[site_id],
-        "Location type":                            site_type,
         "Category":                                 BU_CATEGORY.get(bu, "General"),
         "Safety Stock (SS)":                        p["ss"],
         "Maximum Stock (Max)":                      p["ms"],
@@ -106,8 +115,37 @@ def _base_row(sku, bu, site_id, site_type, p):
         "Cycle Stock (Units)":                      p["cs_units"],
         "Cycle Stock (Days)":                       p["cs_days"],
         "Maximum Stock (Days)":                     p["ms_days"],
-        "Unit Price":                               round(p.get("unit_price", 0), 2),
     }
+
+
+def _generate_site_metadata(sku_ids, dc_ids, factory_id):
+    """
+    Creates a metadata table with location and unit price per SKU-Site.
+    This fulfills the requirement of a separate function for joining.
+    """
+    meta_rows = []
+    all_sites = dc_ids + [factory_id]
+    
+    for sku in sku_ids:
+        for site in all_sites:
+            loc = SITE_LOCATIONS.get(site, {"Location": "N/A", "Region": "N/A", "Lat": 0.0, "Long": 0.0})
+            price = round(float(np.random.uniform(10.0, 40.0)), 2)
+            
+            meta_rows.append({
+                "Material / SKU ID": sku,
+                "Site ID":           site,
+                "Site":              "Factory" if site == factory_id else "DC",
+                "Factory ID":        factory_id,
+                "Site Description":  SITE_DESC.get(site, "N/A"),
+                "Location":          loc["Location"],
+                "Region":            loc["Region"],
+                "Lat":               loc["Lat"],
+                "Long":              loc["Long"],
+                "Latitude":          loc["Lat"],
+                "Longitude":         loc["Long"],
+                "Unit Price":        price,
+            })
+    return pd.DataFrame(meta_rows)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -144,8 +182,9 @@ def generate_mass_data():
     np.random.seed(42)
     random.seed(42)
 
-    sku_bu = {sku: random.choice(["MDS", "SM"]) for sku in sku_ids}
-    rows   = []
+    sku_bu  = {sku: random.choice(["MDS", "SM"]) for sku in sku_ids}
+    sku_cat = {sku: np.random.choice(["A", "B", "C"], p=[0.2, 0.3, 0.5]) for sku in sku_ids}
+    rows    = []
 
     for sku in sku_ids:
         bu = sku_bu[sku]
@@ -165,7 +204,7 @@ def generate_mass_data():
 
         for dc in DC_IDS:
             p      = dc_params[dc]
-            base   = _base_row(sku, bu, dc, "DC", p)
+            base   = _base_row(sku, bu, sku_cat[sku], dc, "DC", p)
             avg_wk = p["avg_wk"]
 
             for wk_idx, week_name in enumerate(weeks):
@@ -202,9 +241,8 @@ def generate_mass_data():
             "cs_units": int(round(fac_lt * fac_avg_wk)),
             "cs_days":  fac_lt * 7,
             "ms_days":  int(round(total_ms / fac_avg_day)) if fac_avg_day > 0 else 0,
-            "unit_price": float(np.random.uniform(10.0, 40.0)),
         }
-        fac_base = _base_row(sku, bu, FACTORY_ID, "Factory", fac_p)
+        fac_base = _base_row(sku, bu, sku_cat[sku], FACTORY_ID, "Factory", fac_p)
 
         # ── Factory rows ──────────────────────────────────────────────────────
         for wk_idx, week_name in enumerate(weeks):
@@ -232,11 +270,19 @@ def generate_mass_data():
     # Patch SKU_0001 / DC_01:
     #   on_hand = 120% of SS  →  after avg demand (25% SS) with zero supply,
     #   closing ≈ 95% SS  →  Low MSTN flag in Week_1 (always within any LT ≥ 1)
-    df = pd.DataFrame(rows)
+    df_proj = pd.DataFrame(rows)
+
+    # ── Relational Join: Combine Projection rows with Site Metadata ──────────
+    print(f"Applying relational join for Location and Unit Price...")
+    df_meta = _generate_site_metadata(sku_ids, DC_IDS, FACTORY_ID)
+    df = pd.merge(df_proj, df_meta, on=["Material / SKU ID", "Site ID"], how="left")
+
+    # ── Guarantee edge-case coverage: Low MSTN flag + Within Lead Time ────────
+    # Patch SKU_0001 / DC_01
     g_sku = sorted(df['Material / SKU ID'].unique())[0]
-    g_dc  = sorted(df[(df['Material / SKU ID'] == g_sku) &
-                      (df['Location type'] == 'DC')]['Site ID'].unique())[0]
-    g_ss  = df[(df['Material / SKU ID'] == g_sku) &
+    g_dc  = sorted(df[(df['Material / SKU ID'] == g_sku) & 
+                      (df['Site'] == 'DC')]['Site ID'].unique())[0]
+    g_ss  = df[(df['Material / SKU ID'] == g_sku) & 
                (df['Site ID'] == g_dc)]['Safety Stock (SS)'].iloc[0]
     mask_combo = (df['Material / SKU ID'] == g_sku) & (df['Site ID'] == g_dc)
     mask_wk1   = mask_combo & (df['Week'] == 'Week_1')
@@ -254,11 +300,11 @@ def generate_mass_data():
         f"Sites: {df['Site ID'].nunique()} | "
         f"Weeks: {df['Week'].nunique()}"
     )
-    print(f"\nLocation type breakdown:")
-    print(df.groupby("Location type")["Site ID"].nunique().to_string())
+    print(f"\nSite breakdown:")
+    print(df.groupby("Site")["Site ID"].nunique().to_string())
     print(
         f"\nSample (Factory rows):\n"
-        f"{df[df['Location type'] == 'Factory'][['Material / SKU ID', 'Site ID', 'Week', 'Forecast quantity', 'Confirmed supply quantities']].head(3).to_string(index=False)}"
+        f"{df[df['Site'] == 'Factory'][['Material / SKU ID', 'Site ID', 'Week', 'Forecast quantity', 'Confirmed supply quantities']].head(3).to_string(index=False)}"
     )
 
 

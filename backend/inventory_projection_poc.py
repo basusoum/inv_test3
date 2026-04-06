@@ -20,7 +20,6 @@ EXCEL_OUTPUT = os.path.join(DATA_DIR, "pulse_pivot.xlsx")
 
 TOTAL_PROJECTION_WEEKS = 12
 PRIORITY_RANK          = {"P1": 1, "P2": 2, "P3": 3}
-SKU_IMP                = {"A": 3, "B": 2, "C": 1}   # SKU importance weights
 
 # Week label → real date mapping (Week_1 = 2026-02-08, weekly increments)
 _WEEK_BASE = pd.Timestamp("2026-02-08")
@@ -47,9 +46,11 @@ FIGURES_FACTORY = [
     ("ESTN%",                              ""),
     ("Shortage",                           "Inv"),
     ("Excess",                             "Inv"),
+    ("Out of stock Value($)",              "Val"),
+    ("Excess and over($)",                 "Val"),
 ]
 
-# DC block: 14 figures (up to Excess only)
+# DC block: 16 figures (up to Excess + Value impacts)
 FIGURES_DC = [
     ("Start Inventory",                    "Inv"),
     ("Total Forecast/Order",               "Demand"),
@@ -65,14 +66,16 @@ FIGURES_DC = [
     ("ESTN%",                              ""),
     ("Shortage",                           "Inv"),
     ("Excess",                             "Inv"),
+    ("Out of stock Value($)",              "Val"),
+    ("Excess and over($)",                 "Val"),
 ]
 
 FIG_IDX_FACTORY = {fig: i for i, (fig, _) in enumerate(FIGURES_FACTORY)}
 FIG_IDX_DC      = {fig: i for i, (fig, _) in enumerate(FIGURES_DC)}
 ROWS_FACTORY    = len(FIGURES_FACTORY) + 1   # 27 rows/block (26 + separator)
 ROWS_DC         = len(FIGURES_DC)      + 1   # 23 rows/block (22 + separator)
-FIXED_COLS     = ["SKU", "Site", "SKU Desc", "Site Desc", "Site Type", "Figure Name", "Category"]
-WEEK_COL_START = len(FIXED_COLS) + 1    # column 8 = "H"
+FIXED_COLS     = ["SKU", "Site ID", "Site Type", "Figure Name", "Category"]
+WEEK_COL_START = len(FIXED_COLS) + 1
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -143,6 +146,17 @@ def _project_sku_pass1(sku, dc, sku_weekly, first):
     ms          = first["Maximum Stock (Max)"]
     lead_time   = first["Replenishment / transportation lead time"]
     unit_price  = first.get("Unit Price", 0)
+    location    = first.get("Location", "N/A")
+    region      = first.get("Region", "N/A")
+    lat         = first.get("Latitude", 0.0)
+    lon         = first.get("Longitude", 0.0)
+    site_hier   = first.get("Site", "DC")
+    if isinstance(site_hier, str):
+        site_hier = site_hier.strip().title() # Normalize to Title Case (Factory/Dc)
+        if site_hier == "Dc": site_hier = "DC"
+    fac_id      = first.get("Factory ID", "F1")
+    dc_id_hier  = first.get("DC_IDS", "")
+    comm_id     = first.get("Common id", "")
     initial_inv = first.get("Current on-hand inventory quantity", 0)
     current_inv = max(0, initial_inv)
     prev_end_backorder = max(0, -initial_inv)
@@ -214,6 +228,16 @@ def _project_sku_pass1(sku, dc, sku_weekly, first):
             "excess_units":     max(0, net_position - ms),
             "unit_price":       unit_price,
             "value_impact":     max(0, ss - net_position) * unit_price if (ss - net_position) > 0 else max(0, net_position - ms) * unit_price,
+            "location":         location,
+            "region":           region,
+            "lat":              lat,
+            "lon":              lon,
+            "site":             site_hier,
+            "factory_id":       fac_id,
+            "dc_ids":           dc_id_hier,
+            "common_id":        comm_id,
+            "sku_category":     first.get("SKU Category", "C"),
+            "sku_importance":   int(first.get("SKU Importance", 1)),
             "mstn_flag":        _mstn_flag_level(mstn_pct),
             "estn_flag":        _estn_flag_level(estn_pct),
             "mstn_alert":       mstn_alert,
@@ -339,7 +363,7 @@ def _to_final_row(r, snapshot_date, alert_id):
     # W3 – Days to Alert     : INT(100/week_idx)       (20% weight)
     # W4 – SKU Importance    : A=100, B=67, C=33       (10% weight)
     cat = r.get("sku_category", "C")
-    imp = SKU_IMP.get(cat, 1)
+    imp = r.get("sku_importance", 1)
     if r["priority"] != "None":
         is_shortage = "Stockout" in r["alert"] or "Shortage" in r["alert"]
         qty       = int(max(0, r["shortage_units"])) if is_shortage else int(max(0, r["excess_units"]))
@@ -358,11 +382,19 @@ def _to_final_row(r, snapshot_date, alert_id):
         "Week":                              WEEK_DATE.get(r["week"], r["week"]),
         "Week_Index":                        r["week_idx"],
         "SKU":                               r["sku"],
-        "Site":                              r["dc"],
-        "SKU Desc":                          r["sku_desc"],
-        "Site Desc":                         r["site_desc"],
-        "Site Type":                         r["site_type"],
+        "Site ID":                           r["dc"],
+        "Site Type":                         r["site"],
+        "Factory ID":                        r["factory_id"],
+        "DC_IDS":                            r["dc_ids"],
+        "Common id":                         r["common_id"],
+        "Location":                          r["location"],
+        "Region":                            r["region"],
+        "Latitude":                          r["lat"],
+        "Longitude":                         r["lon"],
         "Category":                          r["category"],
+        "Unit Price":                        r.get("unit_price", 0),
+        "Out of stock Value($)":             int(max(0, r["shortage_units"]) * r.get("unit_price", 0)),
+        "Excess and over($)":                int(max(0, r["excess_units"]) * r.get("unit_price", 0)),
         "Start Inventory":                   int(r["opening_inv"]),
         "Total Forecast/Order":              int(r["demand"]),
         "Start Backorder":                   r["start_backorder"],
@@ -396,8 +428,6 @@ def _to_final_row(r, snapshot_date, alert_id):
         "W3_Days_to_Alert":                  w3_time,
         "W4_SKU_Importance":                 w4_imp,
         "Priority_Score":                    priority_score,
-        "Unit Price":                        r.get("unit_price", 0),
-        "Value Impact":                      int(r.get("value_impact", 0)),
         "RCA_Summary":                       r.get("rca_summary", ""),
         "Agentic_RCA":                       r.get("agentic_rca", ""),
     }
@@ -429,8 +459,8 @@ FIGURE_MAP = [
     ("ESTN%",                          "",       lambda r: round(r["estn_qty"] / r["ms"], 6) if r["ms"] > 0 else 0),
     ("Shortage",                       "Inv",    lambda r: int(max(0, r["shortage_units"]))),
     ("Excess",                         "Inv",    lambda r: int(max(0, r["excess_units"]))),
-    ("Unit Price",                     "Val",    lambda r: round(r.get("unit_price", 0), 2)),
-    ("Value Impact",                   "Val",    lambda r: int(r.get("value_impact", 0))),
+    ("Out of stock Value($)",          "Val",    lambda r: int(max(0, r["shortage_units"]) * r.get("unit_price", 0))),
+    ("Excess and over($)",             "Val",    lambda r: int(max(0, r["excess_units"]) * r.get("unit_price", 0))),
 ]
 
 
@@ -441,20 +471,18 @@ def _build_csv_pivot(all_results):
         sku_site_groups[(r["sku"], r["dc"])][wd] = r
 
     week_cols  = [WEEK_DATE[f"Week_{i}"] for i in range(1, TOTAL_PROJECTION_WEEKS + 1)]
-    base_cols  = ["SKU", "Site", "SKU Desc", "Site Desc", "Site Type", "Figure Name", "Category"]
+    # Simplified base columns as requested: Only SKU, Site ID, Site Type, Figure Name
+    base_cols  = ["SKU", "Site ID", "Site Type", "Figure Name"]
     pivot_rows = []
 
     for (sku, dc), week_data in sku_site_groups.items():
         first_r = next(iter(week_data.values()))
         for fig_name, cat, val_fn in FIGURE_MAP:
             row = {
-                "SKU":         sku,
-                "Site":        dc,
-                "SKU Desc":    first_r["sku_desc"],
-                "Site Desc":   first_r["site_desc"],
-                "Site Type":   first_r["site_type"],
-                "Figure Name": fig_name,
-                "Category":    cat,
+                "SKU":          sku,
+                "Site ID":      dc,
+                "Site Type":    first_r.get("Site Type", first_r.get("site", "DC")),
+                "Figure Name":  fig_name,
             }
             for wd in week_cols:
                 r = week_data.get(wd)
@@ -590,13 +618,11 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
             for fig_name, cat in figures:
                 row      = block + fi[fig_name]
                 is_first = (fig_name == "Start Inventory")
-                ws.cell(row=row, column=1, value=sku                  if is_first else "")
-                ws.cell(row=row, column=2, value=dc                   if is_first else "")
-                ws.cell(row=row, column=3, value=first_r["sku_desc"]  if is_first else "")
-                ws.cell(row=row, column=4, value=first_r["site_desc"] if is_first else "")
-                ws.cell(row=row, column=5, value=site_type)
-                ws.cell(row=row, column=6, value=fig_name)
-                ws.cell(row=row, column=7, value=cat)
+                ws.cell(row=row, column=1, value=sku if is_first else "")
+                ws.cell(row=row, column=2, value=dc if is_first else "")
+                ws.cell(row=row, column=3, value=site_type)
+                ws.cell(row=row, column=4, value=fig_name)
+                ws.cell(row=row, column=5, value=cat)
 
             # Week columns with BD exact formulas
             for wk_idx, wd in enumerate(week_dates):
@@ -657,7 +683,8 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
 
     SHEET2_COLS = [
         "Alert_ID", "Snapshot_Date", "Week", "Week_Index",
-        "SKU", "Site", "SKU Desc", "Site Desc", "Site Type", "Category",
+        "SKU", "Site ID", "Factory ID", "Location", "Region",
+        "Latitude", "Longitude", "Site Type", "Category",
         "Start Inventory", "Total Forecast/Order", "Start Backorder", "Total Demand",
         "Planned Prod", "Confirm Prod", "Total Supply", "End. Backorder", "End. Inventory",
         "Days of Coverage", "Lead Time",
@@ -666,7 +693,8 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
         "Target Max Stock (in Days)", "Target Max Stock (in Units)",
         "MSTN Thresold", "ESTN Thresold", "MSTN%", "ESTN%",
         "Shortage", "Excess",
-        "Business Unit", "Alert Type", "Priority", "Alert", "SKU_Category",
+        "Business Unit", "Alert Type", "Priority", "Alert",
+        "SKU_Category", "SKU_Importance",
         "W1_Priority_Flag", "W2_Shortage_Excess_Qty", "W3_Days_to_Alert",
         "W4_SKU_Importance", "Priority_Score", "RCA_Summary",
     ]
@@ -695,7 +723,15 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
         r = row2_idx
         for ci, col_name in enumerate(SHEET2_COLS, 1):
             if col_name not in FORMULA_COLS:
-                ws2.cell(row=r, column=ci, value=row_dict.get(col_name, ""))
+                # Use standard row mapping — handling a few common spelling diffs
+                key = (
+                    "sku" if col_name == "SKU"
+                    else "dc"  if col_name == "Site"
+                    else "lat" if col_name == "Latitude"
+                    else "lon" if col_name == "Longitude"
+                    else col_name.lower().replace(" ", "_")
+                )
+                ws2.cell(row=r, column=ci, value=row_dict.get(col_name, row_dict.get(key, "")))
                 continue
 
             # W1 — Priority Flag: P1=100, P2=67, P3=33, else 0
@@ -733,8 +769,8 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
     ws3 = wb.create_sheet(title="Planner Triage View")
     
     SHEET3_COLS = [
-        "Priority", "Category", "Week", "Shortage/Excess %",
-        "Alert Type", "SKU", "Site", "RCA_Summary"
+        "Priority", "SKU_Category", "SKU_Importance", "Week", "Shortage/Excess %",
+        "Alert Type", "SKU", "Site ID", "RCA_Summary"
     ]
     
     for ci, h in enumerate(SHEET3_COLS, 1):
@@ -857,7 +893,7 @@ def run_mass_projection():
 
     # Build Alert ID lookup for Sheet 4
     alert_id_lookup = {
-        (fr["SKU"], fr["Site"], fr["Week_Index"]): fr.get("Alert_ID", "")
+        (fr["SKU"], fr["Site ID"], fr["Week_Index"]): fr.get("Alert_ID", "")
         for fr in final_rows
     }
 

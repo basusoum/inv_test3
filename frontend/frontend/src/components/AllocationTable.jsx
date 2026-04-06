@@ -17,7 +17,7 @@ function formatVal(val, figureName) {
   const n = Number(val)
   if (isNaN(n)) return val
   if (figureName?.includes('%')) return (n * 100).toFixed(0) + '%'
-  if (figureName?.includes('Price') || figureName?.includes('Impact')) {
+  if (figureName?.includes('Price') || figureName?.includes('Value') || figureName?.includes('($)')) {
     return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })
   }
   if (Number.isInteger(n)) return n.toLocaleString()
@@ -25,8 +25,10 @@ function formatVal(val, figureName) {
 }
 
 function formatWeekHeader(dateStr) {
+  if (!dateStr || typeof dateStr !== 'string' || !dateStr.includes('-')) return dateStr
   try {
     const d = new Date(dateStr + 'T00:00:00')
+    if (isNaN(d.getTime())) return dateStr
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
   } catch {
     return dateStr
@@ -37,50 +39,76 @@ export default function AllocationTable({ data }) {
   const [skuFilter, setSkuFilter] = useState('all')
   const [siteFilter, setSiteFilter] = useState('all')
   const [search, setSearch] = useState('')
+  const [typeFilter, setTypeFilter] = useState('all')
   const [collapsedBlocks, setCollapsedBlocks] = useState(new Set())
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(12)
 
-  const { blocks, skus, sites, weekCols } = useMemo(() => {
-    if (!data?.length) return { blocks: [], skus: [], sites: [], weekCols: [] }
+  const { blocks, skus, siteMap, weekCols } = useMemo(() => {
+    if (!data?.length) return { blocks: [], skus: [], siteMap: new Map(), weekCols: [] }
 
-    const fixed = new Set(['SKU', 'Site', 'SKU Desc', 'Site Desc', 'Site Type', 'Figure Name', 'Category'])
-    const weekCols = Object.keys(data[0]).filter(k => !fixed.has(k))
+    const fixed = new Set([
+      'SKU', 'Site ID', 'Site', 'Site Desc', 'Site Type', 'SKU Desc', 'Factory ID', 'Location', 'Region', 
+      'SKU Category', 'SKU Importance', 'Unit Price', 'Value Impact', 'Lat', 'Long', 
+      'Latitude', 'Longitude', 'DC_IDS', 'Common id', 'Figure Name', 'Category',
+      'Alert_ID', 'Snapshot_Date', 'Week', 'Week_Index', 'Priority', 'Alert', 'Alert Type',
+      'MSTN%', 'ESTN%', 'Shortage', 'Excess', 'Business Unit', 'RCA_Summary'
+    ])
+    const weekCols = Object.keys(data[0]).filter(k => !k.includes('_ID') && !fixed.has(k))
 
     const blockMap = new Map()
+    const siteMap = new Map() // siteType -> Set of siteIds
+
     for (const row of data) {
-      if (!row['Figure Name']) continue
-      const key = `${row.SKU}|${row.Site}`
+      const figure = row['Figure Name']
+      if (!figure) continue
+      
+      const siteId = row['Site ID'] || row['Site']
+      const type = row['Site Type'] || 'DC'
+      const key = `${row.SKU}|${siteId}`
+      
       if (!blockMap.has(key)) {
         blockMap.set(key, {
-          sku: row.SKU, site: row.Site,
-          skuDesc: row['SKU Desc'], siteDesc: row['Site Desc'],
-          siteType: row['Site Type'], rows: [],
+          sku: row.SKU, 
+          site: siteId,
+          siteType: type,
+          rows: [],
         })
       }
       blockMap.get(key).rows.push(row)
+
+      if (!siteMap.has(type)) siteMap.set(type, new Set())
+      siteMap.get(type).add(siteId)
     }
 
     const blocks = [...blockMap.values()]
     return {
       blocks,
       skus: [...new Set(blocks.map(b => b.sku))].sort(),
-      sites: [...new Set(blocks.map(b => b.site))].sort(),
+      siteMap,
       weekCols,
     }
   }, [data])
+
+  const availableSites = useMemo(() => {
+    if (typeFilter === 'all') {
+      const all = new Set()
+      siteMap.forEach(s => s.forEach(id => all.add(id)))
+      return [...all].sort()
+    }
+    return [...(siteMap.get(typeFilter) || [])].sort()
+  }, [siteMap, typeFilter])
 
   const filtered = useMemo(() => {
     return blocks
       .filter(b => {
         if (skuFilter !== 'all' && b.sku !== skuFilter) return false
         if (siteFilter !== 'all' && b.site !== siteFilter) return false
+        if (typeFilter !== 'all' && b.siteType.toLowerCase() !== typeFilter.toLowerCase()) return false
         if (search) {
           const s = search.toLowerCase()
           return b.sku.toLowerCase().includes(s) ||
-                 b.site.toLowerCase().includes(s) ||
-                 (b.skuDesc || '').toLowerCase().includes(s) ||
-                 (b.siteDesc || '').toLowerCase().includes(s)
+                 b.site.toLowerCase().includes(s)
         }
         return true
       })
@@ -91,11 +119,17 @@ export default function AllocationTable({ data }) {
         if (aIsFactory !== bIsFactory) return aIsFactory - bIsFactory
         return a.site.localeCompare(b.site)
       })
-  }, [blocks, skuFilter, siteFilter, search])
+  }, [blocks, skuFilter, siteFilter, typeFilter, search, siteMap])
 
   useEffect(() => {
     setPage(1)
-  }, [skuFilter, siteFilter, search])
+    if (typeFilter !== 'all' && siteFilter !== 'all') {
+      const allowed = siteMap.get(typeFilter)
+      if (allowed && !allowed.has(siteFilter)) {
+        setSiteFilter('all')
+      }
+    }
+  }, [typeFilter, skuFilter, siteFilter, search, siteMap])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
   const safePage = Math.min(page, totalPages)
@@ -141,17 +175,22 @@ export default function AllocationTable({ data }) {
             className="input-dark"
           />
         </div>
+        <select value={typeFilter} onChange={e => { setTypeFilter(e.target.value); setSiteFilter('all'); }} className="select-dark">
+          <option value="all">All Site Types</option>
+          <option value="Factory">Factory</option>
+          <option value="DC">DC</option>
+        </select>
+        <select value={siteFilter} onChange={e => setSiteFilter(e.target.value)} className="select-dark">
+          <option value="all">All Sites ({availableSites.length})</option>
+          {availableSites.map(s => <option key={s} value={s}>{s}</option>)}
+        </select>
         <select value={skuFilter} onChange={e => setSkuFilter(e.target.value)} className="select-dark">
           <option value="all">All SKUs ({skus.length})</option>
           {skus.map(s => <option key={s} value={s}>{s}</option>)}
         </select>
-        <select value={siteFilter} onChange={e => setSiteFilter(e.target.value)} className="select-dark">
-          <option value="all">All Sites ({sites.length})</option>
-          {sites.map(s => <option key={s} value={s}>{s}</option>)}
-        </select>
-        {(search || skuFilter !== 'all' || siteFilter !== 'all') && (
+        {(search || skuFilter !== 'all' || siteFilter !== 'all' || typeFilter !== 'all') && (
           <button
-            onClick={() => { setSearch(''); setSkuFilter('all'); setSiteFilter('all'); setPage(1); }}
+            onClick={() => { setSearch(''); setSkuFilter('all'); setSiteFilter('all'); setTypeFilter('all'); setPage(1); }}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-500 bg-red-50 border border-red-200 hover:bg-red-100/50 transition-colors ml-1"
           >
             Clear Filters
@@ -260,8 +299,6 @@ export default function AllocationTable({ data }) {
                           )}>
                             {block.siteType}
                           </span>
-                          <span className="text-[11px] text-slate-600 hidden lg:inline">{block.skuDesc}</span>
-                          <span className="text-[11px] text-slate-600 ml-auto hidden xl:inline">{block.siteDesc}</span>
                           <svg className={clsx('w-4 h-4 text-slate-500 transition-transform', !collapsed && 'rotate-180')} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                           </svg>
@@ -304,7 +341,11 @@ export default function AllocationTable({ data }) {
                             const isZero = num === 0
 
                             let overrideColor = null
-                            if (figureName === 'Value Impact' && !isZero) {
+                            if (figureName === 'Out of stock Value($)' && !isZero) {
+                              overrideColor = 'text-red-500 font-bold'
+                            } else if (figureName === 'Excess and over($)' && !isZero) {
+                              overrideColor = 'text-amber-600 font-bold'
+                            } else if (figureName === 'Value Impact' && !isZero) {
                               const sRow = block.rows.find(r => r['Figure Name'] === 'Shortage')
                               const eRow = block.rows.find(r => r['Figure Name'] === 'Excess')
                               if (sRow && Number(sRow[w]) > 0) overrideColor = 'text-red-500 font-bold'

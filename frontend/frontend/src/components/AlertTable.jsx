@@ -40,7 +40,7 @@ const ALL_COLS = [
   { key: 'Excess',         label: 'Excess',      mono: true        },
   { key: 'MSTN%',          label: 'MSTN%',       mono: true        },
   { key: 'ESTN%',          label: 'ESTN%',       mono: true        },
-  { key: 'Value Impact',   label: 'Impact ($)',  mono: true        },
+  { key: 'Value Impact',   label: 'Value Impact ($)', mono: true        },
   { key: '_trend',         label: 'Trend',       mono: true, computed: true },
   { key: 'RCA_Summary',    label: 'RCA',         wide: true        },
   { key: 'Agentic_RCA',    label: 'Agentic RCA', wide: true        },
@@ -431,21 +431,21 @@ export default function AlertTable({ data }) {
             <div className="w-14 h-1.5 rounded-full bg-slate-200 overflow-hidden">
               <div className="h-full rounded-full" style={{ width: `${Math.min(100, val || 0)}%`, background: SCORE_BG[row.Priority] || '#94A3B8' }} />
             </div>
-            <span className="font-mono text-[11px] text-slate-700">{val}</span>
+            <span className="font-mono text-[11px] text-slate-900 font-medium">{val}</span>
           </div>
         )
 
       case 'Alert_ID':
-        return <span className="font-mono text-[10px] text-slate-600">{val}</span>
+        return <span className="font-mono text-[10px] text-slate-900">{val}</span>
 
       case 'Week_Index':
-        return <span className="font-mono text-slate-700">W{val}</span>
+        return <span className="font-mono text-slate-900 font-medium">W{val}</span>
 
       case 'Alert Type': {
         const ts = ALERT_TYPE_STYLE[val]
         return ts
           ? <span className={clsx('text-[10px] font-semibold px-2 py-0.5 rounded-md border', ts.bg, ts.text, ts.border)}>{val}</span>
-          : <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">{val}</span>
+          : <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-900 border border-slate-300 font-medium">{val}</span>
       }
 
       case 'Shortage':
@@ -490,18 +490,18 @@ export default function AlertTable({ data }) {
 
       case 'RCA_Summary':
         return val
-          ? <span className="text-[11px] text-slate-700 leading-relaxed line-clamp-2">{val}</span>
+          ? <span className="text-[11px] text-slate-900 font-medium leading-relaxed line-clamp-2">{val}</span>
           : <span className="text-slate-400">—</span>
 
       case 'Agentic_RCA':
         return val ? (
           <div className="p-2 bg-blue-50/50 border border-blue-100/50 rounded-lg">
-            <span className="text-[11px] text-slate-700 leading-relaxed italic">{val}</span>
+            <span className="text-[11px] text-slate-900 font-medium leading-relaxed italic">{val}</span>
           </div>
         ) : <span className="text-slate-400">—</span>
 
       default:
-        return val ?? <span className="text-slate-400">—</span>
+        return val ? <span className="text-slate-900 font-medium">{val}</span> : <span className="text-slate-400">—</span>
     }
   }
 
@@ -511,10 +511,12 @@ export default function AlertTable({ data }) {
       {/* Header */}
       <div className="mb-5 stagger stagger-1">
         <div className="flex items-center gap-3 mb-1">
-          <ShieldAlert className="w-5 h-5 text-red-500 flex-shrink-0" />
+          <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+            <ShieldAlert className="w-4 h-4 text-red-600" />
+          </div>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight font-display">Alert Center</h2>
-            <p className="text-xs text-slate-600 mt-0.5 font-mono">
+            <h2 className="text-2xl font-bold tracking-tight font-display text-slate-900">Alert Center</h2>
+            <p className="text-xs text-slate-800 mt-0.5 font-mono font-medium">
               {colFiltered.length} of {alerts.length} alerts · Triage, analyze, and dispatch
             </p>
           </div>
@@ -533,9 +535,9 @@ export default function AlertTable({ data }) {
             )}
           >
             <div className={clsx('w-2 h-2 rounded-full flex-shrink-0', dot)} />
-            <span className="text-[9px] font-mono font-bold text-slate-500">{key}</span>
-            <span className="text-xs font-semibold text-slate-700">{label}</span>
-            <span className="text-sm font-bold text-slate-900 font-mono">{priCounts[key]}</span>
+            <span className="text-[9px] font-mono font-bold text-slate-700">{key}</span>
+            <span className="text-xs font-semibold text-slate-900">{label}</span>
+            <span className="text-sm font-bold text-slate-950 font-mono">{priCounts[key]}</span>
           </button>
         ))}
         {priFilter !== 'all' && (
@@ -639,11 +641,11 @@ export default function AlertTable({ data }) {
       <div className="flex items-center justify-between mb-2 text-[11px] font-mono text-slate-500">
         {/* Left: row count + page size */}
         <div className="flex items-center gap-3">
-          <span>
+          <span className="text-slate-800 font-medium">
             {totalRows === 0 ? 'No rows' : `${((safePage - 1) * pageSize) + 1}–${Math.min(safePage * pageSize, totalRows)} of ${totalRows.toLocaleString()} rows`}
           </span>
           <div className="flex items-center gap-1">
-            <span className="text-slate-400 text-[10px]">Show</span>
+            <span className="text-slate-600 font-medium text-[10px]">Show</span>
             {PAGE_SIZES.map(s => (
               <button
                 key={s}
@@ -753,7 +755,7 @@ export default function AlertTable({ data }) {
                           onClick={() => handleSort(col.key)}
                           className={clsx(
                             'text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors',
-                            isSorted ? 'text-blue-600' : 'text-slate-700 hover:text-slate-800'
+                            isSorted ? 'text-blue-600' : 'text-slate-900 hover:text-black font-extrabold'
                           )}
                         >
                           {col.label}
@@ -781,9 +783,9 @@ export default function AlertTable({ data }) {
               {paged.length === 0 ? (
                 <tr>
                   <td colSpan={activeCols.length + (sendMode === 'manual' ? 1 : 0)} className="py-16 text-center">
-                    <div className="text-3xl mb-3 text-slate-400">◎</div>
-                    <div className="text-sm font-semibold text-slate-500">No alerts match filters</div>
-                    <div className="text-xs text-slate-400 mt-1">Try clearing some filters</div>
+                    <div className="text-3xl mb-3 text-slate-600">◎</div>
+                    <div className="text-sm font-semibold text-slate-800">No alerts match filters</div>
+                    <div className="text-xs text-slate-600 mt-1">Try clearing some filters</div>
                   </td>
                 </tr>
               ) : paged.map((row) => (
@@ -808,7 +810,7 @@ export default function AlertTable({ data }) {
                     </td>
                   )}
                   {activeCols.map(col => (
-                    <td key={col.key} className={clsx('px-3 py-2.5', col.wide && 'max-w-[260px]')}>
+                    <td key={col.key} className={clsx('px-3 py-2.5 text-slate-900', col.wide && 'max-w-[260px]')}>
                       {renderCell(col, row)}
                     </td>
                   ))}
