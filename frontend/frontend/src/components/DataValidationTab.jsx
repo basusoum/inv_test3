@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { UploadCloud, CheckCircle2, AlertTriangle, XCircle, FileSpreadsheet, Database, DatabaseZap, Activity } from 'lucide-react';
+import { UploadCloud, CheckCircle2, AlertTriangle, XCircle, FileSpreadsheet, Database, DatabaseZap, Activity, Download } from 'lucide-react';
+import Papa from 'papaparse';
 import { motion } from 'framer-motion';
 
 export default function DataValidationTab() {
@@ -130,6 +131,32 @@ export default function DataValidationTab() {
 
   const cleanMessage = (msg) => {
     return msg.replace(/[✅❌⚠️🎉]/g, '').trim();
+  };
+
+  const handleDownload = async () => {
+    if (!result || !result.preview_data || result.preview_data.length === 0) return;
+    try {
+      const response = await fetch('http://127.0.0.1:8000/api/download_csv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: result.preview_data, filename: 'data_preview' })
+      });
+      if (!response.ok) throw new Error('Download failed');
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `data_preview_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      }, 100);
+    } catch (err) {
+      console.error('Download failed:', err);
+    }
   };
 
   return (
@@ -302,10 +329,20 @@ export default function DataValidationTab() {
               {/* Data Preview */}
               {result.preview_data && result.preview_data.length > 0 && (
                 <div className="glass p-6 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-                  <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
-                    <DatabaseZap className="w-4 h-4 text-blue-600" /> 
-                    Data Preview (Top {result.preview_data.length} Rows)
-                  </h3>
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                      <DatabaseZap className="w-4 h-4 text-blue-600" /> 
+                      Data Preview (Top {result.preview_data.length} Rows)
+                    </h3>
+                    <button
+                      onClick={handleDownload}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-600 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-all shadow-sm"
+                      title="Download full preview data as CSV"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Download CSV
+                    </button>
+                  </div>
                   <div className="overflow-x-auto max-w-full">
                     <table className="w-full text-xs text-left whitespace-nowrap border-collapse">
                       <thead>

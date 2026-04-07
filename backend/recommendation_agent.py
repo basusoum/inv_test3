@@ -12,10 +12,11 @@ import traceback
 import io
 import pandas as pd
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, UploadFile, Response
+from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, List, Dict, Any
 import urllib.parse
 from sqlalchemy import create_engine
 from google import genai
@@ -76,6 +77,10 @@ class AlertRow(BaseModel):
     Site_Desc: Optional[str]         = None
     Days_of_Coverage: Optional[float]= None
     Priority_Score: Optional[int]    = None
+
+class DownloadPayload(BaseModel):
+    data: List[Dict[str, Any]]
+    filename: Optional[str] = "export"
 
 
 # ── Static fallback ────────────────────────────────────────────────────────────
@@ -298,6 +303,32 @@ async def test_db_connection_endpoint(payload: DBConnectionPayload):
     except Exception as e:
         traceback.print_exc()
         return {"status": "error", "message": "Connection failed - check credentials"}
+
+@app.post("/api/download_csv")
+async def download_csv(payload: DownloadPayload):
+    if not payload.data:
+        return {"status": "error", "message": "No data to export"}
+    try:
+        df = pd.DataFrame(payload.data)
+        # Handle cases where columns are just lists or objects
+        for col in df.columns:
+            if df[col].apply(lambda x: isinstance(x, (list, dict))).any():
+                df[col] = df[col].apply(lambda x: json.dumps(x) if isinstance(x, (list, dict)) else x)
+        
+        output = io.StringIO()
+        df.to_csv(output, index=False)
+        
+        return Response(
+            content=output.getvalue(),
+            media_type="text/csv",
+            headers={
+                "Content-Disposition": f"attachment; filename={payload.filename}.csv",
+                "Access-Control-Expose-Headers": "Content-Disposition"
+            }
+        )
+    except Exception as e:
+        traceback.print_exc()
+        return {"status": "error", "message": str(e)}
 
 @app.get("/health")
 async def health():

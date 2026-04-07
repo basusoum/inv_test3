@@ -287,18 +287,20 @@ export default function AlertRowDetail({ row, onClose }) {
           {/* Shortage / Excess callouts */}
           <div className="grid grid-cols-2 gap-3 mb-4">
             {[
-              { label: 'Shortage', value: row.Shortage || 0, active: (row.Shortage || 0) > 0, color: '#e07461', bg: 'rgba(224,116,97,0.08)', border: 'rgba(224,116,97,0.18)' },
-              { label: 'Excess',   value: row.Excess   || 0, active: (row.Excess   || 0) > 0, color: '#F97316', bg: 'rgba(212,160,74,0.08)',  border: 'rgba(212,160,74,0.18)'  },
-            ].map(({ label, value, active, color, bg, border }) => (
+              { label: 'Shortage', value: row.Shortage || 0, unit: 'units', active: (row.Shortage || 0) > 0, color: '#e07461', bg: 'rgba(224,116,97,0.08)', border: 'rgba(224,116,97,0.18)' },
+              { label: 'Excess',   value: row.Excess   || 0, unit: 'units', active: (row.Excess   || 0) > 0, color: '#F97316', bg: 'rgba(212,160,74,0.08)',  border: 'rgba(212,160,74,0.18)'  },
+              { label: 'OOS Value', value: Number(row['Out of stock Value($)'] || 0), unit: '$', active: Number(row['Out of stock Value($)'] || 0) > 0, color: '#e07461', bg: 'rgba(224,116,97,0.08)', border: 'rgba(224,116,97,0.18)' },
+              { label: 'Excess Val', value: Number(row['Excess and over($)']   || 0), unit: '$', active: Number(row['Excess and over($)']   || 0) > 0, color: '#F97316', bg: 'rgba(212,160,74,0.08)',  border: 'rgba(212,160,74,0.18)'  },
+            ].map(({ label, value, unit, active, color, bg, border }) => (
               <div
                 key={label}
                 className="rounded-xl p-3"
                 style={{ background: active ? bg : '#F8FAFC', border: `1px solid ${active ? border : 'rgba(0, 0, 0, 0.06)'}` }}
               >
                 <div className="text-[8px] font-mono uppercase tracking-[0.15em] text-slate-600 mb-1">{label}</div>
-                <div className="font-mono text-[22px] font-bold leading-none" style={{ color: active ? color : '#52525b' }}>
-                  {value.toLocaleString()}
-                  <span className="text-[10px] font-normal text-slate-500 ml-1">units</span>
+                <div className="font-mono text-[18px] font-bold leading-none" style={{ color: active ? color : '#52525b' }}>
+                  {unit === '$' ? '$' : ''}{Number(value).toLocaleString()}
+                  <span className="text-[9px] font-normal text-slate-500 ml-1">{unit === '$' ? '' : unit}</span>
                 </div>
               </div>
             ))}

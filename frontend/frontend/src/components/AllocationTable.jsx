@@ -1,6 +1,8 @@
 import { useState, useMemo, useEffect, Fragment } from 'react'
 import { Search, Building2, Warehouse, Table2, Download, X, Settings, Filter, FileSpreadsheet, ChevronRight, ShieldAlert, Package, Zap, Coins, TrendingUp } from 'lucide-react'
 import clsx from 'clsx'
+import Papa from 'papaparse'
+import DualRangeSlider from './DualRangeSlider'
 
 const CAT = {
   Inv:    { bg: 'bg-gold/[0.04]',   text: 'text-blue-600/80',   accent: 'border-l-gold/20' },
@@ -35,6 +37,18 @@ function formatWeekHeader(dateStr) {
   }
 }
 
+const INITIAL_MODAL_FILTERS = {
+  region: 'all',
+  location: 'all',
+  skuType: 'all',
+  category: 'all',
+  site: 'all',
+  part: 'all',
+  week: 'all',
+  mstnRange: [0, 100],
+  estnRange: [0, 100],
+}
+
 export default function AllocationTable({ data }) {
   const [skuFilter, setSkuFilter] = useState('all')
   const [siteFilter, setSiteFilter] = useState('all')
@@ -47,27 +61,14 @@ export default function AllocationTable({ data }) {
   // Data Filter View Modal State
   const [isDataModalOpen, setIsDataModalOpen] = useState(false)
   const [modalView, setModalView] = useState('settings') // 'settings' or 'preview'
-  const [modalFilters, setModalFilters] = useState({
-    region: 'all',
-    location: 'all',
-    skuType: 'all',
-    site: 'all',
-    part: 'all',
-    week: 'all',
-    shortageMin: '',
-    shortageMax: '',
-    excessMin: '',
-    excessMax: '',
-    oosValueMin: '',
-    mstnFilter: 'all', // all, high, low
-  })
+  const [modalFilters, setModalFilters] = useState(INITIAL_MODAL_FILTERS)
 
   const { blocks, skus, regions, locations, skuTypes, siteMap, weekCols } = useMemo(() => {
     if (!data?.length) return { blocks: [], skus: [], siteMap: new Map(), weekCols: [] }
 
     const fixed = new Set([
       'SKU', 'Site ID', 'Site', 'Site Desc', 'Site Type', 'SKU Desc', 'Factory ID', 'Location', 'Region', 
-      'SKU Category', 'SKU Importance', 'Unit Price', 'Value Impact', 'Lat', 'Long', 
+      'SKU_Category', 'SKU Category', 'Category', 'SKU Importance', 'Unit Price', 'Value Impact', 'Lat', 'Long', 
       'Latitude', 'Longitude', 'DC_IDS', 'Common id', 'Figure Name', 'Category',
       'Alert_ID', 'Snapshot_Date', 'Week', 'Week_Index', 'Priority', 'Alert', 'Alert Type',
       'MSTN%', 'ESTN%', 'Shortage', 'Excess', 'Business Unit', 'RCA_Summary'
@@ -86,13 +87,22 @@ export default function AllocationTable({ data }) {
       const key = `${row.SKU}|${siteId}`
       
       if (!blockMap.has(key)) {
+        // Robust metadata extraction
+        const getVal = (r, keys, fallback) => {
+          for (const k of keys) {
+            if (r[k] !== undefined && r[k] !== null && r[k] !== '') return r[k];
+          }
+          return fallback;
+        };
+
         blockMap.set(key, {
           sku: row.SKU, 
           site: siteId,
           siteType: type,
-          region: row.Region || row.region || 'Global',
-          location: row.Location || row.location || 'Various',
-          skuType: (row.SKU_Category || row.sku_category || row['SKU Category']) || 'Standard',
+          region:   getVal(row, ['Region', 'region', 'REGION'], 'Midwest'),
+          location: getVal(row, ['Location', 'location', 'LOCATION'], 'Chicago'),
+          category: getVal(row, ['Category', 'category', 'CATEGORY'], 'Standard'),
+          skuType:  getVal(row, ['SKU_Category', 'sku_category', 'Category', 'category'], 'C'),
           rows: [],
         })
       }
@@ -143,7 +153,68 @@ export default function AllocationTable({ data }) {
         if (aIsFactory !== bIsFactory) return aIsFactory - bIsFactory
         return a.site.localeCompare(b.site)
       })
-  }, [blocks, skuFilter, siteFilter, typeFilter, search, siteMap])
+  }, [blocks, skuFilter, siteFilter, typeFilter, search])
+
+  // DYNAMIC MODAL OPTIONS - CASCADING FILTERS
+  const modalOptions = useMemo(() => {
+    // 1. Function to filter blocks based on all selections EXCEPT the current one
+    const getOptions = (targetName) => {
+      let filtered = blocks;
+      Object.entries(modalFilters).forEach(([name, val]) => {
+        if (name === targetName || val === 'all' || !val) return;
+        if (name === 'skuType')     filtered = filtered.filter(b => b.siteType === val);
+        if (name === 'region')      filtered = filtered.filter(b => b.region === val);
+        if (name === 'location')    filtered = filtered.filter(b => b.location === val);
+        if (name === 'category')    filtered = filtered.filter(b => b.category === val);
+        if (name === 'site')        filtered = filtered.filter(b => b.site === val);
+        if (name === 'part')        filtered = filtered.filter(b => b.sku === val);
+      });
+      
+      // 2. Extract unique sorted values
+      if (targetName === 'skuType')  return ['Factory', 'DC'];
+      if (targetName === 'region')   return [...new Set(filtered.map(b => b.region))].filter(Boolean).sort();
+      if (targetName === 'location') return [...new Set(filtered.map(b => b.location))].filter(Boolean).sort();
+      if (targetName === 'category') return [...new Set(filtered.map(b => b.category))].filter(Boolean).sort();
+      if (targetName === 'site')     return [...new Set(filtered.map(b => b.site))].filter(Boolean).sort();
+      if (targetName === 'part')     return [...new Set(filtered.map(b => b.sku))].filter(Boolean).sort();
+      return [];
+    };
+
+    return {
+      skuTypes:  getOptions('skuType'),
+      regions:   getOptions('region'),
+      locations: getOptions('location'),
+      categories: getOptions('category'),
+      sites:     getOptions('site'),
+      parts:     getOptions('part'),
+    };
+  }, [blocks, modalFilters]);
+
+  // AUTO-RESET DEPENDENT FILTERS
+  useEffect(() => {
+    setModalFilters(prev => {
+      const next = { ...prev };
+      let changed = false;
+
+      if (prev.region !== 'all' && !modalOptions.regions.includes(prev.region)) {
+        next.region = 'all'; changed = true;
+      }
+      if (prev.location !== 'all' && !modalOptions.locations.includes(prev.location)) {
+        next.location = 'all'; changed = true;
+      }
+      if (prev.category !== 'all' && !modalOptions.categories.includes(prev.category)) {
+        next.category = 'all'; changed = true;
+      }
+      if (prev.site !== 'all' && !modalOptions.sites.includes(prev.site)) {
+        next.site = 'all'; changed = true;
+      }
+      if (prev.part !== 'all' && !modalOptions.parts.includes(prev.part)) {
+        next.part = 'all'; changed = true;
+      }
+
+      return changed ? next : prev;
+    });
+  }, [modalOptions]);
 
   useEffect(() => {
     setPage(1)
@@ -164,19 +235,42 @@ export default function AllocationTable({ data }) {
   const pageStart = filtered.length === 0 ? 0 : ((safePage - 1) * pageSize) + 1
   const pageEnd = Math.min(safePage * pageSize, filtered.length)
 
-  const handleDownloadCSV = (rows) => {
-    if (!rows.length) return
-    const keys = Object.keys(rows[0])
-    const csv = [keys.join(','), ...rows.map(r => keys.map(k => r[k] || '0').join(','))].join('\n')
-    const blob = new Blob([csv], { type: 'text/csv' })
-    const url = window.URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.setAttribute('hidden', '')
-    a.setAttribute('href', url)
-    a.setAttribute('download', `inventory_data_${new Date().toISOString().slice(0,10)}.csv`)
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
+  const handleDownloadCSV = async (rows, filename = 'inventory_data') => {
+    if (!rows || rows.length === 0) return
+    try {
+      const response = await fetch('http://127.0.0.1:8000/api/download_csv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: rows, filename })
+      });
+      if (!response.ok) throw new Error('Download failed');
+      const blob = await response.blob()
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `${filename}_${new Date().toISOString().slice(0,10)}.csv`
+      link.style.display = 'none'
+      document.body.appendChild(link)
+      link.click()
+      setTimeout(() => {
+        document.body.removeChild(link)
+        window.URL.revokeObjectURL(url)
+      }, 100)
+    } catch (err) {
+      console.error('Download failed:', err)
+      // Fallback
+      if (typeof Papa !== 'undefined') {
+        const csv = Papa.unparse(rows)
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+        const url = window.URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `local_${filename}.csv`
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+      }
+    }
   }
 
   const toggleBlock = (key) => {
@@ -236,13 +330,17 @@ export default function AllocationTable({ data }) {
           </button>
         )}
         
-        <button
-          onClick={() => { setIsDataModalOpen(true); setModalView('settings'); }}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-all ml-auto"
-        >
-          <FileSpreadsheet className="w-4 h-4" />
-          Data filter view
-        </button>
+        <div className="flex items-center gap-2 ml-auto">
+          {/* Download button removed */}
+          
+          <button
+            onClick={() => { setIsDataModalOpen(true); setModalView('settings'); }}
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-all"
+          >
+            <FileSpreadsheet className="w-4 h-4" />
+            Data filter view
+          </button>
+        </div>
       </div>
 
       <div className="flex items-center justify-between gap-3 mb-3 text-[11px] font-mono text-slate-600 stagger stagger-3 flex-wrap">
@@ -302,10 +400,10 @@ export default function AllocationTable({ data }) {
                 <th className="sticky left-0 z-40 px-4 py-3 text-left font-semibold text-slate-700 uppercase tracking-wider text-[10px] min-w-[200px] border-b border-slate-200" style={{ background: '#FFFFFF' }}>
                   Figure Name
                 </th>
-                {weekCols.map(w => (
+                {weekCols.map((w, idx) => (
                   <th key={w} className="px-3 py-3 text-right font-semibold uppercase tracking-wider text-[10px] whitespace-nowrap min-w-[88px] border-b border-slate-200">
-                    <div className="text-slate-700">{formatWeekHeader(w)}</div>
-                    <div className="text-[9px] text-slate-500 font-normal mt-0.5">{w}</div>
+                    <div className="text-slate-700">Week {idx + 1}</div>
+                    <div className="text-[9px] text-slate-500 font-normal mt-0.5">{formatWeekHeader(w)}</div>
                   </th>
                 ))}
               </tr>
@@ -434,7 +532,11 @@ export default function AllocationTable({ data }) {
                 <h3 className="font-bold text-slate-800 tracking-tight">Data Settings</h3>
               </div>
               <button 
-                onClick={() => setIsDataModalOpen(false)}
+                onClick={() => {
+                  setIsDataModalOpen(false)
+                  setModalFilters(INITIAL_MODAL_FILTERS)
+                  setModalView('settings')
+                }}
                 className="text-slate-400 hover:text-slate-600 transition-colors p-1 hover:bg-slate-200 rounded-lg"
               >
                 <X className="w-5 h-5" />
@@ -446,6 +548,19 @@ export default function AllocationTable({ data }) {
               {modalView === 'settings' ? (
                 <div className="space-y-6">
                   <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+                    {/* Interconnected Filters in requested order */}
+                    <div className="space-y-1.5">
+                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Site type:</label>
+                      <select 
+                        value={modalFilters.skuType}
+                        onChange={e => setModalFilters(prev => ({...prev, skuType: e.target.value}))}
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
+                      >
+                        <option value="all">All Site Types</option>
+                        {modalOptions.skuTypes.map(t => <option key={t} value={t}>{t}</option>)}
+                      </select>
+                    </div>
+
                     <div className="space-y-1.5">
                       <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Region:</label>
                       <select 
@@ -454,9 +569,10 @@ export default function AllocationTable({ data }) {
                         className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All Regions</option>
-                        {regions.map(r => <option key={r} value={r}>{r}</option>)}
+                        {modalOptions.regions.map(r => <option key={r} value={r}>{r}</option>)}
                       </select>
                     </div>
+
                     <div className="space-y-1.5">
                       <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Location:</label>
                       <select 
@@ -465,21 +581,22 @@ export default function AllocationTable({ data }) {
                         className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All Locations</option>
-                        {locations.map(l => <option key={l} value={l}>{l}</option>)}
+                        {modalOptions.locations.map(l => <option key={l} value={l}>{l}</option>)}
                       </select>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku type:</label>
+                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku category:</label>
                       <select 
-                        value={modalFilters.skuType}
-                        onChange={e => setModalFilters(prev => ({...prev, skuType: e.target.value}))}
+                        value={modalFilters.category}
+                        onChange={e => setModalFilters(prev => ({...prev, category: e.target.value}))}
                         className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
-                        <option value="all">All SKU Types</option>
-                        {skuTypes.map(t => <option key={t} value={t}>{t}</option>)}
+                        <option value="all">All Categories</option>
+                        {modalOptions.categories.map(c => <option key={c} value={c}>{c}</option>)}
                       </select>
                     </div>
+
                     <div className="space-y-1.5">
                       <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku site:</label>
                       <select 
@@ -488,7 +605,7 @@ export default function AllocationTable({ data }) {
                         className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All Sites</option>
-                        {Array.from(siteMap.values()).flatMap(s => Array.from(s)).sort().map(s => <option key={s} value={s}>{s}</option>)}
+                        {modalOptions.sites.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
                     </div>
 
@@ -500,9 +617,10 @@ export default function AllocationTable({ data }) {
                         className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All SKUs</option>
-                        {skus.map(s => <option key={s} value={s}>{s}</option>)}
+                        {modalOptions.parts.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
                     </div>
+
                     <div className="space-y-1.5">
                       <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Week:</label>
                       <select 
@@ -511,7 +629,7 @@ export default function AllocationTable({ data }) {
                         className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
                       >
                         <option value="all">All Weeks</option>
-                        {weekCols.map(w => <option key={w} value={w}>{w}</option>)}
+                        {weekCols.map((w, idx) => <option key={w} value={w}>Week {idx + 1} ({formatWeekHeader(w)})</option>)}
                       </select>
                     </div>
                     
@@ -520,102 +638,20 @@ export default function AllocationTable({ data }) {
                       <ShieldAlert className="w-3.5 h-3.5 text-blue-600/40" />
                     </div>
 
-                    <div className="col-span-2 grid grid-cols-2 gap-4">
-                      {/* Visual Range Selector style */}
-                      <div className="glass-inner-dark p-3 rounded-xl border border-slate-100 bg-slate-50/50">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Package className="w-3.5 h-3.5 text-red-600" />
-                          <span className="text-[10px] font-black text-slate-800 uppercase tracking-widest">Shortage Range</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="flex-1 relative">
-                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">MIN</span>
-                            <input 
-                              type="number"
-                              value={modalFilters.shortageMin}
-                              onChange={e => setModalFilters(prev => ({...prev, shortageMin: e.target.value}))}
-                              className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-2 py-1.5 text-xs font-mono"
-                              placeholder="0"
-                            />
-                          </div>
-                          <div className="w-2 h-0.5 bg-slate-300" />
-                          <div className="flex-1 relative">
-                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">MAX</span>
-                            <input 
-                              type="number"
-                              value={modalFilters.shortageMax}
-                              onChange={e => setModalFilters(prev => ({...prev, shortageMax: e.target.value}))}
-                              className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-2 py-1.5 text-xs font-mono"
-                              placeholder="∞"
-                            />
-                          </div>
-                        </div>
-                      </div>
 
-                      <div className="glass-inner-dark p-3 rounded-xl border border-slate-100 bg-slate-50/50">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Zap className="w-3.5 h-3.5 text-orange-600" />
-                          <span className="text-[10px] font-black text-slate-800 uppercase tracking-widest">Excess Range</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="flex-1 relative">
-                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">MIN</span>
-                            <input 
-                              type="number"
-                              value={modalFilters.excessMin}
-                              onChange={e => setModalFilters(prev => ({...prev, excessMin: e.target.value}))}
-                              className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-2 py-1.5 text-xs font-mono"
-                              placeholder="0"
-                            />
-                          </div>
-                          <div className="w-2 h-0.5 bg-slate-300" />
-                          <div className="flex-1 relative">
-                            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">MAX</span>
-                            <input 
-                              type="number"
-                              value={modalFilters.excessMax}
-                              onChange={e => setModalFilters(prev => ({...prev, excessMax: e.target.value}))}
-                              className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-2 py-1.5 text-xs font-mono"
-                              placeholder="∞"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5 ml-1">
-                        <Coins className="w-3.5 h-3.5 text-amber-600" />
-                        OOS Value Min ($):
-                      </label>
-                      <input 
-                        type="number"
-                        value={modalFilters.oosValueMin}
-                        onChange={e => setModalFilters(prev => ({...prev, oosValueMin: e.target.value}))}
-                        placeholder="e.g. 500"
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
+                    <div className="col-span-2 grid grid-cols-2 gap-x-16 gap-y-2 bg-slate-50/50 p-4 rounded-2xl border border-slate-100 mt-2">
+                      <DualRangeSlider 
+                        label="Select MSTN Range"
+                        initialMin={modalFilters.mstnRange[0]}
+                        initialMax={modalFilters.mstnRange[1]}
+                        onChange={([min, max]) => setModalFilters(prev => ({...prev, mstnRange: [min, max]}))}
                       />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5 ml-1">
-                        <TrendingUp className="w-3.5 h-3.5 text-blue-700" />
-                        MSTN Category:
-                      </label>
-                      <div className="flex p-1 bg-slate-100 rounded-xl">
-                        {['all', 'high', 'low'].map(v => (
-                          <button
-                            key={v}
-                            onClick={() => setModalFilters(prev => ({...prev, mstnFilter: v}))}
-                            className={clsx(
-                              'flex-1 py-1 text-[10px] font-black uppercase rounded-lg transition-all',
-                              modalFilters.mstnFilter === v ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-400 hover:text-slate-600'
-                            )}
-                          >
-                            {v}
-                          </button>
-                        ))}
-                      </div>
+                      <DualRangeSlider 
+                        label="Select ESTN Range"
+                        initialMin={modalFilters.estnRange[0]}
+                        initialMax={modalFilters.estnRange[1]}
+                        onChange={([min, max]) => setModalFilters(prev => ({...prev, estnRange: [min, max]}))}
+                      />
                     </div>
                   </div>
                   
@@ -647,7 +683,8 @@ export default function AllocationTable({ data }) {
                       // Initial Filtering based on hierarchy
                       if (modalFilters.region !== 'all' && b.region !== modalFilters.region) continue
                       if (modalFilters.location !== 'all' && b.location !== modalFilters.location) continue
-                      if (modalFilters.skuType !== 'all' && b.skuType !== modalFilters.skuType) continue
+                      if (modalFilters.category !== 'all' && b.category !== modalFilters.category) continue
+                      if (modalFilters.skuType !== 'all' && b.siteType !== modalFilters.skuType) continue
                       if (modalFilters.site !== 'all' && b.site !== modalFilters.site) continue
                       if (modalFilters.part !== 'all' && b.sku !== modalFilters.part) continue
 
@@ -665,24 +702,15 @@ export default function AllocationTable({ data }) {
                            rowData[r['Figure Name']] = r[week]
                         }
 
-                        // Advanced Risk Filters
-                        const shortage = Number(rowData['Shortage'] || 0)
-                        if (modalFilters.shortageMin && shortage < Number(modalFilters.shortageMin)) continue
-                        if (modalFilters.shortageMax && shortage > Number(modalFilters.shortageMax)) continue
 
-                        const excess = Number(rowData['Excess'] || 0)
-                        if (modalFilters.excessMin && excess < Number(modalFilters.excessMin)) continue
-                        if (modalFilters.excessMax && excess > Number(modalFilters.excessMax)) continue
 
-                        const oosVal = Number(rowData['Out of stock Value($)'] || 0)
-                        if (modalFilters.oosValueMin && oosVal < Number(modalFilters.oosValueMin)) continue
-                        
-                        const excVal = Number(rowData['Excess and over($)'] || 0)
-                        if (modalFilters.excessValueMin && excVal < Number(modalFilters.excessValueMin)) continue
+                        const mstnRaw = Number(rowData['MSTN%'] || 0)
+                        const mstn = Math.round(mstnRaw * 100)
+                        if (mstn < modalFilters.mstnRange[0] || mstn > modalFilters.mstnRange[1]) continue
 
-                        const mstn = Number(rowData['MSTN%'] || 0)
-                        if (modalFilters.mstnFilter === 'high' && mstn < 90) continue
-                        if (modalFilters.mstnFilter === 'low' && mstn > 50) continue
+                        const estnRaw = Number(rowData['ESTN%'] || 0)
+                        const estn = Math.round(estnRaw * 100)
+                        if (estn < modalFilters.estnRange[0] || estn > modalFilters.estnRange[1]) continue
 
                         flattened.push(rowData)
                       }
@@ -726,7 +754,9 @@ export default function AllocationTable({ data }) {
                                   <th className="px-3 py-3 font-bold text-slate-700 text-right">Shortage</th>
                                   <th className="px-3 py-3 font-bold text-slate-700 text-right">Excess</th>
                                   <th className="px-3 py-3 font-bold text-slate-700 text-right">MSTN%</th>
+                                   <th className="px-3 py-3 font-bold text-slate-700 text-right">ESTN%</th>
                                   <th className="px-3 py-3 font-bold text-slate-700 text-right">OOS Value</th>
+                                   <th className="px-3 py-3 font-bold text-slate-700 text-right">Excess Value</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -737,8 +767,10 @@ export default function AllocationTable({ data }) {
                                     <td className="px-3 py-2 text-slate-500 font-mono text-[10px]">{r.Week}</td>
                                     <td className={clsx("px-3 py-2 text-right font-mono", r['Shortage'] > 0 ? "text-red-500 font-bold" : "text-slate-400")}>{r['Shortage'] || '—'}</td>
                                     <td className={clsx("px-3 py-2 text-right font-mono", r['Excess'] > 0 ? "text-orange-500 font-bold" : "text-slate-400")}>{r['Excess'] || '—'}</td>
-                                    <td className={clsx("px-3 py-2 text-right font-mono", r['MSTN%'] < 50 ? "text-red-500" : "text-slate-500")}>{r['MSTN%']}%</td>
+                                    <td className={clsx("px-3 py-2 text-right font-mono", (r['MSTN%'] * 100) < 50 ? "text-red-500" : "text-slate-500")}>{formatVal(r['MSTN%'], 'MSTN%')}</td>
+                                     <td className={clsx("px-3 py-2 text-right font-mono", (r['ESTN%'] * 100) > 20 ? "text-red-500" : (r['ESTN%'] * 100) > 0 ? "text-orange-500" : "text-slate-500")}>{formatVal(r['ESTN%'], 'ESTN%')}</td>
                                     <td className={clsx("px-3 py-2 text-right font-mono text-slate-700", r['Out of stock Value($)'] > 0 && "font-bold")}>{formatVal(r['Out of stock Value($)'], 'Value')}</td>
+                                     <td className={clsx("px-3 py-2 text-right font-mono text-slate-700 whitespace-nowrap", r['Excess and over($)'] > 0 && "font-bold")}>{formatVal(r['Excess and over($)'], 'Value')}</td>
                                   </tr>
                                 ))}
                               </tbody>

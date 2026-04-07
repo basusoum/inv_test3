@@ -228,8 +228,10 @@ def _project_sku_pass1(sku, dc, sku_weekly, first):
             "excess_units":     max(0, net_position - ms),
             "unit_price":       unit_price,
             "value_impact":     max(0, ss - net_position) * unit_price if (ss - net_position) > 0 else max(0, net_position - ms) * unit_price,
-            "location":         location,
-            "region":           region,
+            "Location":         location,
+            "Region":           region,
+            "SKU_Category":     first.get("SKU Category", "C"),
+            "Category":         str(first.get("Category", "Medical Devices")) if pd.notna(first.get("Category")) else "Medical Devices",
             "lat":              lat,
             "lon":              lon,
             "site":             site_hier,
@@ -383,12 +385,13 @@ def _to_final_row(r, snapshot_date, alert_id):
         "Week_Index":                        r["week_idx"],
         "SKU":                               r["sku"],
         "Site ID":                           r["dc"],
+        "Site":                              r["dc"],
         "Site Type":                         r["site"],
         "Factory ID":                        r["factory_id"],
         "DC_IDS":                            r["dc_ids"],
         "Common id":                         r["common_id"],
-        "Location":                          r["location"],
-        "Region":                            r["region"],
+        "Location":                          r.get("Location", r.get("location", "N/A")),
+        "Region":                            r.get("Region",   r.get("region",   "N/A")),
         "Latitude":                          r["lat"],
         "Longitude":                         r["lon"],
         "Category":                          r["category"],
@@ -471,8 +474,8 @@ def _build_csv_pivot(all_results):
         sku_site_groups[(r["sku"], r["dc"])][wd] = r
 
     week_cols  = [WEEK_DATE[f"Week_{i}"] for i in range(1, TOTAL_PROJECTION_WEEKS + 1)]
-    # Simplified base columns as requested: Only SKU, Site ID, Site Type, Figure Name
-    base_cols  = ["SKU", "Site ID", "Site Type", "Figure Name"]
+    # Simplified base columns as requested: SKU, Site, Metadata, and Figure Name
+    base_cols  = ["SKU", "Site ID", "Site", "Site Type", "Region", "Location", "Category", "SKU_Category", "Figure Name"]
     pivot_rows = []
 
     for (sku, dc), week_data in sku_site_groups.items():
@@ -481,7 +484,12 @@ def _build_csv_pivot(all_results):
             row = {
                 "SKU":          sku,
                 "Site ID":      dc,
+                "Site":         dc,
                 "Site Type":    first_r.get("Site Type", first_r.get("site", "DC")),
+                "Region":       first_r.get("Region",   "Midwest"),
+                "Location":     first_r.get("Location", "Chicago"),
+                "Category":     first_r.get("Category", "Medical Devices"),
+                "SKU_Category": first_r.get("SKU_Category", "C"),
                 "Figure Name":  fig_name,
             }
             for wd in week_cols:

@@ -40,7 +40,8 @@ const ALL_COLS = [
   { key: 'Excess',         label: 'Excess',      mono: true        },
   { key: 'MSTN%',          label: 'MSTN%',       mono: true        },
   { key: 'ESTN%',          label: 'ESTN%',       mono: true        },
-  { key: 'Value Impact',   label: 'Value Impact ($)', mono: true        },
+  { key: 'Out of stock Value($)', label: 'Out of Stock Value ($)', mono: true, wide: true },
+  { key: 'Excess and over($)',   label: 'Excess and Over ($)',   mono: true, wide: true },
   { key: '_trend',         label: 'Trend',       mono: true, computed: true },
   { key: 'RCA_Summary',    label: 'RCA',         wide: true        },
   { key: 'Agentic_RCA',    label: 'Agentic RCA', wide: true        },
@@ -48,7 +49,7 @@ const ALL_COLS = [
 
 const DEFAULT_VISIBLE = new Set([
   'Priority', 'Priority_Score', 'Alert_ID', 'SKU', 'Site',
-  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'Value Impact', 'RCA_Summary', 'Agentic_RCA',
+  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'Out of stock Value($)', 'Excess and over($)', 'RCA_Summary', 'Agentic_RCA',
 ])
 
 const PAGE_SIZES = [25, 50, 100]
@@ -470,11 +471,20 @@ export default function AlertTable({ data }) {
         return <span className={clsx('font-mono text-[11px]', p > 0 && 'font-semibold', c)}>{val}%</span>
       }
 
-      case 'Value Impact': {
-        const isShortage = Number(row['Shortage'] || 0) > 0
-        return val > 0
-          ? <span className={clsx('font-mono font-bold', isShortage ? 'text-red-500' : 'text-amber-600')}>
-              ${Number(val).toLocaleString()}
+      case 'Out of stock Value($)': {
+        const n = Number(val || 0)
+        return n > 0
+          ? <span className="font-mono font-bold text-red-500">
+              ${n.toLocaleString()}
+            </span>
+          : <span className="text-slate-400">—</span>
+      }
+
+      case 'Excess and over($)': {
+        const n = Number(val || 0)
+        return n > 0
+          ? <span className="font-mono font-bold text-amber-600">
+              ${n.toLocaleString()}
             </span>
           : <span className="text-slate-400">—</span>
       }
@@ -749,7 +759,7 @@ export default function AlertTable({ data }) {
                   const isSorted   = sortField === col.key
                   const hasFilter  = !!colFilters[col.key]
                   return (
-                    <th key={col.key} className={clsx('px-3 py-3 text-left select-none', col.wide && 'min-w-[200px]')}>
+                    <th key={col.key} className={clsx('px-3 py-3 text-left select-none whitespace-nowrap', col.wide && 'min-w-[140px]')}>
                       <div className="flex items-center gap-1.5">
                         <span
                           onClick={() => handleSort(col.key)}
