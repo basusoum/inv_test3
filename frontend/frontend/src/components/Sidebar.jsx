@@ -1,9 +1,12 @@
 import { useState } from 'react'
-import { LayoutGrid, ShieldAlert, BarChart3, FileCheck } from 'lucide-react'
+import { FileCheck, LayoutDashboard, ShieldAlert, Table2 } from 'lucide-react'
 import clsx from 'clsx'
 
 const NAV = [
   { id: 'validation', label: 'Data Validation',  desc: 'File Checks & KPIs',icon: FileCheck },
+  { id: 'allocation', label: 'Supply Allocation', desc: 'Planning & Ops',  icon: Table2 },
+  { id: 'alerts',     label: 'Alert Centre',     desc: 'Action Hub',       icon: ShieldAlert },
+  { id: 'dashboard',  label: 'Analytics',       desc: 'Network Overview', icon: LayoutDashboard },
 ]
 
 export default function Sidebar({ activeTab, onTabChange, alertCount }) {

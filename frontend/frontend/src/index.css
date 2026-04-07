@@ -187,6 +187,25 @@
     from { opacity: 0; }
     to   { opacity: 1; }
   }
+
+  /* ─── Premium Map Utilities ─── */
+  .shadow-depth {
+    box-shadow: 
+      0 0 0 1px rgba(0,0,0,0.05),
+      0 20px 50px -12px rgba(0,0,0,0.25),
+      0 10px 10px -5px rgba(0,0,0,0.1);
+  }
+
+  .panel-featured-dark {
+    background: #14151a;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid #3B82F6;
+    border-radius: 1.5rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
 /* ═══════════════════════════════════════════════════════

@@ -80,7 +80,7 @@ const KPICard = ({ name, value, onClick, isSelected }) => {
       }`}
     >
       {showTooltip && tooltipContent && (
-        <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-900/95 backdrop-blur-xl text-white text-[10px] py-4 px-4 rounded-xl left-1/2 -translate-x-1/2 pointer-events-auto z-50 shadow-2xl border border-white/10 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-slate-900/95 ${isConsistency ? '-top-40' : '-top-14'} transform group-hover:-translate-y-1`}>
+        <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-900/95 backdrop-blur-xl text-white text-[10px] py-4 px-4 rounded-xl left-1/2 -translate-x-1/2 pointer-events-auto z-50 shadow-2xl border border-white/10 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-slate-900/95 ${isConsistency ? '-top-24' : '-top-14'} transform group-hover:-translate-y-1`}>
           {tooltipContent}
         </div>
       )}
@@ -595,11 +595,11 @@ export default function DataValidationTab({ validationState, setValidationState 
               )}
 
               {/* Side-by-Side: Variability (Left) & Report (Right) */}
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
                 
-                {/* Variability Metrics Section (Left - 1/4) */}
+                {/* Variability Metrics Section (Left - 2/5) */}
                 {result.variability_metrics && (
-                  <div className="lg:col-span-1 glass p-8 rounded-[2rem] border border-slate-200/60 bg-white/50 shadow-sm h-full flex flex-col">
+                  <div className="lg:col-span-2 glass p-8 rounded-[2rem] border border-slate-200/60 bg-white/50 shadow-sm h-full flex flex-col">
                     <div className="flex flex-col gap-1 mb-6">
                       <h3 className="text-base font-bold text-[#0F172A]">Variability Metrics</h3>
                       <button 
@@ -721,8 +721,8 @@ export default function DataValidationTab({ validationState, setValidationState 
                   </div>
                 )}
 
-                {/* Inspection Report Grid (Right - 3/4) */}
-                <div className={`${result.variability_metrics ? 'lg:col-span-3' : 'lg:col-span-4'} glass p-10 rounded-[2.5rem] h-full flex flex-col`}>
+                {/* Inspection Report Grid (Right - 3/5) */}
+                <div className={`${result.variability_metrics ? 'lg:col-span-3' : 'lg:col-span-5'} glass p-10 rounded-[2.5rem] h-full flex flex-col`}>
                   <div className="flex items-center gap-4 mb-10">
                     <div className="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center border border-blue-100">
                       <CheckCircle2 className="w-4.5 h-4.5 text-blue-600" />
@@ -730,19 +730,19 @@ export default function DataValidationTab({ validationState, setValidationState 
                     <h3 className="text-lg font-bold text-[#0F172A]">Inspection Report</h3>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="flex flex-wrap gap-3">
                     {(result.validation || []).map((msg, i) => (
-                      <div key={i} className="flex gap-4 bg-slate-50/70 p-6 rounded-2xl border border-slate-100/80 items-center">
-                        <div className="shrink-0">
+                      <div key={i} className="flex gap-3 bg-slate-50/70 py-3 px-5 rounded-xl border border-slate-100/80 items-center">
+                        <div className="shrink-0 scale-75">
                           {renderIcon(msg)}
                         </div>
-                        <p className="text-sm font-medium text-slate-700 leading-normal">
+                        <p className="text-xs font-semibold text-slate-700 whitespace-nowrap">
                           {cleanMessage(msg)}
                         </p>
                       </div>
                     ))}
                     {(!result.validation || result.validation.length === 0) && (
-                      <div className="col-span-2 py-10 text-center">
+                      <div className="w-full py-10 text-center">
                         <p className="text-slate-400 font-medium">No validation messages found.</p>
                       </div>
                     )}
