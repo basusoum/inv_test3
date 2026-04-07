@@ -8,7 +8,7 @@ def get_categorical_variability(cv_value):
     elif cv_value < 0.6: return "Moderate"
     else: return "High"
 
-def calculate_detailed_variability(df, group_col, metric_col, site_col=None, is_pivoted=False, date_columns=None, figure_col=None):
+def calculate_detailed_variability(df, group_col, metric_col, site_col=None, is_pivoted=False, date_columns=None, figure_col=None, figure_labels=None):
     """
     Returns: { "status": "...", "cv": 0.58, "sku_highlights": "3/5", "top_sites": [], "spikes": [] }
     """
@@ -18,15 +18,18 @@ def calculate_detailed_variability(df, group_col, metric_col, site_col=None, is_
     analysis_df = pd.DataFrame()
     
     if is_pivoted and figure_col and date_columns:
-        # Filter for Demand rows
-        demand_rows = df[df[figure_col].astype(str).str.strip().lower().isin(['total forecast/order', 'forecast', 'demand', 'total demand'])]
+        # Filter for relevant rows
+        target_labels = figure_labels if figure_labels else ['total forecast/order', 'forecast', 'demand', 'total demand']
+        demand_rows = df[df[figure_col].astype(str).str.strip().lower().isin([l.lower() for l in target_labels])]
         if demand_rows.empty: return {"status": "N/A", "cv": 0, "sku_highlights": "", "top_sites": [], "spikes": []}
         
         # Melt to long format
         id_vars = [sku for sku in [group_col, site_col] if sku in df.columns]
         analysis_df = demand_rows.melt(id_vars=id_vars, value_vars=date_columns, var_name='Week', value_name='Value')
         analysis_df['Value'] = pd.to_numeric(analysis_df['Value'], errors='coerce').fillna(0)
-        group_key = group_col
+        group_key = [group_col]
+        if site_col and site_col in analysis_df.columns:
+            group_key.append(site_col)
         metric_key = 'Value'
         week_key = 'Week'
     else:
@@ -34,7 +37,9 @@ def calculate_detailed_variability(df, group_col, metric_col, site_col=None, is_
         if metric_col not in df.columns: return {"status": "N/A", "cv": 0, "sku_highlights": "", "top_sites": [], "spikes": []}
         analysis_df = df.copy()
         analysis_df[metric_col] = pd.to_numeric(analysis_df[metric_col], errors='coerce').fillna(0)
-        group_key = group_col
+        group_key = [group_col]
+        if site_col and site_col in df.columns:
+            group_key.append(site_col)
         metric_key = metric_col
         week_key = next((c for c in ['Week_Index', 'Week'] if c in df.columns), None)
 
@@ -47,7 +52,7 @@ def calculate_detailed_variability(df, group_col, metric_col, site_col=None, is_
     sku_stats['cv'] = sku_stats.apply(calc_cv, axis=1)
     avg_cv = sku_stats['cv'].mean()
     high_vol_skus = sku_stats[sku_stats['cv'] >= 0.6]
-    sku_highlights = f"{len(high_vol_skus)}/{len(sku_stats)} SKUs"
+    sku_highlights = f"{len(high_vol_skus)}/{len(sku_stats)} SKU-Site pairs"
     
     # ── 3. Site Drivers ───────────────────────────────────────────────────────
     top_sites = []
@@ -66,7 +71,7 @@ def calculate_detailed_variability(df, group_col, metric_col, site_col=None, is_
             std_val = vals.std()
             
             if mean_val > 0:
-                threshold = mean_val + (1.25 * std_val if not pd.isna(std_val) else 0)
+                threshold = mean_val + (3 * std_val if not pd.isna(std_val) else 0)
                 spike_raw = weekly_demand_df[weekly_demand_df[metric_key] > threshold][week_key].tolist()
                 
                 # Intelligent label formatting: Prefix with 'Week' if just a number
@@ -103,7 +108,7 @@ def calculate_data_consistency(df):
     figure_col = find_in_list(['Figure Name', 'Metric', 'Indicator'])
     sku_col = find_in_list(['SKU', 'Material', 'Material / SKU ID'])
     site_col = find_in_list(['Site', 'Site ID', 'Location'])
-    rule_stats = {"Balance": [], "Supply (Plan+Confirm)": [], "Demand": []}
+    rule_stats = {"Inventory Balance": [], "Supply (Plan+Confirm)": [], "Total Demand": []}
     
     if figure_col and date_cols and sku_col:
         group_cols = [sku_col]
@@ -127,7 +132,7 @@ def calculate_data_consistency(df):
             day_checks = []
             if all([s_inv, t_sup, t_dem, e_inv]):
                 p = (pivoted[s_inv] + pivoted[t_sup] - pivoted[t_dem]).round(2) == pivoted[e_inv].round(2)
-                rule_stats["Balance"].append(p)
+                rule_stats["Inventory Balance"].append(p)
                 day_checks.append(p)
             if all([c_prd, p_prd, t_sup]):
                 p = (pivoted[c_prd] + pivoted[p_prd]).round(2) == pivoted[t_sup].round(2)
@@ -139,7 +144,7 @@ def calculate_data_consistency(df):
                 day_checks.append(p)
             if all([f_cast, b_ord, t_dem]):
                 p = (pivoted[f_cast] + pivoted[b_ord]).round(2) == pivoted[t_dem].round(2)
-                rule_stats["Demand"].append(p)
+                rule_stats["Total Demand"].append(p)
                 day_checks.append(p)
             if day_checks:
                 day_pass = day_checks[0]
@@ -170,7 +175,7 @@ def calculate_data_consistency(df):
         sub_results = {}
         if all([start_inv, total_supply, total_demand, end_inv]):
             p = (check_df[start_inv] + check_df[total_supply] - check_df[total_demand]).round(2) == check_df[end_inv].round(2)
-            sub_results["Balance"] = f"{p.mean()*100:.1f}%"
+            sub_results["Inventory Balance"] = f"{p.mean()*100:.1f}%"
             results.append(p)
         if all([confirm_prod, planned_prod, total_supply]):
             p = (check_df[confirm_prod] + check_df[planned_prod]).round(2) == check_df[total_supply].round(2)
@@ -182,7 +187,7 @@ def calculate_data_consistency(df):
             results.append(p)
         if all([forecast, backorder, total_demand]):
             p = (check_df[forecast] + check_df[backorder]).round(2) == check_df[total_demand].round(2)
-            sub_results["Demand"] = f"{p.mean()*100:.1f}%"
+            sub_results["Total Demand"] = f"{p.mean()*100:.1f}%"
             results.append(p)
         if not results: return {"overall": "N/A", "sub_metrics": {}}
         final_pass = results[0]
@@ -283,8 +288,18 @@ def calculate_kpis(df):
     if sku_col:
         v_metrics["Demand Variability"] = calculate_detailed_variability(
             df, sku_col, demand_col, site_col=site_col, 
-            is_pivoted=is_pivoted, date_columns=date_headers, figure_col=figure_col
+            is_pivoted=is_pivoted, date_columns=date_headers, figure_col=figure_col,
+            figure_labels=['Total Demand', 'Demand', 'Total Forecast/Order', 'Forecast']
         )
-        v_metrics["Forecast Variability"] = calculate_detailed_variability(df, sku_col, forecast_col) if not is_pivoted and forecast_col else "N/A"
-        v_metrics["Supply Variability"] = calculate_detailed_variability(df, sku_col, supply_col) if not is_pivoted and supply_col else "N/A"
+        v_metrics["Forecast Variability"] = calculate_detailed_variability(
+            df, sku_col, forecast_col, site_col=site_col,
+            is_pivoted=is_pivoted, date_columns=date_headers, figure_col=figure_col,
+            figure_labels=['Total Forecast/Order', 'Forecast']
+        ) if forecast_col else "N/A"
+        
+        v_metrics["Supply Variability"] = calculate_detailed_variability(
+            df, sku_col, supply_col, site_col=site_col,
+            is_pivoted=is_pivoted, date_columns=date_headers, figure_col=figure_col,
+            figure_labels=['Total Supply', 'Supply', 'Confirmed supply quantities']
+        ) if supply_col else "N/A"
     return {"kpis": kpis, "variability_metrics": v_metrics}

@@ -22,7 +22,7 @@ const KPICard = ({ name, value, onClick, isSelected }) => {
   const isCompleteness = name === "Data Completeness";
   const isHorizon = name === "Planning Horizon";
   const isDuplicates = name === "Duplicates Found";
-  const showTooltip = isConsistency || isCompleteness || isHorizon;
+  const showTooltip = isConsistency || isCompleteness;
   
   const isObject = typeof value === 'object' && value !== null;
   const displayValue = isObject ? value.value || value.overall : value;
@@ -66,19 +66,6 @@ const KPICard = ({ name, value, onClick, isSelected }) => {
         </div>
       );
     }
-  } else if (isHorizon && isObject && value.weeks) {
-    tooltipContent = (
-      <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[140px]">
-        <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Weeks Detected:</span>
-        <div className="grid grid-cols-1 gap-1 w-full">
-          {value.weeks.map((w, idx) => (
-            <div key={idx} className="text-[9px] font-mono text-blue-200 py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
-              {w}
-            </div>
-          ))}
-        </div>
-      </div>
-    );
   }
 
   return (
@@ -93,7 +80,7 @@ const KPICard = ({ name, value, onClick, isSelected }) => {
       }`}
     >
       {showTooltip && tooltipContent && (
-        <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-900/95 backdrop-blur-xl text-white text-[10px] py-4 px-4 rounded-xl left-1/2 -translate-x-1/2 pointer-events-auto z-50 shadow-2xl border border-white/10 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-slate-900/95 ${(isConsistency || isHorizon) ? '-top-40' : '-top-14'} transform group-hover:-translate-y-1`}>
+        <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-900/95 backdrop-blur-xl text-white text-[10px] py-4 px-4 rounded-xl left-1/2 -translate-x-1/2 pointer-events-auto z-50 shadow-2xl border border-white/10 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-slate-900/95 ${isConsistency ? '-top-40' : '-top-14'} transform group-hover:-translate-y-1`}>
           {tooltipContent}
         </div>
       )}
@@ -106,6 +93,11 @@ const KPICard = ({ name, value, onClick, isSelected }) => {
           </span>
         )}
       </p>
+      {isCompleteness && (
+        <p className="absolute bottom-3 right-4 text-[9px] text-slate-400 italic font-medium">
+          Click to view the Data drill-down table
+        </p>
+      )}
     </div>
   );
 };
@@ -124,6 +116,7 @@ export default function DataValidationTab({ validationState, setValidationState 
   const [loading, setLoading] = useState(false);
   const [testLoading, setTestLoading] = useState(false);
   const [expandedMetric, setExpandedMetric] = useState(null);
+  const [showThresholds, setShowThresholds] = useState(false);
   const [selectedKPI, setSelectedKPI] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState('');
@@ -450,7 +443,7 @@ export default function DataValidationTab({ validationState, setValidationState 
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
                         <input
                           type="text"
-                          placeholder="Search SKU or Site..."
+                          placeholder="Search SKU, Site or Week..."
                           value={searchTerm}
                           onChange={(e) => {
                             setSearchTerm(e.target.value);
@@ -523,7 +516,8 @@ export default function DataValidationTab({ validationState, setValidationState 
                         {(() => {
                            const filteredRows = result.kpis['Data Completeness']?.missing_rows?.filter(r => 
                              r.SKU.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                             r.Site.toLowerCase().includes(searchTerm.toLowerCase())
+                             r.Site.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                             r.Week.toLowerCase().includes(searchTerm.toLowerCase())
                            ) || [];
                            
                            const startIndex = (currentPage - 1) * rowsPerPage;
@@ -608,8 +602,53 @@ export default function DataValidationTab({ validationState, setValidationState 
                   <div className="lg:col-span-1 glass p-8 rounded-[2rem] border border-slate-200/60 bg-white/50 shadow-sm h-full flex flex-col">
                     <div className="flex flex-col gap-1 mb-6">
                       <h3 className="text-base font-bold text-[#0F172A]">Variability Metrics</h3>
+                      <button 
+                        onClick={() => setShowThresholds(!showThresholds)}
+                        className="text-[10px] text-slate-400 italic hover:text-slate-600 transition-colors cursor-pointer text-left w-fit"
+                      >
+                        {showThresholds ? "Hide thresholds" : "Click to view thresholds"}
+                      </button>
                       <div className="h-px w-24 bg-slate-200 mt-1"></div>
                     </div>
+
+                    <AnimatePresence>
+                      {showThresholds && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden mb-6 bg-blue-50/30 rounded-2xl border border-blue-100/50 p-4"
+                        >
+                          <table className="w-full text-left border-collapse">
+                            <thead>
+                              <tr>
+                                <th className="pb-2 text-[9px] font-bold text-slate-400 uppercase tracking-wider">CV Range</th>
+                                <th className="pb-2 text-[9px] font-bold text-slate-400 uppercase tracking-wider text-center">Status</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-blue-100/30">
+                              <tr>
+                                <td className="py-2 text-[10px] font-mono font-bold text-slate-600">CV &lt; 0.3</td>
+                                <td className="py-2 text-center"><span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[9px] font-bold uppercase">Low</span></td>
+                              </tr>
+                              <tr>
+                                <td className="py-2 text-[10px] font-mono font-bold text-slate-600">0.3 ≤ CV &lt; 0.6</td>
+                                <td className="py-2 text-center"><span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[9px] font-bold uppercase">Moderate</span></td>
+                              </tr>
+                              <tr>
+                                <td className="py-2 text-[10px] font-mono font-bold text-slate-600">CV ≥ 0.6</td>
+                                <td className="py-2 text-center"><span className="px-2 py-0.5 rounded-full bg-red-50 text-red-600 text-[9px] font-bold uppercase">High</span></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div className="mt-3 space-y-2">
+                            <div className="text-[9px] leading-relaxed text-slate-500"><span className="font-bold text-emerald-600">Stable:</span> Very predictable; regular planning.</div>
+                            <div className="text-[9px] leading-relaxed text-slate-500"><span className="font-bold text-amber-600">Average:</span> Normal business fluctuations.</div>
+                            <div className="text-[9px] leading-relaxed text-slate-500"><span className="font-bold text-red-600">Volatile:</span> Unpredictable patterns; requires buffers.</div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                     
                     <div className="space-y-6">
                       {Object.entries(result.variability_metrics).map(([key, value]) => {
