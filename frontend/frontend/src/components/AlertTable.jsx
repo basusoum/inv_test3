@@ -54,6 +54,17 @@ const DEFAULT_VISIBLE = new Set([
 
 const PAGE_SIZES = [25, 50, 100]
 
+function getStatisticalThreshold(values) {
+  if (!values || values.length === 0) return Infinity;
+  const nums = values.map(v => Number(v)).filter(n => !isNaN(n));
+  if (nums.length === 0) return Infinity;
+
+  const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+  const variance = nums.reduce((sq, n) => sq + Math.pow(n - mean, 2), 0) / nums.length;
+  const stdDev = Math.sqrt(variance);
+  return mean + 3 * stdDev;
+}
+
 // ── Column Filter Dropdown ────────────────────────────────────────────────────
 function ColumnFilterDropdown({ colKey, rows, colFilters, setColFilters, anchorRect, onClose }) {
   const [search, setSearch] = useState('')
@@ -285,6 +296,30 @@ export default function AlertTable({ data }) {
     return lookup
   }, [data])
 
+  const thresholdsMap = useMemo(() => {
+    if (!data?.length) return {}
+    const groups = {}
+    for (const r of data) {
+      if (!r.SKU || !r.Site) continue
+      const k = `${r.SKU}|${r.Site}`
+      if (!groups[k]) groups[k] = { shortage: [], excess: [], oos: [], env: [] }
+      groups[k].shortage.push(r.Shortage)
+      groups[k].excess.push(r.Excess)
+      groups[k].oos.push(r['Out of stock Value($)'])
+      groups[k].env.push(r['Excess and over($)'])
+    }
+    const lookup = {}
+    for (const [k, obj] of Object.entries(groups)) {
+      lookup[k] = {
+        'Shortage': getStatisticalThreshold(obj.shortage),
+        'Excess': getStatisticalThreshold(obj.excess),
+        'Out of stock Value($)': getStatisticalThreshold(obj.oos),
+        'Excess and over($)': getStatisticalThreshold(obj.env)
+      }
+    }
+    return lookup
+  }, [data])
+
   const enrichedAlerts = useMemo(() =>
     alerts.map(r => ({
       ...r,
@@ -450,14 +485,24 @@ export default function AlertTable({ data }) {
       }
 
       case 'Shortage':
-        return val > 0
-          ? <span className="font-mono font-semibold text-red-500">{Number(val).toLocaleString()}</span>
-          : <span className="text-slate-400">—</span>
-
       case 'Excess':
-        return val > 0
-          ? <span className="font-mono font-semibold text-orange-500">{Number(val).toLocaleString()}</span>
-          : <span className="text-slate-400">—</span>
+      case 'Out of stock Value($)':
+      case 'Excess and over($)': {
+        const threshold = thresholdsMap[`${row.SKU}|${row.Site}`]?.[col.key]
+        const n = Number(val || 0)
+        if (n <= 0) return <span className="text-slate-400">—</span>
+
+        const colorClass = (threshold !== undefined)
+          ? (n > threshold ? 'text-red-600' : 'text-amber-600')
+          : (col.key === 'Excess' ? 'text-orange-500' : (col.key === 'Excess and over($)' ? 'text-amber-600' : 'text-red-500'))
+
+        const isMoney = col.key.includes('$')
+        return (
+          <span className={clsx('font-mono font-bold', colorClass)}>
+            {isMoney ? `$${n.toLocaleString()}` : n.toLocaleString()}
+          </span>
+        )
+      }
 
       case 'MSTN%': {
         const p = Number(val)
@@ -469,24 +514,6 @@ export default function AlertTable({ data }) {
         const p = Number(val)
         const c = p > 20 ? 'text-red-500' : p > 0 ? 'text-orange-500' : 'text-slate-600'
         return <span className={clsx('font-mono text-[11px]', p > 0 && 'font-semibold', c)}>{val}%</span>
-      }
-
-      case 'Out of stock Value($)': {
-        const n = Number(val || 0)
-        return n > 0
-          ? <span className="font-mono font-bold text-red-500">
-              ${n.toLocaleString()}
-            </span>
-          : <span className="text-slate-400">—</span>
-      }
-
-      case 'Excess and over($)': {
-        const n = Number(val || 0)
-        return n > 0
-          ? <span className="font-mono font-bold text-amber-600">
-              ${n.toLocaleString()}
-            </span>
-          : <span className="text-slate-400">—</span>
       }
 
       case '_trend': {
@@ -621,6 +648,10 @@ export default function AlertTable({ data }) {
             className="input-dark pl-9 w-52"
           />
         </div>
+        <select value={priFilter} onChange={e => { setPriFilter(e.target.value); setPage(1) }} className="select-dark">
+          <option value="all">All Priorities</option>
+          {Object.entries(PRI).map(([k, v]) => <option key={k} value={k}>{k} - {v.label}</option>)}
+        </select>
         <select value={alertTypeFilter} onChange={e => { setAlertTypeFilter(e.target.value); setPage(1) }} className="select-dark">
           <option value="all">All Types</option>
           {alertTypes.map(t => <option key={t} value={t}>{t}</option>)}

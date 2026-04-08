@@ -37,6 +37,28 @@ function formatWeekHeader(dateStr) {
   }
 }
 
+function getStatisticalThreshold(values) {
+  if (!values || values.length === 0) return Infinity;
+  const nums = values.map(v => Number(v)).filter(n => !isNaN(n));
+  if (nums.length === 0) return Infinity;
+
+  // Sigma method (Mean + 3 * StdDev) as requested
+  const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+  const variance = nums.reduce((sq, n) => sq + Math.pow(n - mean, 2), 0) / nums.length;
+  const stdDev = Math.sqrt(variance);
+  const sigmaThreshold = mean + 3 * stdDev;
+
+  // IQR method (Q3 + 1.5 * IQR) for comparison or future use
+  const sorted = [...nums].sort((a, b) => a - b);
+  const q1 = sorted[Math.floor(sorted.length * 0.25)];
+  const q3 = sorted[Math.floor(sorted.length * 0.75)];
+  const iqr = q3 - q1;
+  const iqrThreshold = q3 + 1.5 * iqr;
+
+  // Default to Sigma
+  return sigmaThreshold;
+}
+
 const INITIAL_MODAL_FILTERS = {
   region: 'all',
   location: 'all',
@@ -427,6 +449,19 @@ export default function AllocationTable({ data }) {
                 const collapsed = collapsedBlocks.has(key)
                 const isFactory = block.siteType === 'Factory'
 
+                // Statistical thresholds for color cohorts
+                const shortageRow = block.rows.find(r => r['Figure Name'] === 'Shortage')
+                const excessRow = block.rows.find(r => r['Figure Name'] === 'Excess')
+                const oosValRow = block.rows.find(r => r['Figure Name'] === 'Out of stock Value($)')
+                const excValRow = block.rows.find(r => r['Figure Name'] === 'Excess and over($)')
+
+                const thresholds = {
+                  'Shortage': shortageRow ? getStatisticalThreshold(weekCols.map(w => shortageRow[w])) : Infinity,
+                  'Excess': excessRow ? getStatisticalThreshold(weekCols.map(w => excessRow[w])) : Infinity,
+                  'Out of stock Value($)': oosValRow ? getStatisticalThreshold(weekCols.map(w => oosValRow[w])) : Infinity,
+                  'Excess and over($)': excValRow ? getStatisticalThreshold(weekCols.map(w => excValRow[w])) : Infinity
+                }
+
                 return (
                   <Fragment key={key}>
                     {/* Block Header */}
@@ -512,12 +547,22 @@ export default function AllocationTable({ data }) {
                               else if (eRow && Number(eRow[w]) > 0) overrideColor = 'text-amber-600 font-bold'
                             }
 
+                            let cohortText = null
+
+                            if (thresholds[figureName] !== undefined && !isZero) {
+                              if (num > thresholds[figureName]) {
+                                cohortText = 'text-red-600 font-bold'
+                              } else {
+                                cohortText = 'text-amber-600 font-bold'
+                              }
+                            }
+
                             return (
                               <td key={w} className={clsx(
-                                'px-3 py-[6px] text-right tabular-nums font-mono text-[11px]',
+                                'px-3 py-[6px] text-right tabular-nums font-mono text-[11px] transition-all duration-300',
                                 isKeyMetric
                                   ? 'text-blue-600/90 font-semibold'
-                                  : overrideColor ? overrideColor : (isNeg ? 'text-red-400' : isZero ? 'text-slate-500' : 'text-slate-700')
+                                  : (cohortText || overrideColor || (isNeg ? 'text-red-400' : isZero ? 'text-slate-500' : 'text-slate-700'))
                               )}>
                                 {formatted}
                               </td>
