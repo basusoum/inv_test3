@@ -237,39 +237,52 @@ export default function AllocationTable({ data }) {
 
   const handleDownloadCSV = async (rows, filename = 'inventory_data') => {
     if (!rows || rows.length === 0) return
+    const csv = Papa.unparse(rows)
+    const csvData = "\ufeff" + csv
+    const datedFilename = `${filename}_${new Date().toISOString().slice(0,10)}.csv`
+
+    // 1. Try Modern File System Access API (often bypasses corporate GUID renaming)
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: datedFilename,
+          types: [{
+            description: 'CSV File',
+            accept: { 'text/csv': ['.csv'] },
+          }],
+        });
+        const writable = await handle.createWritable();
+        await writable.write(csvData);
+        await writable.close();
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        console.warn('FilePicker failed, trying fallback...', err);
+      }
+    }
+
+    // 2. Fallback to standard download
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/download_csv', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: rows, filename })
-      });
-      if (!response.ok) throw new Error('Download failed');
-      const blob = await response.blob()
+      const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' })
+      if (window.navigator && window.navigator.msSaveBlob) {
+        window.navigator.msSaveBlob(blob, datedFilename)
+        return
+      }
       const url = window.URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = `${filename}_${new Date().toISOString().slice(0,10)}.csv`
-      link.style.display = 'none'
+      link.download = datedFilename
+      link.style.visibility = 'hidden'
+      link.style.position = 'absolute'
       document.body.appendChild(link)
       link.click()
       setTimeout(() => {
         document.body.removeChild(link)
         window.URL.revokeObjectURL(url)
-      }, 100)
+      }, 1000)
     } catch (err) {
       console.error('Download failed:', err)
-      // Fallback
-      if (typeof Papa !== 'undefined') {
-        const csv = Papa.unparse(rows)
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
-        const url = window.URL.createObjectURL(blob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = `local_${filename}.csv`
-        document.body.appendChild(a)
-        a.click()
-        document.body.removeChild(a)
-      }
+      alert("Security policy blocked the download.")
     }
   }
 
@@ -452,7 +465,9 @@ export default function AllocationTable({ data }) {
                     </tr>
 
                     {/* Figure Rows */}
-                    {!collapsed && block.rows.map((row, ri) => {
+                    {!collapsed && block.rows
+                      .filter(row => row['Figure Name'] !== 'MSTN Thresold' && row['Figure Name'] !== 'ESTN Thresold')
+                      .map((row, ri) => {
                       const cat = row.Category || ''
                       const s = CAT[cat] || CAT['']
                       const isEven = ri % 2 === 0
@@ -729,13 +744,15 @@ export default function AllocationTable({ data }) {
                             </button>
                             <h4 className="text-sm font-bold text-slate-800 ml-4">Preview: Column-Level Data ({flattened.length} rows)</h4>
                           </div>
-                          <button 
-                            onClick={() => handleDownloadCSV(flattened)}
-                            className="flex items-center gap-1.5 bg-green-50 text-green-700 border border-green-200 px-3 py-1.5 rounded-lg hover:bg-green-100 transition-colors text-xs font-bold"
-                          >
-                            <Download className="w-3.5 h-3.5" />
-                            Download Data
-                          </button>
+                          <div className="flex gap-2">
+                             <button 
+                               className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors"
+                               onClick={() => handleDownloadCSV(flattened)}
+                             >
+                               <Download className="w-3.5 h-3.5" />
+                               Download Data
+                             </button>
+                           </div>
                         </div>
 
                         <div className="flex-1 overflow-auto rounded-xl border border-slate-100 bg-slate-50/50">
