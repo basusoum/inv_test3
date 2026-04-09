@@ -42,7 +42,7 @@ export default function App() {
           alertCount={derived?.totalAlerts || 0}
         />
         
-        <main className="flex-1 h-screen overflow-hidden flex flex-col pl-[68px]">
+        <main className="flex-1 min-h-screen flex flex-col pl-[68px] relative">
           {/* 🟠 Global Platforms Loading/Error Overlay */}
           {(loading || error) && activeTab !== 'validation' && (
              <div className="absolute inset-0 z-[100] flex items-center justify-center bg-white/60 backdrop-blur-md">
@@ -61,29 +61,29 @@ export default function App() {
              </div>
           )}
 
-          <div className="p-7 flex-1 flex flex-col min-h-0 relative">
-            {/* 1. Data Validation Tab */}
-            <div className={activeTab === 'validation' ? "flex-1 flex flex-col animate-fade-in" : "hidden"}>
-              <DataValidationTab 
-                validationState={validationState} 
-                setValidationState={setValidationState} 
-              />
-            </div>
-
-            {/* 2. Supply Allocation Tab */}
-            <div className={activeTab === 'allocation' ? "flex-1 flex flex-col animate-fade-in" : "hidden"}>
-              <AllocationTable data={pivotData} />
-            </div>
-
-            {/* 3. Alert Centre Tab */}
-            <div className={activeTab === 'alerts' ? "flex-1 flex flex-col animate-fade-in" : "hidden"}>
-              <AlertTable data={dcFlatData} />
-            </div>
-
-            {/* 4. Analytics Hub Tab */}
-            <div className={activeTab === 'dashboard' ? "flex-1 flex flex-col animate-fade-in" : "hidden"}>
-              <AnalyticsTab data={dcFlatData} derived={derived} />
-            </div>
+          <div className="p-7 flex-1 relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                variants={pageVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="flex-1 flex flex-col h-full"
+              >
+                {activeTab === 'dashboard'  && <Dashboard data={flatData} derived={derived} />}
+                {activeTab === 'alerts'     && <AlertTable alerts={pivotData} derived={derived} />}
+                {activeTab === 'analytics'  && <AnalyticsTab data={flatData} />}
+                {activeTab === 'allocation' && <AllocationTable data={pivotData} />}
+                {activeTab === 'validation' && (
+                  <DataValidationTab 
+                    validationState={validationState} 
+                    setValidationState={setValidationState} 
+                  />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </main>
       </div>

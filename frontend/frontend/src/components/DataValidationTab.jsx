@@ -52,7 +52,7 @@ const KPICard = ({ name, value, onClick, isSelected }) => {
       );
     } else {
       tooltipContent = (
-        <div className="flex flex-col gap-1 items-start max-h-48 overflow-y-auto pr-2 custom-scrollbar min-w-[200px]">
+        <div className="flex-w-[200px]">
           <span className="font-bold border-b border-white/20 w-full mb-1 pb-1">Missing Value Breakdown:</span>
           {Object.entries(value.missing_details).map(([col, data]) => (
             <div key={col} className="flex justify-between w-full gap-4 text-[9px] py-0.5 border-b border-white/5 last:border-0 hover:bg-white/5 px-1 rounded">
@@ -93,7 +93,7 @@ const KPICard = ({ name, value, onClick, isSelected }) => {
           </span>
         )}
       </p>
-      {isCompleteness && (
+      {(isCompleteness || isConsistency) && (
         <p className="absolute bottom-3 right-4 text-[9px] text-slate-400 italic font-medium">
           Click to view the Data drill-down table
         </p>
@@ -240,7 +240,7 @@ export default function DataValidationTab({ validationState, setValidationState 
   };
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto pr-2 custom-scrollbar no-scrollbar">
+    <div className="flex flex-col pr-2 custom-scrollbar">
       {/* Header Section */}
       <div className="mb-8">
         <h2 className="text-3xl font-display font-bold text-[#0F172A] tracking-tight mb-2">Data Source Configuration</h2>
@@ -383,16 +383,25 @@ export default function DataValidationTab({ validationState, setValidationState 
         </div>
 
         {/* Results Panel (Right - 2/3) */}
-        <div className="xl:col-span-8 space-y-8 h-full flex flex-col">
+        <div className="xl:col-span-8 space-y-8 flex flex-col">
           {result ? (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8 flex-1">
               
               {/* KPI Cards (2-Row Layout) */}
               {result.kpis && (
                 <div className="space-y-4">
-                  {/* Row 1: Audit Metrics (3 Cards) */}
+                  {/* Row 1: Scope & Scale (4 Cards) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {["Total Records", "SKUs", "Sites", "Planning Horizon"].map((key) => {
+                      const value = result.kpis[key];
+                      if (!value) return null;
+                      return <KPICard key={key} name={key} value={value} />;
+                    })}
+                  </div>
+
+                  {/* Row 2: Audit & Quality Metrics (3 Cards) */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {["Total Records", "Data Completeness", "Data Consistency"].map((key) => {
+                    {["Data Completeness", "Data Consistency", "Duplicates Found"].map((key) => {
                       const value = result.kpis[key];
                       if (!value) return null;
                       return (
@@ -400,19 +409,10 @@ export default function DataValidationTab({ validationState, setValidationState 
                           key={key} 
                           name={key} 
                           value={value} 
-                          onClick={key === "Data Completeness" ? () => setSelectedKPI(selectedKPI === key ? null : key) : null}
+                          onClick={(key === "Data Completeness" || key === "Data Consistency") ? () => setSelectedKPI(selectedKPI === key ? null : key) : null}
                           isSelected={selectedKPI === key}
                         />
                       );
-                    })}
-                  </div>
-
-                  {/* Row 2: Scope Metrics (4 Cards) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {["SKUs", "Sites", "Planning Horizon", "Duplicates Found"].map((key) => {
-                      const value = result.kpis[key];
-                      if (!value) return null;
-                      return <KPICard key={key} name={key} value={value} />;
                     })}
                   </div>
                 </div>
@@ -496,8 +496,7 @@ export default function DataValidationTab({ validationState, setValidationState 
 
                   {/* Drill-down Table Header */}
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-6 h-6 rounded-full bg-pink-500 shadow-lg shadow-pink-500/20" />
-                    <h4 className="text-2xl font-bold text-[#0F172A]">Minimum columns:</h4>
+                    <h4 className="text-2xl font-bold text-[#0F172A]">Rows with missing values</h4>
                   </div>
 
                   <div className="overflow-x-auto custom-scrollbar">
@@ -591,15 +590,193 @@ export default function DataValidationTab({ validationState, setValidationState 
                       </tbody>
                     </table>
                   </div>
-                </motion.div>
-              )}
+                                  )}
+                                </motion.div>
+                              )}
+
+              {/* Data Consistency Drill-down Table (Conditional) */}
+              {selectedKPI === 'Data Consistency' && result.kpis['Data Consistency'] && (
+                <motion.div 
+                  initial={{ opacity: 0, y: -20 }} 
+                  animate={{ opacity: 1, y: 0 }}
+                  className="glass p-10 rounded-[2.5rem] bg-white border border-amber-100 shadow-xl shadow-amber-900/5 mb-8"
+                >
+                  <div className="flex flex-col gap-6 mb-8">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center border border-amber-100">
+                        <Activity className="w-5 h-5 text-amber-600" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-[#0F172A] tracking-tight">Calculation Consistency Drill-down</h3>
+                        <p className="text-sm text-slate-500 font-medium">Identifying rows where inventory balance or supply/demand formulas do not add up</p>
+                      </div>
+                    </div>
+
+                    {/* Search & Export Header - Only if rows exist */}
+                    {result.kpis['Data Consistency'].inconsistent_rows?.length > 0 ? (
+                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div className="relative w-full sm:w-72 group">
+                          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-amber-500 transition-colors" />
+                          <input
+                            type="text"
+                            placeholder="Search SKU, Site or Week..."
+                            value={searchTerm}
+                            onChange={(e) => {
+                              setSearchTerm(e.target.value);
+                              setCurrentPage(1);
+                            }}
+                            className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all font-medium"
+                          />
+                        </div>
+
+                        <button
+                          onClick={() => {
+                            const csv = Papa.unparse(result.kpis['Data Consistency'].inconsistent_rows.map(r => ({
+                              SKU: r.SKU,
+                              Site: r.Site,
+                              Week: r.Week,
+                              ...r.Metrics
+                            })));
+                            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                            const link = document.createElement('a');
+                            const url = URL.createObjectURL(blob);
+                            link.setAttribute('href', url);
+                            link.setAttribute('download', `consistency_audit_${new Date().toISOString().split('T')[0]}.csv`);
+                            link.click();
+                          }}
+                          className="flex items-center gap-2 px-5 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm active:scale-95 group"
+                        >
+                          <Download className="w-4 h-4 text-amber-500 group-hover:translate-y-0.5 transition-transform" />
+                          Export Consistency Audit (.csv)
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="p-12 text-center bg-emerald-50/50 rounded-3xl border border-emerald-100 animate-fade-in">
+                        <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-4" />
+                        <h4 className="text-lg font-bold text-emerald-900 mb-1">Great News!</h4>
+                        <p className="text-sm text-emerald-700 font-medium">All calculations are 100% consistent across your dataset.</p>
+                      </div>
+                    )}
+
+                    {result.kpis['Data Consistency'].inconsistent_rows?.length > 0 && (
+                      <div className="flex flex-wrap gap-3">
+                        <div className="flex items-center gap-2.5 text-sm font-bold text-amber-600 bg-amber-50/50 px-4 py-2.5 rounded-2xl border border-amber-100/50">
+                          <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                          ⚠️ {result.kpis['Data Consistency'].total_affected_rows} rows have calculation inconsistencies
+                        </div>
+                        {Object.entries(result.kpis['Data Consistency'].sub_metrics).map(([rule, pct]) => (
+                          <div key={rule} className="flex items-center gap-2.5 text-xs font-bold text-slate-600 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-100">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                            {rule} Pass Rate: {pct}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {result.kpis['Data Consistency'].inconsistent_rows?.length > 0 && (
+                    <div className="overflow-x-auto custom-scrollbar">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">SKU</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">Site</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">Week</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center">Start Inv</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center">Supply</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center">Demand</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center font-black">End Inv</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center">Planned</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center">Confirmed</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center">Forecast</th>
+                          <th className="pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 text-center">Backorder</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-50">
+                        {(() => {
+                           const filteredRows = result.kpis['Data Consistency']?.inconsistent_rows?.filter(r => 
+                             r.SKU.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                             r.Site.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                             r.Week.toLowerCase().includes(searchTerm.toLowerCase())
+                           ) || [];
+                           
+                           const startIndex = (currentPage - 1) * rowsPerPage;
+                           const paginatedRows = filteredRows.slice(startIndex, startIndex + rowsPerPage);
+                           const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+                           return (
+                             <>
+                               {paginatedRows.map((row, idx) => (
+                                 <tr key={idx} className="group hover:bg-slate-50/50 transition-colors">
+                                   <td className="py-5 px-4 text-sm font-mono text-slate-900 font-bold tracking-tight whitespace-nowrap">{row.SKU}</td>
+                                   <td className="py-5 px-4 text-sm font-semibold text-slate-600 whitespace-nowrap">{row.Site}</td>
+                                   <td className="py-5 px-4 text-sm font-bold text-amber-600 font-mono italic whitespace-nowrap">{row.Week}</td>
+                                   
+                                   <td className="py-5 px-4 text-[11px] text-center font-mono text-slate-600">{row.Metrics["Start Inventory"]}</td>
+                                   <td className="py-5 px-4 text-[11px] text-center font-mono text-slate-600">{row.Metrics["Total Supply"]}</td>
+                                   <td className="py-5 px-4 text-[11px] text-center font-mono text-slate-600">{row.Metrics["Total Demand"]}</td>
+                                   <td className="py-5 px-4 text-sm text-center font-black text-slate-900 bg-amber-50/30">{row.Metrics["End Inventory"]}</td>
+                                   <td className="py-5 px-4 text-[11px] text-center font-mono text-slate-600">{row.Metrics["Planned Supply"]}</td>
+                                   <td className="py-5 px-4 text-[11px] text-center font-mono text-slate-600">{row.Metrics["Confirmed Supply"]}</td>
+                                   <td className="py-5 px-4 text-[11px] text-center font-mono text-slate-600">{row.Metrics["Forecast"]}</td>
+                                   <td className="py-5 px-4 text-[11px] text-center font-mono text-slate-600">{row.Metrics["Backorder"]}</td>
+                                 </tr>
+                               ))}
+                               {filteredRows.length > rowsPerPage && (
+                                 <tr>
+                                   <td colSpan={11} className="pt-8">
+                                     <div className="flex items-center justify-between bg-slate-50/50 p-4 rounded-2xl border border-slate-100">
+                                       <button 
+                                         disabled={currentPage === 1}
+                                         onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                                         className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-600 disabled:opacity-30 disabled:cursor-not-not-allowed hover:text-amber-600 transition-colors"
+                                       >
+                                         <ChevronLeft className="w-4 h-4" /> Previous
+                                       </button>
+                                       
+                                       <div className="flex gap-2 items-center">
+                                         {[...Array(totalPages)].map((_, i) => (
+                                           <button
+                                             key={i}
+                                             onClick={() => setCurrentPage(i + 1)}
+                                             className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                                               currentPage === i + 1 
+                                                 ? 'bg-amber-600 text-white shadow-lg shadow-amber-600/20' 
+                                                 : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+                                             }`}
+                                           >
+                                             {i + 1}
+                                           </button>
+                                         ))}
+                                       </div>
+
+                                       <button 
+                                         disabled={currentPage === totalPages}
+                                         onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                                         className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-slate-600 disabled:opacity-30 disabled:cursor-not-not-allowed hover:text-amber-600 transition-colors"
+                                       >
+                                         Next <ChevronRight className="w-4 h-4" />
+                                       </button>
+                                     </div>
+                                   </td>
+                                 </tr>
+                               )}
+                             </>
+                           );
+                        })()}
+                      </tbody>
+                    </table>
+                  </div>
+                                  )}
+                                </motion.div>
+                              )}
 
               {/* Side-by-Side: Variability (Left) & Report (Right) */}
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
                 
                 {/* Variability Metrics Section (Left - 2/5) */}
                 {result.variability_metrics && (
-                  <div className="lg:col-span-2 glass p-8 rounded-[2rem] border border-slate-200/60 bg-white/50 shadow-sm h-full flex flex-col">
+                  <div className="lg:col-span-2 glass p-8 rounded-[2rem] border border-slate-200/60 bg-white/50 shadow-sm flex flex-col">
                     <div className="flex flex-col gap-1 mb-6">
                       <h3 className="text-base font-bold text-[#0F172A]">Variability Metrics</h3>
                       <button 
@@ -722,7 +899,7 @@ export default function DataValidationTab({ validationState, setValidationState 
                 )}
 
                 {/* Inspection Report Grid (Right - 3/5) */}
-                <div className={`${result.variability_metrics ? 'lg:col-span-3' : 'lg:col-span-5'} glass p-10 rounded-[2.5rem] h-full flex flex-col`}>
+                <div className={`${result.variability_metrics ? 'lg:col-span-3' : 'lg:col-span-5'} glass p-10 rounded-[2.5rem] flex flex-col`}>
                   <div className="flex items-center gap-4 mb-10">
                     <div className="w-7 h-7 rounded-full bg-blue-50 flex items-center justify-center border border-blue-100">
                       <CheckCircle2 className="w-4.5 h-4.5 text-blue-600" />

@@ -150,16 +150,180 @@ def calculate_data_consistency(df):
                 day_pass = day_checks[0]
                 for r in day_checks[1:]: day_pass = day_pass & r
                 all_checks_passed = day_pass if all_checks_passed is None else (all_checks_passed & day_pass)
-        sub_results = {}
+        inconsistent_rows = []
         for k, v in rule_stats.items():
             if v:
                 total_pos = sum(s.size for s in v)
                 total_pass = sum(s.sum() for s in v)
                 sub_results[k] = f"{(total_pass / total_pos) * 100:.1f}%"
+                
+                # Capture failing rows for this rule
+                for i, check_series in enumerate(v):
+                    fail_mask = ~check_series
+                    if fail_mask.any():
+                        # We need to get the pivoted data for this date col again or store it
+                        # For simplicity, we'll re-run or store in the loop. 
+                        # Let's re-calculate indices for the sample.
+                        pass # Refined below
             else: sub_results[k] = "N/A"
-        overall = f"{(all_checks_passed.mean() * 100):.1f}%" if all_checks_passed is not None else "N/A"
-        return {"overall": overall, "sub_metrics": sub_results}
+
+        # Refined capture of inconsistent rows
+        total_affected_count = 0
+        if all_checks_passed is not None:
+            fail_indices = all_checks_passed[~all_checks_passed].index
+            total_affected_count = len(fail_indices)
+            
+            # Since we pivoted per date_col, all_checks_passed is tricky for "raw" rows.
+            # However, for the drill-down, we want the pivoted row view anyway.
+            # Let's re-run the pivoting one more time to capture the full row context for inconsistent ones.
+            # But that's slow. Better way: capture them inside the date_col loop.
+            pass
+
+        # RE-IMPLEMENTED FOR EFFICIENCY:
+        inconsistent_records = []
+        total_affected = 0
+        if figure_col and date_cols and sku_col:
+            for d_col in date_cols:
+                sub_df = df[group_cols + [figure_col, d_col]].copy()
+                sub_df[d_col] = pd.to_numeric(sub_df[d_col], errors='coerce').fillna(0)
+                pivoted = sub_df.pivot_table(index=group_cols, columns=figure_col, values=d_col, aggfunc='sum').fillna(0).reset_index()
+                p_cols = pivoted.columns.tolist()
+                
+                s_inv = get_p_col(['Start Inventory', 'Opening Stock'])
+                t_sup = get_p_col(['Total Supply', 'Total_Supply', 'Supply'])
+                t_dem = get_p_col(['Total Demand', 'Total_Demand', 'Demand'])
+                e_inv = get_p_col(['End. Inventory', 'End Inventory', 'Closing Stock'])
+                c_prd = get_p_col(['Confirm Prod', 'Confirmed supply quantities', 'Confirmed'])
+                p_prd = get_p_col(['Planned Prod', 'Planned supply quantities', 'Planned', 'Dist. Receipt Planned'])
+                f_cast = get_p_col(['Total Forecast/Order', 'Forecast quantity', 'Forecast'])
+                b_ord = get_p_col(['Start Backorder', 'Back Order quantity', 'Backorder', 'Start_Backorder'])
+                
+                day_fail_mask = pd.Series(False, index=pivoted.index)
+                if all([s_inv, t_sup, t_dem, e_inv]):
+                    day_fail_mask |= (pivoted[s_inv] + pivoted[t_sup] - pivoted[t_dem]).round(2) != pivoted[e_inv].round(2)
+                if all([c_prd, p_prd, t_sup]):
+                    day_fail_mask |= (pivoted[c_prd] + pivoted[p_prd]).round(2) != pivoted[t_sup].round(2)
+                if all([f_cast, b_ord, t_dem]):
+                    day_fail_mask |= (pivoted[f_cast] + pivoted[b_ord]).round(2) != pivoted[t_dem].round(2)
+                
+                if day_fail_mask.any():
+                    fails = pivoted[day_fail_mask].copy()
+                    total_affected += len(fails)
+                    if len(inconsistent_records) < 1000:
+                        for _, r in fails.head(1000 - len(inconsistent_records)).iterrows():
+                            inconsistent_records.append({
+                                "SKU": str(r[sku_col]) if sku_col in r else "N/A",
+                                "Site": str(r[site_col]) if site_col in r else "N/A",
+                                "Week": str(d_col),
+                                "Metrics": {
+                                    "Start Inventory": float(r.get(s_inv, 0)),
+                                    "Total Supply": float(r.get(t_sup, 0)),
+                                    "Total Demand": float(r.get(t_dem, 0)),
+                                    "End Inventory": float(r.get(e_inv, 0)),
+                                    "Expected End Inventory": round(float(r.get(s_inv, 0)) + float(r.get(t_sup, 0)) - float(r.get(t_dem, 0)), 2),
+                                    "Discrepancy": round(float(r.get(e_inv, 0)) - (float(r.get(s_inv, 0)) + float(r.get(t_sup, 0)) - float(r.get(t_dem, 0))), 2),
+                                    "Planned Supply": float(r.get(p_prd, 0)),
+                                    "Confirmed Supply": float(r.get(c_prd, 0)),
+                                    "Forecast": float(r.get(f_cast, 0)),
+                                    "Backorder": float(r.get(b_ord, 0)),
+                                }
+                            })
+            
+            overall = f"{(all_checks_passed.mean() * 100):.1f}%" if all_checks_passed is not None else "N/A"
+            return {
+                "overall": overall, 
+                "sub_metrics": sub_results, 
+                "total_affected_rows": total_affected,
+                "inconsistent_rows": inconsistent_records
+            }
+        
+        # Fallback for when core columns missing
+        return {
+            "overall": "N/A", 
+            "sub_metrics": {}, 
+            "total_affected_rows": 0, 
+            "inconsistent_rows": []
+        }
     else:
+        # Check for "Long Format" where metrics are rows in a single week column
+        val_col = find_in_list(['Value', 'Quantity', 'Amount', 'Units'])
+        week_col_long = find_in_list(['Week', 'Week_Index', 'Week Index', 'Week Number'])
+        
+        if figure_col and week_col_long and val_col and sku_col:
+            # PIVOT LONG TO WIDE
+            group_cols = [sku_col, week_col_long]
+            if site_col: group_cols.append(site_col)
+            
+            pivoted_df = df[group_cols + [figure_col, val_col]].copy()
+            pivoted_df[val_col] = pd.to_numeric(pivoted_df[val_col], errors='coerce').fillna(0)
+            p_wide = pivoted_df.pivot_table(index=group_cols, columns=figure_col, values=val_col, aggfunc='sum').fillna(0).reset_index()
+            
+            # Now run checks on p_wide
+            p_cols = p_wide.columns.tolist()
+            def get_w_col(possible):
+                return next((c for c in p_cols if str(c).strip().lower() in [p.lower() for p in possible]), None)
+            
+            s_inv = get_w_col(['Start Inventory', 'Opening Stock'])
+            t_sup = get_w_col(['Total Supply', 'Total_Supply', 'Supply'])
+            t_dem = get_w_col(['Total Demand', 'Total_Demand', 'Demand'])
+            e_inv = get_w_col(['End. Inventory', 'End Inventory', 'Closing Stock'])
+            c_prd = get_w_col(['Confirm Prod', 'Confirmed supply quantities', 'Confirmed'])
+            p_prd = get_w_col(['Planned Prod', 'Planned supply quantities', 'Planned', 'Dist. Receipt Planned'])
+            f_cast = get_w_col(['Total Forecast/Order', 'Forecast quantity', 'Forecast'])
+            b_ord = get_w_col(['Start Backorder', 'Back Order quantity', 'Backorder', 'Start_Backorder'])
+            
+            checks = []
+            sub_results = {}
+            if all([s_inv, t_sup, t_dem, e_inv]):
+                p = (p_wide[s_inv] + p_wide[t_sup] - p_wide[t_dem]).round(2) == p_wide[e_inv].round(2)
+                sub_results["Inventory Balance"] = f"{p.mean()*100:.1f}%"
+                checks.append(p)
+            if all([c_prd, p_prd, t_sup]):
+                p = (p_wide[c_prd] + p_wide[p_prd]).round(2) == p_wide[t_sup].round(2)
+                sub_results["Supply (Plan+Confirm)"] = f"{p.mean()*100:.1f}%"
+                checks.append(p)
+            if all([f_cast, b_ord, t_dem]):
+                p = (p_wide[f_cast] + p_wide[b_ord]).round(2) == p_wide[t_dem].round(2)
+                sub_results["Total Demand"] = f"{p.mean()*100:.1f}%"
+                checks.append(p)
+            
+            if not checks: return {"overall": "N/A", "sub_metrics": {}}
+            
+            final_p = checks[0]
+            for c in checks[1:]: final_p = final_p & c
+            
+            fail_mask = ~final_p
+            total_affected = int(fail_mask.sum())
+            inconsistent_records = []
+            if total_affected > 0:
+                fails = p_wide[fail_mask].head(1000)
+                for _, r in fails.iterrows():
+                    inconsistent_records.append({
+                        "SKU": str(r.get(sku_col, "N/A")),
+                        "Site": str(r.get(site_col, "N/A")),
+                        "Week": str(r.get(week_col_long, "N/A")),
+                        "Metrics": {
+                            "Start Inventory": float(r.get(s_inv, 0)),
+                            "Total Supply": float(r.get(t_sup, 0)),
+                            "Total Demand": float(r.get(t_dem, 0)),
+                            "End Inventory": float(r.get(e_inv, 0)),
+                            "Expected End Inventory": round(float(r.get(s_inv, 0)) + float(r.get(t_sup, 0)) - float(r.get(t_dem, 0)), 2),
+                            "Discrepancy": round(float(r.get(e_inv, 0)) - (float(r.get(s_inv, 0)) + float(r.get(t_sup, 0)) - float(r.get(t_dem, 0))), 2),
+                            "Planned Supply": float(r.get(p_prd, 0)),
+                            "Confirmed Supply": float(r.get(c_prd, 0)),
+                            "Forecast": float(r.get(f_cast, 0)),
+                            "Backorder": float(r.get(b_ord, 0)),
+                        }
+                    })
+            
+            return {
+                "overall": f"{final_p.mean()*100:.1f}%",
+                "sub_metrics": sub_results,
+                "total_affected_rows": total_affected,
+                "inconsistent_rows": inconsistent_records
+            }
+
+        # FINAL FALLBACK (Original behavior for Wide datasets)
         start_inv = find_in_list(['Start Inventory', 'Opening Stock'])
         total_supply = find_in_list(['Total Supply', 'Total_Supply'])
         total_demand = find_in_list(['Total Demand', 'Total_Demand'])
@@ -168,9 +332,12 @@ def calculate_data_consistency(df):
         planned_prod = find_in_list(['Planned Prod', 'Planned supply quantities', 'Planned', 'Dist. Receipt Planned'])
         forecast = find_in_list(['Total Forecast/Order', 'Forecast quantity'])
         backorder = find_in_list(['Start Backorder', 'Back Order quantity', 'Start_Backorder'])
+        
         check_df = df.copy()
         for col in [start_inv, total_supply, total_demand, end_inv, confirm_prod, planned_prod, forecast, backorder]:
             if col: check_df[col] = pd.to_numeric(check_df[col], errors='coerce').fillna(0)
+        check_df = check_df.fillna(0)
+        
         results = []
         sub_results = {}
         if all([start_inv, total_supply, total_demand, end_inv]):
@@ -189,10 +356,42 @@ def calculate_data_consistency(df):
             p = (check_df[forecast] + check_df[backorder]).round(2) == check_df[total_demand].round(2)
             sub_results["Total Demand"] = f"{p.mean()*100:.1f}%"
             results.append(p)
+            
         if not results: return {"overall": "N/A", "sub_metrics": {}}
         final_pass = results[0]
         for r in results[1:]: final_pass = final_pass & r
-        return {"overall": f"{final_pass.mean()*100:.1f}%", "sub_metrics": sub_results}
+        
+        fail_mask = ~final_pass
+        total_affected = int(fail_mask.sum())
+        inconsistent_records = []
+        if total_affected > 0:
+            sample = df[fail_mask].head(1000)
+            week_col = find_in_list(['Week_Index', 'Week', 'Week Index', 'Week Number'])
+            for _, r in sample.iterrows():
+                inconsistent_records.append({
+                    "SKU": str(r.get(sku_col, "N/A")),
+                    "Site": str(r.get(site_col, "N/A")),
+                    "Week": str(r.get(week_col, "N/A")),
+                    "Metrics": {
+                        "Start Inventory": float(r.get(start_inv, 0)),
+                        "Total Supply": float(r.get(total_supply, 0)),
+                        "Total Demand": float(r.get(total_demand, 0)),
+                        "End Inventory": float(r.get(end_inv, 0)),
+                        "Expected End Inventory": round(float(r.get(start_inv, 0)) + float(r.get(total_supply, 0)) - float(r.get(total_demand, 0)), 2),
+                        "Discrepancy": round(float(r.get(end_inv, 0)) - (float(r.get(start_inv, 0)) + float(r.get(total_supply, 0)) - float(r.get(total_demand, 0))), 2),
+                        "Planned Supply": float(r.get(planned_prod, 0)),
+                        "Confirmed Supply": float(r.get(confirm_prod, 0)),
+                        "Forecast": float(r.get(forecast, 0)),
+                        "Backorder": float(r.get(backorder, 0)),
+                    }
+                })
+
+        return {
+            "overall": f"{final_pass.mean()*100:.1f}%", 
+            "sub_metrics": sub_results,
+            "total_affected_rows": total_affected,
+            "inconsistent_rows": inconsistent_records
+        }
 
 def calculate_kpis(df):
     if df.empty: return {}

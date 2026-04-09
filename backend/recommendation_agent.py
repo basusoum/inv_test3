@@ -10,6 +10,7 @@ import os
 import json
 import traceback
 import io
+import math
 import pandas as pd
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, UploadFile
@@ -46,6 +47,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+def sanitize_data(data):
+    """
+    Recursively replace NaN, Inf, and -Inf with None for JSON compliance.
+    """
+    if isinstance(data, dict):
+        return {k: sanitize_data(v) for k, v in data.items()}
+    elif isinstance(data, list):
+        return [sanitize_data(v) for v in data]
+    elif isinstance(data, float):
+        if math.isnan(data) or math.isinf(data):
+            return None
+    return data
 
 
 # ── Request schema ─────────────────────────────────────────────────────────────
@@ -234,11 +248,11 @@ async def validate_file_endpoint(file: UploadFile = File(...)):
             
         validation_results = validate_data(df)
         kpi_results = calculate_kpis(df)
-        return {
+        return sanitize_data({
             "status": "success",
             "validation": validation_results,
             **kpi_results
-        }
+        })
     except Exception as e:
         traceback.print_exc()
         return {"status": "error", "message": str(e)}
@@ -262,11 +276,11 @@ async def validate_db_endpoint(payload: DBConnectionPayload):
         
         validation_results = validate_data(df)
         kpi_results = calculate_kpis(df)
-        return {
+        return sanitize_data({
             "status": "success",
             "validation": validation_results,
             **kpi_results
-        }
+        })
     except Exception as e:
         traceback.print_exc()
         return {"status": "error", "message": str(e)}
