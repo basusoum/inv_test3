@@ -1,6 +1,7 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react'
-import { ShieldAlert, Send, CheckCircle, ChevronDown, ChevronUp, Search, Zap, Radio, Columns, X } from 'lucide-react'
+import { ShieldAlert, Send, CheckCircle, ChevronDown, ChevronUp, Search, Zap, Radio, Columns, X, Download, FileSpreadsheet } from 'lucide-react'
 import clsx from 'clsx'
+import Papa from 'papaparse'
 import { useAlertContext } from '../context/AlertContext'
 import AlertRowDetail from './AlertRowDetail'
 import AlertPreviewModal from './AlertPreviewModal'
@@ -267,7 +268,7 @@ export default function AlertTable({ data }) {
   const [showToast,    setShowToast]    = useState(false)
   const [toastMsg,     setToastMsg]     = useState('')
   const [showPreview,  setShowPreview]  = useState(false)
-  const { sendMode, setSendMode, dispatch } = useAlertContext()
+  const { sendMode, setSendMode, dispatchedIds, dispatch } = useAlertContext()
 
   // ── Base alerts ─────────────────────────────────────────────────────────────
   const alerts = useMemo(() => {
@@ -411,23 +412,46 @@ export default function AlertTable({ data }) {
     })
   }
 
-  const handleSend = () => {
+  const handleSend = async () => {
     if (sendMode === 'manual') {
       if (!selected.size) return
       setShowPreview(true)
     } else {
-      setToastMsg('P1 + P2 alerts dispatched via Power Automate')
-      setShowToast(true)
+      // Automatic mode: send P1 and P2 alerts
+      const autoIds = enrichedAlerts
+        .filter(a => (a.Priority === 'P1' || a.Priority === 'P2') && !dispatchedIds.has(a.Alert_ID))
+        .map(a => a.Alert_ID)
+      
+      if (autoIds.length > 0) {
+        setToastMsg('Dispatching P1 + P2 alerts...')
+        setShowToast(true)
+        const success = await dispatch(autoIds)
+        if (success) {
+          setToastMsg(`Dispatched ${autoIds.length} P1 + P2 alert${autoIds.length !== 1 ? 's' : ''} successfully`)
+        } else {
+          setToastMsg('Failed to dispatch alerts. Check console for details.')
+        }
+      } else {
+        setToastMsg('No new P1 or P2 alerts to dispatch')
+        setShowToast(true)
+      }
       setTimeout(() => setShowToast(false), 3500)
     }
   }
 
-  const handlePreviewConfirm = () => {
-    dispatch([...selected])
-    setToastMsg(`${selected.size} alert${selected.size !== 1 ? 's' : ''} dispatched via Power Automate`)
-    setSelected(new Set())
-    setShowPreview(false)
+  const handlePreviewConfirm = async () => {
+    const ids = [...selected]
+    setToastMsg(`Sending ${ids.length} alert${ids.length !== 1 ? 's' : ''}...`)
     setShowToast(true)
+    
+    const success = await dispatch(ids)
+    if (success) {
+      setToastMsg(`Dispatched ${ids.length} alert${ids.length !== 1 ? 's' : ''} via Power Automate`)
+      setSelected(new Set())
+      setShowPreview(false)
+    } else {
+      setToastMsg('Failed to dispatch. Check console for details.')
+    }
     setTimeout(() => setShowToast(false), 3500)
   }
 
@@ -447,6 +471,46 @@ export default function AlertTable({ data }) {
   const resetTopFilters = () => {
     setPriFilter('all'); setSkuFilter('all'); setSiteFilter('all')
     setAlertTypeFilter('all'); setWeekFilter('all'); setSearch('')
+  }
+
+  const handleDownloadCSV = async (rows, filename = 'alert_center_data') => {
+    if (!rows || rows.length === 0) return
+    const csv = Papa.unparse(rows)
+    const csvData = "\ufeff" + csv
+    const datedFilename = `${filename}_${new Date().toISOString().slice(0, 10)}.csv`
+
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: datedFilename,
+          types: [{
+            description: 'CSV File',
+            accept: { 'text/csv': ['.csv'] },
+          }],
+        });
+        const writable = await handle.createWritable();
+        await writable.write(csvData);
+        await writable.close();
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        console.warn('FilePicker failed, trying fallback...', err);
+      }
+    }
+
+    try {
+      const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' })
+      const link = document.createElement("a")
+      const url = URL.createObjectURL(blob)
+      link.setAttribute("href", url)
+      link.setAttribute("download", datedFilename)
+      link.style.visibility = 'hidden'
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (err) {
+      console.error('Download failed', err)
+    }
   }
 
   const activeTopFilterCount = [
