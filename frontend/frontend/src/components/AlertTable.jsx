@@ -54,15 +54,15 @@ const DEFAULT_VISIBLE = new Set([
 
 const PAGE_SIZES = [25, 50, 100]
 
-function getStatisticalThreshold(values) {
-  if (!values || values.length === 0) return Infinity;
+function getStatisticalStats(values) {
+  if (!values || values.length === 0) return { mean: 0, stdDev: 0 };
   const nums = values.map(v => Number(v)).filter(n => !isNaN(n));
-  if (nums.length === 0) return Infinity;
+  if (nums.length === 0) return { mean: 0, stdDev: 0 };
 
   const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
   const variance = nums.reduce((sq, n) => sq + Math.pow(n - mean, 2), 0) / nums.length;
   const stdDev = Math.sqrt(variance);
-  return mean + 3 * stdDev;
+  return { mean, stdDev };
 }
 
 // ── Column Filter Dropdown ────────────────────────────────────────────────────
@@ -311,10 +311,10 @@ export default function AlertTable({ data }) {
     const lookup = {}
     for (const [k, obj] of Object.entries(groups)) {
       lookup[k] = {
-        'Shortage': getStatisticalThreshold(obj.shortage),
-        'Excess': getStatisticalThreshold(obj.excess),
-        'Out of stock Value($)': getStatisticalThreshold(obj.oos),
-        'Excess and over($)': getStatisticalThreshold(obj.env)
+        'Shortage': getStatisticalStats(obj.shortage),
+        'Excess': getStatisticalStats(obj.excess),
+        'Out of stock Value($)': getStatisticalStats(obj.oos),
+        'Excess and over($)': getStatisticalStats(obj.env)
       }
     }
     return lookup
@@ -488,17 +488,33 @@ export default function AlertTable({ data }) {
       case 'Excess':
       case 'Out of stock Value($)':
       case 'Excess and over($)': {
-        const threshold = thresholdsMap[`${row.SKU}|${row.Site}`]?.[col.key]
+        const stats = thresholdsMap[`${row.SKU}|${row.Site}`]?.[col.key]
         const n = Number(val || 0)
         if (n <= 0) return <span className="text-slate-400">—</span>
 
-        const colorClass = (threshold !== undefined)
-          ? (n > threshold ? 'text-red-600' : 'text-amber-600')
-          : (col.key === 'Excess' ? 'text-orange-500' : (col.key === 'Excess and over($)' ? 'text-amber-600' : 'text-red-500'))
+        let colorClass = (col.key === 'Excess' ? 'text-orange-500' : (col.key === 'Excess and over($)' ? 'text-amber-600' : 'text-red-500'))
+        
+        if (stats) {
+          const { mean, stdDev } = stats
+          if (stdDev > 0) {
+            const zScore = (n - mean) / stdDev
+            if (zScore > 3) {
+              colorClass = 'text-red-600 font-bold'
+            } else if (zScore > 1.5) {
+              colorClass = 'text-amber-600 font-bold'
+            } else {
+              colorClass = 'text-slate-700'
+            }
+          } else if (n > mean) {
+            colorClass = 'text-red-600 font-bold'
+          } else {
+            colorClass = 'text-slate-700'
+          }
+        }
 
         const isMoney = col.key.includes('$')
         return (
-          <span className={clsx('font-mono font-bold', colorClass)}>
+          <span className={clsx('font-mono', colorClass)}>
             {isMoney ? `$${n.toLocaleString()}` : n.toLocaleString()}
           </span>
         )
@@ -770,10 +786,10 @@ export default function AlertTable({ data }) {
       <div className="glass overflow-hidden flex-1 min-h-0 flex flex-col">
         <div className="flex-1 min-h-0 overflow-auto">
           <table className="w-full text-[12px]">
-            <thead className="sticky top-0 z-20" style={{ background: '#FFFFFF' }}>
+            <thead className="sticky top-0 z-20" style={{ background: '#f1f5f9' }}>
               <tr className="border-b border-slate-200">
                 {sendMode === 'manual' && (
-                  <th className="w-10 px-3 py-3">
+                  <th className="w-10 px-3 py-3 border-b border-slate-200">
                     <input
                       type="checkbox"
                       checked={selected.size === paged.length && paged.length > 0}
@@ -790,13 +806,13 @@ export default function AlertTable({ data }) {
                   const isSorted   = sortField === col.key
                   const hasFilter  = !!colFilters[col.key]
                   return (
-                    <th key={col.key} className={clsx('px-3 py-3 text-left select-none whitespace-nowrap', col.wide && 'min-w-[140px]')}>
+                    <th key={col.key} className={clsx('px-3 py-3 text-left select-none whitespace-nowrap border-b border-slate-200', col.wide && 'min-w-[140px]')}>
                       <div className="flex items-center gap-1.5">
                         <span
                           onClick={() => handleSort(col.key)}
                           className={clsx(
                             'text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors',
-                            isSorted ? 'text-blue-600' : 'text-slate-900 hover:text-black font-extrabold'
+                            isSorted ? 'text-blue-600' : 'text-slate-700 hover:text-slate-900 font-extrabold'
                           )}
                         >
                           {col.label}

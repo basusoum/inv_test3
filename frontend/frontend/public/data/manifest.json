@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-04-08T07:59:03.106Z",
+  "generatedAt": "2026-04-09T07:01:43.598Z",
   "sourceDir": "C:\\Users\\703449341\\Downloads\\Inventory_Stock\\backend\\generated_data",
   "files": [
     {
       "name": "final_projection_results__aligned.csv",
       "url": "/data/final_projection_results__aligned.csv",
       "size": 104782,
-      "modifiedAt": "2026-04-08T07:58:39.744Z"
+      "modifiedAt": "2026-04-09T06:57:09.311Z"
     },
     {
       "name": "pivot_visualization.csv",
       "url": "/data/pivot_visualization.csv",
       "size": 88939,
-      "modifiedAt": "2026-04-08T07:58:39.759Z"
+      "modifiedAt": "2026-04-09T06:57:09.327Z"
     },
     {
       "name": "pulse_pivot.xlsx",
       "url": "/data/pulse_pivot.xlsx",
-      "size": 165013,
-      "modifiedAt": "2026-04-08T07:58:40.424Z"
+      "size": 165017,
+      "modifiedAt": "2026-04-09T06:57:10.019Z"
     },
     {
       "name": "synthetic_data.csv",

@@ -37,26 +37,16 @@ function formatWeekHeader(dateStr) {
   }
 }
 
-function getStatisticalThreshold(values) {
-  if (!values || values.length === 0) return Infinity;
+function getStatisticalStats(values) {
+  if (!values || values.length === 0) return { mean: 0, stdDev: 0 };
   const nums = values.map(v => Number(v)).filter(n => !isNaN(n));
-  if (nums.length === 0) return Infinity;
+  if (nums.length === 0) return { mean: 0, stdDev: 0 };
 
-  // Sigma method (Mean + 3 * StdDev) as requested
   const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
   const variance = nums.reduce((sq, n) => sq + Math.pow(n - mean, 2), 0) / nums.length;
   const stdDev = Math.sqrt(variance);
-  const sigmaThreshold = mean + 3 * stdDev;
 
-  // IQR method (Q3 + 1.5 * IQR) for comparison or future use
-  const sorted = [...nums].sort((a, b) => a - b);
-  const q1 = sorted[Math.floor(sorted.length * 0.25)];
-  const q3 = sorted[Math.floor(sorted.length * 0.75)];
-  const iqr = q3 - q1;
-  const iqrThreshold = q3 + 1.5 * iqr;
-
-  // Default to Sigma
-  return sigmaThreshold;
+  return { mean, stdDev };
 }
 
 const INITIAL_MODAL_FILTERS = {
@@ -431,13 +421,13 @@ export default function AllocationTable({ data }) {
         <div className="overflow-x-auto max-h-[calc(100vh-220px)]">
           <table className="w-full text-[12px] border-collapse">
             <thead className="sticky top-0 z-30">
-              <tr style={{ background: '#FFFFFF' }}>
-                <th className="sticky left-0 z-40 px-4 py-3 text-left font-semibold text-slate-700 uppercase tracking-wider text-[10px] min-w-[200px] border-b border-slate-200" style={{ background: '#FFFFFF' }}>
+              <tr className="bg-slate-100 border-b border-slate-200">
+                <th className="sticky left-0 z-40 px-4 py-3 text-left font-semibold text-slate-800 uppercase tracking-wider text-[10px] min-w-[200px] border-b border-slate-200 shadow-[2px_0_5px_rgba(0,0,0,0.05)]" style={{ background: '#f1f5f9' }}>
                   Figure Name
                 </th>
                 {weekCols.map((w, idx) => (
                   <th key={w} className="px-3 py-3 text-right font-semibold uppercase tracking-wider text-[10px] whitespace-nowrap min-w-[88px] border-b border-slate-200">
-                    <div className="text-slate-700">Week {idx + 1}</div>
+                    <div className="text-slate-800">Week {idx + 1}</div>
                     <div className="text-[9px] text-slate-500 font-normal mt-0.5">{formatWeekHeader(w)}</div>
                   </th>
                 ))}
@@ -455,11 +445,11 @@ export default function AllocationTable({ data }) {
                 const oosValRow = block.rows.find(r => r['Figure Name'] === 'Out of stock Value($)')
                 const excValRow = block.rows.find(r => r['Figure Name'] === 'Excess and over($)')
 
-                const thresholds = {
-                  'Shortage': shortageRow ? getStatisticalThreshold(weekCols.map(w => shortageRow[w])) : Infinity,
-                  'Excess': excessRow ? getStatisticalThreshold(weekCols.map(w => excessRow[w])) : Infinity,
-                  'Out of stock Value($)': oosValRow ? getStatisticalThreshold(weekCols.map(w => oosValRow[w])) : Infinity,
-                  'Excess and over($)': excValRow ? getStatisticalThreshold(weekCols.map(w => excValRow[w])) : Infinity
+                const stats = {
+                  'Shortage': shortageRow ? getStatisticalStats(weekCols.map(w => shortageRow[w])) : null,
+                  'Excess': excessRow ? getStatisticalStats(weekCols.map(w => excessRow[w])) : null,
+                  'Out of stock Value($)': oosValRow ? getStatisticalStats(weekCols.map(w => oosValRow[w])) : null,
+                  'Excess and over($)': excValRow ? getStatisticalStats(weekCols.map(w => excValRow[w])) : null
                 }
 
                 return (
@@ -536,11 +526,7 @@ export default function AllocationTable({ data }) {
                             const isZero = num === 0
 
                             let overrideColor = null
-                            if (figureName === 'Out of stock Value($)' && !isZero) {
-                              overrideColor = 'text-red-500 font-bold'
-                            } else if (figureName === 'Excess and over($)' && !isZero) {
-                              overrideColor = 'text-amber-600 font-bold'
-                            } else if (figureName === 'Value Impact' && !isZero) {
+                            if (figureName === 'Value Impact' && !isZero) {
                               const sRow = block.rows.find(r => r['Figure Name'] === 'Shortage')
                               const eRow = block.rows.find(r => r['Figure Name'] === 'Excess')
                               if (sRow && Number(sRow[w]) > 0) overrideColor = 'text-red-500 font-bold'
@@ -548,12 +534,20 @@ export default function AllocationTable({ data }) {
                             }
 
                             let cohortText = null
-
-                            if (thresholds[figureName] !== undefined && !isZero) {
-                              if (num > thresholds[figureName]) {
+                            const sObj = stats[figureName]
+                            
+                            if (sObj && !isZero) {
+                              const { mean, stdDev } = sObj
+                              if (stdDev > 0) {
+                                const zScore = (num - mean) / stdDev
+                                if (zScore > 3) {
+                                  cohortText = 'text-red-600 font-bold'
+                                } else if (zScore > 1.5) {
+                                  cohortText = 'text-amber-600 font-bold'
+                                }
+                              } else if (num > mean) {
+                                // Fallback if all values were the same but now we have a spike
                                 cohortText = 'text-red-600 font-bold'
-                              } else {
-                                cohortText = 'text-amber-600 font-bold'
                               }
                             }
 
