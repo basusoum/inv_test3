@@ -61,7 +61,7 @@ export default function App() {
              </div>
           )}
 
-          <div className="p-7 flex-1 relative overflow-hidden">
+          <div className="p-7 flex-1 relative">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}

@@ -19,11 +19,11 @@ export default function AnalyticsTab({ data, derived }) {
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-slate-800">Analytics Hub</h2>
             <div className="flex items-center gap-2 mt-0.5">
-               <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest">Network Overview</span>
-               <ChevronRight className="w-3 h-3 text-slate-300" />
-               <span className="text-[10px] font-mono font-bold text-blue-600 uppercase tracking-widest">
-                 {view === 'metrics' ? 'Metric Performance' : 'Geographical Network'}
-               </span>
+              <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest">Network Overview</span>
+              <ChevronRight className="w-3 h-3 text-slate-300" />
+              <span className="text-[10px] font-mono font-bold text-blue-600 uppercase tracking-widest">
+                {view === 'metrics' ? 'Metric Performance' : 'Geographical Network'}
+              </span>
             </div>
           </div>
         </div>

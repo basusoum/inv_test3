@@ -3,10 +3,10 @@ import { Search, Building2, Warehouse, Table2 } from 'lucide-react'
 import clsx from 'clsx'
 
 const CAT = {
-  Inv:    { bg: 'bg-gold/[0.04]',   text: 'text-blue-600/80',   accent: 'border-l-gold/20' },
+  Inv: { bg: 'bg-gold/[0.04]', text: 'text-blue-600/80', accent: 'border-l-gold/20' },
   Demand: { bg: 'bg-copper/[0.04]', text: 'text-orange-500/80', accent: 'border-l-copper/20' },
-  Supply: { bg: 'bg-sage/[0.04]',   text: 'text-green-600/80',   accent: 'border-l-sage/20' },
-  '':     { bg: '',                  text: 'text-slate-500',  accent: 'border-l-slate-300' },
+  Supply: { bg: 'bg-sage/[0.04]', text: 'text-green-600/80', accent: 'border-l-sage/20' },
+  '': { bg: '', text: 'text-slate-500', accent: 'border-l-slate-300' },
 }
 
 const PAGE_SIZES = [8, 12, 20, 50]
@@ -74,9 +74,9 @@ export default function AllocationTable({ data }) {
         if (search) {
           const s = search.toLowerCase()
           return b.sku.toLowerCase().includes(s) ||
-                 b.site.toLowerCase().includes(s) ||
-                 (b.skuDesc || '').toLowerCase().includes(s) ||
-                 (b.siteDesc || '').toLowerCase().includes(s)
+            b.site.toLowerCase().includes(s) ||
+            (b.skuDesc || '').toLowerCase().includes(s) ||
+            (b.siteDesc || '').toLowerCase().includes(s)
         }
         return true
       })

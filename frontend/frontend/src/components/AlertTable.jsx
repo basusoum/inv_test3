@@ -7,8 +7,8 @@ import AlertPreviewModal from './AlertPreviewModal'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const PRI = {
-  P1: { badge: 'badge-p1', label: 'Critical',  dot: 'bg-coral' },
-  P2: { badge: 'badge-p2', label: 'At-Risk',   dot: 'bg-orange-500' },
+  P1: { badge: 'badge-p1', label: 'Critical', dot: 'bg-coral' },
+  P2: { badge: 'badge-p2', label: 'At-Risk', dot: 'bg-orange-500' },
   P3: { badge: 'badge-p3', label: 'Potential', dot: 'bg-slate-400' },
 }
 
@@ -19,29 +19,29 @@ const SCORE_BG = {
 }
 
 const ALERT_TYPE_STYLE = {
-  'Critical MSTN': { bg: 'bg-red-100',       text: 'text-red-500',     border: 'border-red-200' },
-  'High MSTN':     { bg: 'bg-orange-500/[0.12]',   text: 'text-orange-500', border: 'border-orange-500/25' },
-  'High ESTN':     { bg: 'bg-orange-100',       text: 'text-orange-500',    border: 'border-orange-200' },
-  'Medium MSTN':   { bg: 'bg-blue-100',         text: 'text-blue-600',      border: 'border-blue-200' },
-  'Low MSTN':      { bg: 'bg-green-100',         text: 'text-green-600',      border: 'border-green-200' },
-  'Low ESTN':      { bg: 'bg-green-50',         text: 'text-green-600/80',   border: 'border-green-100' },
+  'Critical MSTN': { bg: 'bg-red-100', text: 'text-red-500', border: 'border-red-200' },
+  'High MSTN': { bg: 'bg-orange-500/[0.12]', text: 'text-orange-500', border: 'border-orange-500/25' },
+  'High ESTN': { bg: 'bg-orange-100', text: 'text-orange-500', border: 'border-orange-200' },
+  'Medium MSTN': { bg: 'bg-blue-100', text: 'text-blue-600', border: 'border-blue-200' },
+  'Low MSTN': { bg: 'bg-green-100', text: 'text-green-600', border: 'border-green-200' },
+  'Low ESTN': { bg: 'bg-green-50', text: 'text-green-600/80', border: 'border-green-100' },
 }
 
 const ALL_COLS = [
-  { key: 'Priority',       label: 'Priority',   filterable: true  },
-  { key: 'Priority_Score', label: 'Score',       mono: true        },
-  { key: 'Alert_ID',       label: 'Alert ID',    mono: true        },
-  { key: 'SKU',            label: 'SKU',         bold: true, filterable: true },
-  { key: 'Site',           label: 'Site',        filterable: true  },
-  { key: 'Week_Index',     label: 'Week',        mono: true, filterable: true },
-  { key: 'Alert',          label: 'Alert',       filterable: true  },
-  { key: 'Alert Type',     label: 'Type',        filterable: true  },
-  { key: 'Shortage',       label: 'Shortage',    mono: true        },
-  { key: 'Excess',         label: 'Excess',      mono: true        },
-  { key: 'MSTN%',          label: 'MSTN%',       mono: true        },
-  { key: 'ESTN%',          label: 'ESTN%',       mono: true        },
-  { key: '_trend',         label: 'Trend',       mono: true, computed: true },
-  { key: 'RCA_Summary',    label: 'RCA',         wide: true        },
+  { key: 'Priority', label: 'Priority', filterable: true },
+  { key: 'Priority_Score', label: 'Score', mono: true },
+  { key: 'Alert_ID', label: 'Alert ID', mono: true },
+  { key: 'SKU', label: 'SKU', bold: true, filterable: true },
+  { key: 'Site', label: 'Site', filterable: true },
+  { key: 'Week_Index', label: 'Week', mono: true, filterable: true },
+  { key: 'Alert', label: 'Alert', filterable: true },
+  { key: 'Alert Type', label: 'Type', filterable: true },
+  { key: 'Shortage', label: 'Shortage', mono: true },
+  { key: 'Excess', label: 'Excess', mono: true },
+  { key: 'MSTN%', label: 'MSTN%', mono: true },
+  { key: 'ESTN%', label: 'ESTN%', mono: true },
+  { key: '_trend', label: 'Trend', mono: true, computed: true },
+  { key: 'RCA_Summary', label: 'RCA', wide: true },
 ]
 
 const DEFAULT_VISIBLE = new Set([
@@ -71,10 +71,10 @@ function ColumnFilterDropdown({ colKey, rows, colFilters, setColFilters, anchorR
     })
   }, [rows, colKey])
 
-  const current      = colFilters[colKey]
+  const current = colFilters[colKey]
   const isAllSelected = !current
-  const display      = search ? allValues.filter(v => v.toLowerCase().includes(search.toLowerCase())) : allValues
-  const isChecked    = (v) => isAllSelected || current.has(v)
+  const display = search ? allValues.filter(v => v.toLowerCase().includes(search.toLowerCase())) : allValues
+  const isChecked = (v) => isAllSelected || current.has(v)
 
   const toggleValue = (val) => {
     setColFilters(prev => {
@@ -94,7 +94,7 @@ function ColumnFilterDropdown({ colKey, rows, colFilters, setColFilters, anchorR
   }
 
   const selectAll = () => setColFilters(p => { const n = { ...p }; delete n[colKey]; return n })
-  const clearAll  = () => setColFilters(p => ({ ...p, [colKey]: new Set() }))
+  const clearAll = () => setColFilters(p => ({ ...p, [colKey]: new Set() }))
 
   useEffect(() => {
     const h = (e) => { if (ref.current && !ref.current.contains(e.target)) onClose() }
@@ -102,7 +102,7 @@ function ColumnFilterDropdown({ colKey, rows, colFilters, setColFilters, anchorR
     return () => document.removeEventListener('mousedown', h)
   }, [onClose])
 
-  const top  = anchorRect ? anchorRect.bottom + 4 : 0
+  const top = anchorRect ? anchorRect.bottom + 4 : 0
   const left = anchorRect ? Math.min(anchorRect.left, window.innerWidth - 240) : 0
 
   return (
@@ -177,7 +177,7 @@ function ColumnToggleDropdown({ visibleCols, setVisibleCols, onClose }) {
     })
   }
 
-  const showAll    = () => setVisibleCols(new Set(ALL_COLS.map(c => c.key)))
+  const showAll = () => setVisibleCols(new Set(ALL_COLS.map(c => c.key)))
   const hiddenCount = ALL_COLS.length - visibleCols.size
 
   return (
@@ -221,38 +221,38 @@ function ColumnToggleDropdown({ visibleCols, setVisibleCols, onClose }) {
 // ── Main Component ────────────────────────────────────────────────────────────
 export default function AlertTable({ data }) {
   // Top-level filters
-  const [priFilter,       setPriFilter]       = useState('all')
-  const [skuFilter,       setSkuFilter]       = useState('all')
-  const [siteFilter,      setSiteFilter]      = useState('all')
+  const [priFilter, setPriFilter] = useState('all')
+  const [skuFilter, setSkuFilter] = useState('all')
+  const [siteFilter, setSiteFilter] = useState('all')
   const [alertTypeFilter, setAlertTypeFilter] = useState('all')
-  const [weekFilter,      setWeekFilter]      = useState('all')
-  const [search,          setSearch]          = useState('')
+  const [weekFilter, setWeekFilter] = useState('all')
+  const [search, setSearch] = useState('')
 
   // Sort
   const [sortField, setSortField] = useState('Priority_Score')
-  const [sortDir,   setSortDir]   = useState('desc')
+  const [sortDir, setSortDir] = useState('desc')
 
   // Pagination
-  const [page,     setPage]     = useState(1)
+  const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(50)
 
   // Column filters
-  const [colFilters,    setColFilters]    = useState({})
+  const [colFilters, setColFilters] = useState({})
   const [openColFilter, setOpenColFilter] = useState(null)
-  const [filterAnchor,  setFilterAnchor]  = useState(null)
+  const [filterAnchor, setFilterAnchor] = useState(null)
 
   // Column visibility
-  const [visibleCols,   setVisibleCols]   = useState(DEFAULT_VISIBLE)
+  const [visibleCols, setVisibleCols] = useState(DEFAULT_VISIBLE)
   const [showColToggle, setShowColToggle] = useState(false)
 
   // Row detail drawer
   const [selectedRow, setSelectedRow] = useState(null)
 
   // Send comm (via context)
-  const [selected,     setSelected]     = useState(new Set())
-  const [showToast,    setShowToast]    = useState(false)
-  const [toastMsg,     setToastMsg]     = useState('')
-  const [showPreview,  setShowPreview]  = useState(false)
+  const [selected, setSelected] = useState(new Set())
+  const [showToast, setShowToast] = useState(false)
+  const [toastMsg, setToastMsg] = useState('')
+  const [showPreview, setShowPreview] = useState(false)
   const { sendMode, setSendMode, dispatch } = useAlertContext()
 
   // ── Base alerts ─────────────────────────────────────────────────────────────
@@ -287,33 +287,33 @@ export default function AlertTable({ data }) {
       ...r,
       _trendDelta: trendLookup[`${r.SKU}|${r.Site}|${r.Week_Index}`] ?? null,
     }))
-  , [alerts, trendLookup])
+    , [alerts, trendLookup])
 
   // ── Filter option lists ──────────────────────────────────────────────────────
   const { skus, sites, weeks, alertTypes } = useMemo(() => ({
-    skus:       [...new Set(alerts.map(a => a.SKU))].sort(),
-    sites:      [...new Set(alerts.map(a => a.Site))].sort(),
-    weeks:      [...new Set(alerts.map(a => a.Week_Index))].sort((a, b) => a - b),
+    skus: [...new Set(alerts.map(a => a.SKU))].sort(),
+    sites: [...new Set(alerts.map(a => a.Site))].sort(),
+    weeks: [...new Set(alerts.map(a => a.Week_Index))].sort((a, b) => a - b),
     alertTypes: [...new Set(alerts.map(a => a['Alert Type']).filter(Boolean))].sort(),
   }), [alerts])
 
   // ── Top-level filter ─────────────────────────────────────────────────────────
   const topFiltered = useMemo(() =>
     enrichedAlerts.filter(a => {
-      if (priFilter       !== 'all' && a.Priority        !== priFilter)       return false
-      if (skuFilter       !== 'all' && a.SKU             !== skuFilter)       return false
-      if (siteFilter      !== 'all' && a.Site            !== siteFilter)      return false
-      if (alertTypeFilter !== 'all' && a['Alert Type']   !== alertTypeFilter) return false
-      if (weekFilter      !== 'all' && String(a.Week_Index) !== weekFilter)   return false
+      if (priFilter !== 'all' && a.Priority !== priFilter) return false
+      if (skuFilter !== 'all' && a.SKU !== skuFilter) return false
+      if (siteFilter !== 'all' && a.Site !== siteFilter) return false
+      if (alertTypeFilter !== 'all' && a['Alert Type'] !== alertTypeFilter) return false
+      if (weekFilter !== 'all' && String(a.Week_Index) !== weekFilter) return false
       if (search) {
         const s = search.toLowerCase()
         if (!(a.Alert_ID?.toLowerCase().includes(s) || a.SKU?.toLowerCase().includes(s) ||
-              a.Site?.toLowerCase().includes(s)      || a.Alert?.toLowerCase().includes(s)))
+          a.Site?.toLowerCase().includes(s) || a.Alert?.toLowerCase().includes(s)))
           return false
       }
       return true
     })
-  , [enrichedAlerts, priFilter, skuFilter, siteFilter, alertTypeFilter, weekFilter, search])
+    , [enrichedAlerts, priFilter, skuFilter, siteFilter, alertTypeFilter, weekFilter, search])
 
   // ── Column filter ────────────────────────────────────────────────────────────
   const colFiltered = useMemo(() => {
@@ -340,13 +340,13 @@ export default function AlertTable({ data }) {
         ? String(bv).localeCompare(String(av))
         : String(av).localeCompare(String(bv))
     })
-  , [colFiltered, sortField, sortDir])
+    , [colFiltered, sortField, sortDir])
 
   // ── Pagination ───────────────────────────────────────────────────────────────
-  const totalRows  = sorted.length
+  const totalRows = sorted.length
   const totalPages = Math.max(1, Math.ceil(totalRows / pageSize))
-  const safePage   = Math.min(page, totalPages)
-  const paged      = sorted.slice((safePage - 1) * pageSize, safePage * pageSize)
+  const safePage = Math.min(page, totalPages)
+  const paged = sorted.slice((safePage - 1) * pageSize, safePage * pageSize)
 
   // ── Counts for quick stats ───────────────────────────────────────────────────
   const priCounts = useMemo(() => {
@@ -355,7 +355,7 @@ export default function AlertTable({ data }) {
     return c
   }, [topFiltered])
 
-  const activeCols          = useMemo(() => ALL_COLS.filter(c => visibleCols.has(c.key)), [visibleCols])
+  const activeCols = useMemo(() => ALL_COLS.filter(c => visibleCols.has(c.key)), [visibleCols])
   const activeColFilterCount = Object.keys(colFilters).length
 
   // ── Handlers ─────────────────────────────────────────────────────────────────
@@ -473,7 +473,7 @@ export default function AlertTable({ data }) {
         if (delta == null) return <span className="font-mono text-[10px] text-slate-500">— no prev</span>
         const c = delta > 5 ? 'text-green-600' : delta > 0 ? 'text-green-600/70' : delta === 0 ? 'text-slate-600' : delta > -5 ? 'text-orange-500' : 'text-red-500'
         const arrow = delta > 5 ? '▲' : delta > 0 ? '↗' : delta === 0 ? '→' : delta > -5 ? '↘' : '▼'
-        const str   = delta > 0 ? `+${delta}pp` : `${delta}pp`
+        const str = delta > 0 ? `+${delta}pp` : `${delta}pp`
         return <span className={clsx('font-mono text-[11px] font-semibold', c)}>{arrow} {str}</span>
       }
 
@@ -727,8 +727,8 @@ export default function AlertTable({ data }) {
                   </th>
                 )}
                 {activeCols.map(col => {
-                  const isSorted   = sortField === col.key
-                  const hasFilter  = !!colFilters[col.key]
+                  const isSorted = sortField === col.key
+                  const hasFilter = !!colFilters[col.key]
                   return (
                     <th key={col.key} className={clsx('px-3 py-3 text-left select-none', col.wide && 'min-w-[200px]')}>
                       <div className="flex items-center gap-1.5">
