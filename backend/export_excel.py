@@ -40,8 +40,7 @@ def export():
             'Target Max Stock (in Units)': 'Max Stock',
             'Shortage': 'Shortage',
             'Excess': 'Excess',
-            'RCA_Summary': 'Manual RCA',
-            'Agentic_RCA': 'Agentic RCA'
+            'Agentic_RCA': 'Root Cause Analysis/AI Insights'
         }
         
         # Filter and rename columns to match UI aesthetic

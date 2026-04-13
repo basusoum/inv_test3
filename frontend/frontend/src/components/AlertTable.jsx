@@ -44,14 +44,13 @@ const ALL_COLS = [
   { key: 'Out of stock Value($)', label: 'Out of Stock Value ($)', mono: true, wide: true },
   { key: 'Excess and over($)',   label: 'Excess and Over ($)',   mono: true, wide: true },
   { key: '_trend',         label: 'Trend',       mono: true, computed: true },
-  { key: 'RCA_Summary',    label: 'RCA',         wide: true        },
-  { key: 'Agentic_RCA',    label: 'Agentic RCA', wide: true        },
+  { key: 'Agentic_RCA',    label: 'Root Cause Analysis/AI Insights', wide: true        },
 ]
 
 const DEFAULT_VISIBLE = new Set([
   'Priority', 'Priority_Score', 'Alert_ID', 'SKU', 'Site',
-  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'Out of stock Value($)', 'Excess and over($)', 'RCA_Summary', 
-  // 'Agentic_RCA', // Commented out for branch sharing
+  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'Out of stock Value($)', 'Excess and over($)', 
+  'Agentic_RCA',
 ])
 
 const PAGE_SIZES = [25, 50, 100]
@@ -612,11 +611,9 @@ export default function AlertTable({ data }) {
           : <span className="text-slate-400">—</span>
 
       case 'Agentic_RCA':
-        return val ? (
-          <div className="p-2 bg-blue-50/50 border border-blue-100/50 rounded-lg">
-            <span className="text-[11px] text-slate-900 font-medium leading-relaxed italic">{val}</span>
-          </div>
-        ) : <span className="text-slate-400">—</span>
+        return val
+          ? <span className="text-[11px] text-slate-900 font-medium leading-relaxed line-clamp-3">{val}</span>
+          : <span className="text-slate-400">—</span>
 
       default:
         return val ? <span className="text-slate-900 font-medium">{val}</span> : <span className="text-slate-400">—</span>

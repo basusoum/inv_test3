@@ -9,8 +9,6 @@ export function AlertProvider({ children }) {
   const dispatch = async (ids) => {
     if (!ids || ids.length === 0) return
 
-    console.log('Communication part (Power Automate) is currently disabled/commented out.')
-    /*
     const alertIdString = ids.join(';')
     const url = "https://defaultbdef8a20aaac4f80b3a0d9a32f99fd.33.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/233d3f1819224c219a272ddcb911ac3d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=fMO27x3ImV60thVTVvGogN1c4BCZbyrPS8O7DJ-DUdk"
 
@@ -29,10 +27,6 @@ export function AlertProvider({ children }) {
       console.error('Power Automate Dispatch Error:', error)
       return false
     }
-    */
-    // Simulate success for local testing
-    setDispatchedIds(prev => new Set([...prev, ...ids]))
-    return true
   }
 
   return (

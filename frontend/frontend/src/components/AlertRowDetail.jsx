@@ -87,8 +87,6 @@ function useRecommendations(row) {
       Priority_Score: row.Priority_Score,
     }
 
-    // 🔹 AI Recommendation logic commented out for branch sharing
-    /*
     fetch(AI_AGENT_URL, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -107,11 +105,6 @@ function useRecommendations(row) {
         setSource('fallback')
       })
       .finally(() => setLoading(false))
-    */
-    // Use static fallback directly
-    setActions(getStaticActions(row))
-    setSource('fallback')
-    setLoading(false)
   }, [row?.SKU, row?.Site, row?.Week_Index])
 
   return { actions, loading, source }
@@ -313,23 +306,11 @@ export default function AlertRowDetail({ row, onClose }) {
             ))}
           </div>
 
-          {/* RCA Summary */}
-          {row.RCA_Summary && (
-            <Section title="Root Cause Analysis">
-              <div
-                className="rounded-lg p-3.5 text-[12px] leading-relaxed text-slate-800"
-                style={{ background: 'rgba(200,166,105,0.04)', borderLeft: '2px solid rgba(200,166,105,0.3)' }}
-              >
-                {row.RCA_Summary}
-              </div>
-            </Section>
-          )}
-
           {/* Agentic RCA */}
           {row.Agentic_RCA && (
-            <Section title="Agentic AI Insights">
+            <Section title="Root Cause Analysis/AI Insights">
               <div
-                className="rounded-lg p-3.5 text-[12px] leading-relaxed text-slate-800 italic relative overflow-hidden"
+                className="rounded-lg p-3.5 text-[12px] leading-relaxed text-slate-800 relative overflow-hidden"
                 style={{ background: 'rgba(59,130,246,0.04)', borderLeft: '3px solid rgba(59,130,246,0.5)' }}
               >
                 {row.Agentic_RCA}

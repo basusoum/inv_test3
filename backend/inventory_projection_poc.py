@@ -5,7 +5,7 @@ import random
 from datetime import date
 from collections import defaultdict
 from rca_rules_engine import compute_rca
-# from agentic_rca import generate_agentic_insights
+from agentic_rca import generate_agentic_insights
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -20,6 +20,7 @@ EXCEL_OUTPUT = os.path.join(DATA_DIR, "pulse_pivot.xlsx")
 
 TOTAL_PROJECTION_WEEKS = 12
 PRIORITY_RANK          = {"P1": 1, "P2": 2, "P3": 3}
+ALERT_BATCH_ID         = "24536581"
 
 # Week label → real date mapping (Week_1 = 2026-02-08, weekly increments)
 _WEEK_BASE = pd.Timestamp("2026-02-08")
@@ -328,10 +329,10 @@ def _project_sku_pass3(sku, dc, sku_rows):
                 avg_demand = avg_demand,
             )
             
-            # 🔹 Agentic RCA Integration (Full) - FROZEN
-            # print(f"Generating Agentic RCA for {sku} at {dc} (Week {r['week_idx']})...")
-            # r["agentic_rca"] = generate_agentic_insights(...)
-            r["agentic_rca"] = ""
+            # 🔹 Agentic RCA Integration (Full)
+            print(f"Generating Agentic RCA for {sku} at {dc} (Week {r['week_idx']})...")
+            r["agentic_rca"] = generate_agentic_insights(sku, dc, r, {})
+            # r["agentic_rca"] = ""
         else:
             r["rca_summary"] = ""
             r["agentic_rca"] = ""
@@ -431,7 +432,6 @@ def _to_final_row(r, snapshot_date, alert_id):
         "W3_Days_to_Alert":                  w3_time,
         "W4_SKU_Importance":                 w4_imp,
         "Priority_Score":                    priority_score,
-        "RCA_Summary":                       r.get("rca_summary", ""),
         "Agentic_RCA":                       r.get("agentic_rca", ""),
     }
 
@@ -704,7 +704,7 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
         "Business Unit", "Alert Type", "Priority", "Alert",
         "SKU_Category", "SKU_Importance",
         "W1_Priority_Flag", "W2_Shortage_Excess_Qty", "W3_Days_to_Alert",
-        "W4_SKU_Importance", "Priority_Score", "RCA_Summary",
+        "W4_SKU_Importance", "Priority_Score", "Root Cause Analysis/AI Insights",
     ]
 
     for ci, h in enumerate(SHEET2_COLS, 1):
@@ -737,6 +737,7 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
                     else "dc"  if col_name == "Site"
                     else "lat" if col_name == "Latitude"
                     else "lon" if col_name == "Longitude"
+                    else "Agentic_RCA" if col_name == "Root Cause Analysis/AI Insights"
                     else col_name.lower().replace(" ", "_")
                 )
                 ws2.cell(row=r, column=ci, value=row_dict.get(col_name, row_dict.get(key, "")))
@@ -777,8 +778,8 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
     ws3 = wb.create_sheet(title="Planner Triage View")
     
     SHEET3_COLS = [
-        "Priority", "SKU_Category", "SKU_Importance", "Week", "Shortage/Excess %",
-        "Alert Type", "SKU", "Site ID", "RCA_Summary"
+        "Priority", "SKU_Category", "Week", "Shortage/Excess %",
+        "Alert Type", "SKU", "Site ID", "Root Cause Analysis/AI Insights"
     ]
     
     for ci, h in enumerate(SHEET3_COLS, 1):
@@ -808,7 +809,7 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
         ws3.cell(row=row3_idx, column=5, value=row_dict.get("Alert Type", ""))
         ws3.cell(row=row3_idx, column=6, value=row_dict.get("SKU", ""))
         ws3.cell(row=row3_idx, column=7, value=row_dict.get("Site", ""))
-        ws3.cell(row=row3_idx, column=8, value=row_dict.get("RCA_Summary", ""))
+        ws3.cell(row=row3_idx, column=8, value=row_dict.get("Agentic_RCA", ""))
         
         row3_idx += 1
 
@@ -819,7 +820,7 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
         "Snapshot_Date", "Alert_ID", "SKU", "Location", "Week_No",
         "MSTN%", "Shortage", "MST_Category", "MSTN_Priority", "MSTN_Comment",
         "ESTN%", "Excess", "ESTN_Category", "ESTN_Priority", "ESTN_Comment",
-        "RCA",
+        "Root Cause Analysis/AI Insights",
     ]
 
     for ci, h in enumerate(SHEET4_COLS, 1):
@@ -827,7 +828,8 @@ def build_excel_pivot(all_results, final_rows, alert_table_rows, output_path):
 
     for row_idx, row_dict in enumerate(alert_table_rows, 2):
         for ci, col_name in enumerate(SHEET4_COLS, 1):
-            ws4.cell(row=row_idx, column=ci, value=row_dict.get(col_name, ""))
+            key = "Agentic_RCA" if col_name == "Root Cause Analysis/AI Insights" else col_name
+            ws4.cell(row=row_idx, column=ci, value=row_dict.get(key, ""))
 
     # Apply bold headers + auto-fit to all sheets
     for _ws in [ws, ws2, ws3, ws4]:
@@ -882,7 +884,7 @@ def run_mass_projection():
     final_rows    = []
     for r in all_results:
         if r["priority"] != "None":
-            alert_id = f"BD-{snapshot_date.replace('-', '')}-{alert_counter:05d}"
+            alert_id = f"BD-{ALERT_BATCH_ID}-{alert_counter:05d}"
             alert_counter += 1
         else:
             alert_id = ""
@@ -926,12 +928,18 @@ def run_mass_projection():
             "ESTN_Category":  r["estn_flag"] if r["estn_alert"] else "",
             "ESTN_Priority":  r["estn_alert"][1] if r["estn_alert"] else "",
             "ESTN_Comment":   r.get("estn_rca", ""),
-            "RCA":            r.get("rca_summary", ""),
             "Agentic_RCA":    r.get("agentic_rca", ""),
         })
 
     _build_csv_pivot(all_results)
     build_excel_pivot(all_results, final_rows, alert_table_rows, EXCEL_OUTPUT)
+
+    # Save Alert Center Report specifically for easy access
+    alert_report_xlsx = os.path.join(DATA_DIR, "Alert_Center_Report.xlsx")
+    alert_report_csv  = os.path.join(DATA_DIR, "Alert_Center_Report.csv")
+    pd.DataFrame(alert_table_rows).to_excel(alert_report_xlsx, index=False, engine='openpyxl')
+    pd.DataFrame(alert_table_rows).to_csv(alert_report_csv, index=False)
+    print(f"Alert report saved to: {alert_report_xlsx}")
 
 
 if __name__ == "__main__":
