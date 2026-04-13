@@ -5,7 +5,7 @@ import random
 from datetime import date
 from collections import defaultdict
 from rca_rules_engine import compute_rca
-from agentic_rca import generate_agentic_insights
+# from agentic_rca import generate_agentic_insights
 
 
 # ══════════════════════════════════════════════════════════════════════════════

@@ -87,6 +87,8 @@ function useRecommendations(row) {
       Priority_Score: row.Priority_Score,
     }
 
+    // 🔹 AI Recommendation logic commented out for branch sharing
+    /*
     fetch(AI_AGENT_URL, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -105,6 +107,11 @@ function useRecommendations(row) {
         setSource('fallback')
       })
       .finally(() => setLoading(false))
+    */
+    // Use static fallback directly
+    setActions(getStaticActions(row))
+    setSource('fallback')
+    setLoading(false)
   }, [row?.SKU, row?.Site, row?.Week_Index])
 
   return { actions, loading, source }

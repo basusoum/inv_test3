@@ -50,7 +50,8 @@ const ALL_COLS = [
 
 const DEFAULT_VISIBLE = new Set([
   'Priority', 'Priority_Score', 'Alert_ID', 'SKU', 'Site',
-  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'Out of stock Value($)', 'Excess and over($)', 'RCA_Summary', 'Agentic_RCA',
+  'Week_Index', 'Alert', 'Alert Type', 'Shortage', 'Excess', 'Out of stock Value($)', 'Excess and over($)', 'RCA_Summary', 
+  // 'Agentic_RCA', // Commented out for branch sharing
 ])
 
 const PAGE_SIZES = [25, 50, 100]
