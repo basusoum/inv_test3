@@ -4,9 +4,6 @@ import clsx from 'clsx'
 
 const NAV = [
   { id: 'validation', label: 'Data Validation',desc: 'File Checks & KPIs',icon: FileCheck },
-  { id: 'allocation', label: 'Allocation Table', desc: 'Stock Transfers',  icon: LayoutDashboard },
-  { id: 'alerts',     label: 'Alert Centre',   desc: 'Priority Risks',   icon: ShieldAlert },
-  { id: 'analytics',  label: 'Analytics',      desc: 'Demand & Supply',   icon: Table2 },
 ]
 
 export default function Sidebar({ activeTab, onTabChange, alertCount }) {

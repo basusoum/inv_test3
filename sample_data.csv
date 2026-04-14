@@ -1,4 +1,0 @@
-Start Inventory,Total Forecast/Order,Start Backorder,Total Demand,Planned Prod,Confirm Prod,Total Supply,End. Backorder,End. Inventory,MSTN Thresold,ESTN Thresold,MSTN%,ESTN%,Shortage,Excess
-100,50,0,50,0,20,20,0,70,50,150,1.4,0,0,0
-50,100,10,110,50,0,50,10,0,20,100,0,0,20,0
-200,80,0,80,0,0,0,0,120,50,100,2.4,0.2,0,20
