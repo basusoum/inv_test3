@@ -8,6 +8,8 @@ import Dashboard from './components/Dashboard'
 import DataValidationTab from './components/DataValidationTab'
 import useData from './hooks/useData'
 import { AlertProvider } from './context/AlertContext'
+import Auth from './components/Auth'
+import Header from './components/Header'
 
 const pageVariants = {
   initial: { opacity: 0, y: 14, filter: 'blur(6px)' },
@@ -16,15 +18,19 @@ const pageVariants = {
 }
 
 export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [activeTab, setActiveTab] = useState('validation')
   const { pivotData, flatData, dcFlatData, derived, loading, error } = useData()
+
+  if (!isAuthenticated) {
+    return <Auth onAuthenticated={() => setIsAuthenticated(true)} />
+  }
 
   return (
     <AlertProvider>
       {loading ? (
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
-            <img src="/BD.png" alt="BD" className="h-14 w-auto mx-auto mb-5 loading-text" />
             <h2 className="font-display text-xl font-bold text-slate-900 mb-1 loading-text">BD Pulse</h2>
             <p className="text-[10px] text-slate-500 font-mono uppercase tracking-[0.22em] mb-7 loading-sub">
               Inventory Intelligence
@@ -54,7 +60,8 @@ export default function App() {
       ) : (
         <div className="min-h-screen flex">
           <Sidebar activeTab={activeTab} onTabChange={setActiveTab} alertCount={derived?.totalAlerts} />
-          <main className="flex-1 ml-[68px] h-screen overflow-hidden flex flex-col" style={{ background: '#F8F9FA' }}>
+          <main className="flex-1 ml-[68px] h-screen overflow-hidden flex flex-col relative" style={{ background: '#F8F9FA' }}>
+            <Header userName="Anshita" onSignOut={() => setIsAuthenticated(false)} />
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
