@@ -1,5 +1,8 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react'
-import { ShieldAlert, Send, CheckCircle, ChevronDown, ChevronUp, Search, Zap, Radio, Columns, X, Download, FileSpreadsheet } from 'lucide-react'
+import { 
+  Search, ShieldAlert, Zap, Radio, Send, X, CheckCircle, 
+  ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Columns, Filter, Info, Download, FileSpreadsheet 
+} from 'lucide-react'
 import clsx from 'clsx'
 import Papa from 'papaparse'
 import { useAlertContext } from '../context/AlertContext'
@@ -8,15 +11,27 @@ import AlertPreviewModal from './AlertPreviewModal'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const PRI = {
-  P1: { badge: 'badge-p1', label: 'Critical',  dot: 'bg-red-500' },
-  P2: { badge: 'badge-p2', label: 'At-Risk',   dot: 'bg-orange-500' },
-  P3: { badge: 'badge-p3', label: 'Potential', dot: 'bg-blue-300' },
+  P1: { badge: 'badge-p1', label: 'Critical',  dot: 'bg-rose-500' },
+  P2: { badge: 'badge-p2', label: 'At-Risk',   dot: 'bg-amber-500' },
+  P3: { badge: 'badge-p3', label: 'Potential', dot: 'bg-sky-400' },
+}
+
+function formatVal(val, figureName) {
+  if (val === '' || val === null || val === undefined) return '\u2014'
+  const n = Number(val)
+  if (isNaN(n)) return val
+  if (figureName?.includes('%')) return (n * 100).toFixed(0) + '%'
+  if (figureName?.includes('Price') || figureName?.includes('Value') || figureName?.includes('($)')) {
+    return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+  }
+  if (Number.isInteger(n)) return n.toLocaleString()
+  return n.toLocaleString(undefined, { maximumFractionDigits: 1 })
 }
 
 const SCORE_BG = {
-  P1: 'linear-gradient(90deg, #EF4444, #B91C1C)',
-  P2: 'linear-gradient(90deg, #F97316, #C2410C)',
-  P3: 'linear-gradient(90deg, #3B82F6, #1E4ED8)',
+  P1: 'linear-gradient(90deg, #F43F5E, #9F1239)',
+  P2: 'linear-gradient(90deg, #F59E0B, #B45309)',
+  P3: 'linear-gradient(90deg, #38BDF8, #0369A1)',
 }
 
 const ALERT_TYPE_STYLE = {
@@ -124,49 +139,52 @@ function ColumnFilterDropdown({ colKey, rows, colFilters, setColFilters, anchorR
     <div
       ref={ref}
       style={{ position: 'fixed', top, left, zIndex: 300 }}
-      className="w-56 max-h-72 bg-white border border-slate-200 rounded-xl shadow-2xl flex flex-col overflow-hidden animate-slide-up"
+      className="w-56 max-h-72 bg-white border border-slate-100 rounded-[1.25rem] shadow-[0_20px_50px_rgba(0,0,0,0.2)] flex flex-col overflow-hidden animate-slide-up"
       onClick={e => e.stopPropagation()}
     >
-      <div className="p-2.5 border-b border-slate-200">
-        <input
-          autoFocus
-          placeholder="Search values..."
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          className="w-full px-2.5 py-1.5 text-[11px] font-mono bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-300"
-        />
+      <div className="p-3 border-b border-slate-100 bg-slate-50/50">
+        <div className="relative">
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
+          <input
+            autoFocus
+            placeholder="Search..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            className="w-full pl-8 pr-3 py-1.5 text-[10px] bg-white border border-slate-200 rounded-lg text-slate-700 placeholder-slate-400 focus:outline-none focus:border-amber-400 transition-all font-bold"
+          />
+        </div>
       </div>
-      <div className="flex gap-1.5 px-2.5 py-1.5 border-b border-slate-200">
-        <button onClick={selectAll} className="flex-1 py-1 text-[10px] font-mono font-bold text-blue-600 bg-blue-50 border border-blue-200 rounded-md cursor-pointer hover:bg-blue-100 transition-colors">
-          Select All
+      <div className="flex gap-2 p-2 border-b border-slate-100 bg-white">
+        <button onClick={selectAll} className="flex-1 py-1.5 text-[9px] font-black uppercase tracking-widest text-[#0F172A] bg-slate-100 rounded-lg hover:bg-amber-400 transition-all">
+          All
         </button>
-        <button onClick={clearAll} className="flex-1 py-1 text-[10px] font-mono font-bold text-red-500 bg-red-50 border border-red-200 rounded-md cursor-pointer hover:bg-red-100 transition-colors">
-          Clear All
+        <button onClick={clearAll} className="flex-1 py-1.5 text-[9px] font-black uppercase tracking-widest text-rose-500 bg-rose-50 rounded-lg hover:bg-rose-100 transition-all">
+          None
         </button>
       </div>
-      <div className="flex-1 overflow-y-auto py-1">
+      <div className="flex-1 overflow-y-auto py-2 custom-scrollbar">
         {display.length === 0
-          ? <div className="px-3 py-4 text-center text-[11px] text-slate-500">No matches</div>
+          ? <div className="px-4 py-8 text-center text-[10px] text-slate-400 font-bold uppercase tracking-widest">No results</div>
           : display.map(val => (
-            <label key={val} className="flex items-center gap-2 px-3 py-1.5 cursor-pointer hover:bg-slate-100 transition-colors">
+            <label key={val} className="flex items-center gap-3 px-4 py-2 cursor-pointer hover:bg-slate-50 transition-colors group">
               <input
                 type="checkbox"
                 checked={isChecked(val)}
                 onChange={() => toggleValue(val)}
-                className="w-3 h-3 rounded flex-shrink-0"
-                style={{ accentColor: '#c8a669' }}
+                className="w-3.5 h-3.5 rounded border-slate-300 bg-white cursor-pointer"
+                style={{ accentColor: '#FFB800' }}
               />
-              <span className="text-[11px] font-mono text-slate-700 overflow-hidden text-ellipsis whitespace-nowrap">{val}</span>
+              <span className="text-[11px] font-bold text-slate-600 group-hover:text-[#0F172A] transition-colors">{val}</span>
             </label>
           ))
         }
       </div>
-      <div className="flex items-center justify-between px-2.5 py-2 border-t border-slate-200">
-        <span className="text-[10px] font-mono text-slate-500">
-          {current ? `${current.size}/${allValues.length}` : `All ${allValues.length}`}
+      <div className="flex items-center justify-between p-3 border-t border-slate-100 bg-slate-50/50">
+        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none">
+          {current ? `${current.size}/${allValues.length}` : `All active`}
         </span>
-        <button onClick={onClose} className="px-4 py-1 text-[10px] font-mono font-bold bg-gold text-[#09090b] rounded-md hover:bg-gold-bright transition-colors cursor-pointer">
-          OK
+        <button onClick={onClose} className="px-5 py-1.5 text-[10px] font-black uppercase tracking-widest bg-[#0F172A] text-white rounded-lg hover:bg-amber-400 hover:text-[#0F172A] transition-all shadow-sm">
+          Done
         </button>
       </div>
     </div>
@@ -198,35 +216,35 @@ function ColumnToggleDropdown({ visibleCols, setVisibleCols, onClose }) {
   return (
     <div
       ref={ref}
-      className="absolute top-9 right-0 z-50 w-52 max-h-80 bg-white border border-slate-200 rounded-xl shadow-2xl flex flex-col overflow-hidden animate-slide-up"
+      className="absolute top-10 right-0 z-50 w-52 max-h-80 bg-white border border-slate-100 rounded-[1.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.2)] flex flex-col overflow-hidden animate-slide-up"
       onClick={e => e.stopPropagation()}
     >
-      <div className="flex items-center justify-between px-3 py-2.5 border-b border-slate-200">
-        <span className="text-[9px] font-mono font-bold uppercase tracking-[0.15em] text-slate-500">Columns</span>
+      <div className="flex items-center justify-between px-5 py-3 border-b border-slate-100 bg-slate-50/50">
+        <span className="text-[9px] font-black uppercase tracking-[0.15em] text-slate-400">Layout</span>
         {hiddenCount > 0 && (
-          <button onClick={showAll} className="text-[10px] font-mono font-bold text-blue-600 hover:text-blue-600-bright transition-colors">
-            Show All
+          <button onClick={showAll} className="text-[9px] font-black uppercase tracking-widest text-amber-500 hover:text-amber-600 transition-colors">
+            Reset
           </button>
         )}
       </div>
-      <div className="flex-1 overflow-y-auto py-1">
+      <div className="flex-1 overflow-y-auto py-2 custom-scrollbar">
         {ALL_COLS.map(col => (
-          <label key={col.key} className="flex items-center gap-2 px-3 py-1.5 cursor-pointer hover:bg-slate-100 transition-colors">
+          <label key={col.key} className="flex items-center gap-3 px-5 py-2 cursor-pointer hover:bg-slate-50 transition-colors group">
             <input
               type="checkbox"
               checked={visibleCols.has(col.key)}
               onChange={() => toggle(col.key)}
-              className="w-3 h-3 rounded flex-shrink-0"
-              style={{ accentColor: '#c8a669' }}
+              className="w-3.5 h-3.5 rounded border-slate-300 bg-white cursor-pointer"
+              style={{ accentColor: '#FFB800' }}
             />
-            <span className="text-[11px] font-mono text-slate-700">{col.label}</span>
+            <span className="text-[11px] font-bold text-slate-600 group-hover:text-[#0F172A] transition-colors">{col.label}</span>
           </label>
         ))}
       </div>
-      <div className="flex items-center justify-between px-3 py-2 border-t border-slate-200">
-        <span className="text-[10px] font-mono text-slate-500">{visibleCols.size}/{ALL_COLS.length} visible</span>
-        <button onClick={onClose} className="px-4 py-1 text-[10px] font-mono font-bold bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors cursor-pointer shadow-sm">
-          OK
+      <div className="flex items-center justify-between px-5 py-3 border-t border-slate-100 bg-slate-50/50">
+        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{visibleCols.size}/{ALL_COLS.length} Active</span>
+        <button onClick={onClose} className="px-5 py-1.5 text-[10px] font-black uppercase tracking-widest bg-[#0F172A] text-white rounded-lg hover:bg-amber-400 hover:text-[#0F172A] transition-all shadow-sm">
+          Done
         </button>
       </div>
     </div>
@@ -531,29 +549,41 @@ export default function AlertTable({ data, userRole }) {
     const val = row[col.key]
     switch (col.key) {
       case 'Priority':
-        return <span className={clsx('badge', PRI[row.Priority]?.badge)}>{row.Priority}</span>
+        return (
+          <span className={clsx(
+            'px-2 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-widest border shadow-sm inline-block min-w-16 text-center',
+            row.Priority === 'P1' ? 'bg-rose-50 border-rose-100 text-rose-600' :
+            row.Priority === 'P2' ? 'bg-amber-50 border-amber-100 text-amber-600' :
+            'bg-sky-50 border-sky-100 text-sky-600'
+          )}>
+            {PRI[row.Priority]?.label || row.Priority}
+          </span>
+        )
 
       case 'Priority_Score':
         return (
-          <div className="flex items-center gap-2">
-            <div className="w-14 h-1.5 rounded-full bg-slate-200 overflow-hidden">
-              <div className="h-full rounded-full" style={{ width: `${Math.min(100, val || 0)}%`, background: SCORE_BG[row.Priority] || '#94A3B8' }} />
-            </div>
-            <span className="font-mono text-[11px] text-slate-900 font-medium">{val}</span>
+          <div className="flex items-center gap-3">
+             <div className="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden shadow-inner flex-shrink-0">
+               <div 
+                 className="h-full rounded-full transition-all duration-1000" 
+                 style={{ width: `${Math.min(100, val || 0)}%`, background: SCORE_BG[row.Priority] || '#94A3B8' }} 
+               />
+             </div>
+             <span className="font-black text-[11px] text-[#0F172A] tabular-nums">{val}</span>
           </div>
         )
 
       case 'Alert_ID':
-        return <span className="font-mono text-[10px] text-slate-900">{val}</span>
+        return <span className="font-bold text-[10px] text-slate-400 uppercase tracking-tight">{val}</span>
 
       case 'Week_Index':
-        return <span className="font-mono text-slate-900 font-medium">W{val}</span>
+        return <span className="font-black text-[#0F172A] text-[11px]">W{val}</span>
 
       case 'Alert Type': {
         const ts = ALERT_TYPE_STYLE[val]
         return ts
-          ? <span className={clsx('text-[10px] font-semibold px-2 py-0.5 rounded-md border', ts.bg, ts.text, ts.border)}>{val}</span>
-          : <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-900 border border-slate-300 font-medium">{val}</span>
+          ? <span className={clsx('text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md border shadow-sm', ts.bg, ts.text, ts.border)}>{val}</span>
+          : <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-50 text-slate-500 border border-slate-200">{val}</span>
       }
 
       case 'Shortage':
@@ -562,152 +592,166 @@ export default function AlertTable({ data, userRole }) {
       case 'Excess and over($)': {
         const stats = thresholdsMap[`${row.SKU}|${row.Site}`]?.[col.key]
         const n = Number(val || 0)
-        if (n <= 0) return <span className="text-slate-400">—</span>
+        if (n === 0) return <span className="text-slate-200">—</span>
 
-        let colorClass = (col.key === 'Excess' ? 'text-orange-500' : (col.key === 'Excess and over($)' ? 'text-amber-600' : 'text-red-500'))
+        let colorClass = (col.key === 'Excess' ? 'text-amber-500' : (col.key === 'Excess and over($)' ? 'text-amber-600' : 'text-rose-500'))
         
         if (stats) {
           const { mean, stdDev } = stats
           if (stdDev > 0) {
             const zScore = (n - mean) / stdDev
-            if (zScore > 3) {
-              colorClass = 'text-red-600 font-bold'
-            } else if (zScore > 1.5) {
-              colorClass = 'text-amber-600 font-bold'
-            } else {
-              colorClass = 'text-slate-700'
-            }
-          } else if (n > mean) {
-            colorClass = 'text-red-600 font-bold'
-          } else {
-            colorClass = 'text-slate-700'
-          }
+            if (zScore > 3) colorClass = 'text-rose-600 font-black'
+            else if (zScore > 1.5) colorClass = 'text-amber-600 font-black'
+            else colorClass = 'text-slate-700 font-black'
+          } else if (n > mean) colorClass = 'text-rose-600 font-black'
+          else colorClass = 'text-slate-700 font-black'
         }
 
         const isMoney = col.key.includes('$')
         return (
-          <span className={clsx('font-mono', colorClass)}>
-            {isMoney ? `$${n.toLocaleString()}` : n.toLocaleString()}
+          <span className={clsx('font-black text-[11px] tabular-nums', colorClass)}>
+            {isMoney ? formatVal(n, 'Value') : n.toLocaleString()}
           </span>
         )
       }
 
       case 'MSTN%': {
         const p = Number(val)
-        const c = p < 50 ? 'text-red-500' : p < 90 ? 'text-orange-500' : 'text-green-600'
-        return <span className={clsx('font-mono text-[11px] font-semibold', c)}>{val}%</span>
+        const c = p < 50 ? 'text-rose-500' : p < 90 ? 'text-amber-500' : 'text-emerald-600'
+        return <span className={clsx('font-black text-[11px] tabular-nums', c)}>{val}%</span>
       }
 
       case 'ESTN%': {
         const p = Number(val)
-        const c = p > 20 ? 'text-red-500' : p > 0 ? 'text-orange-500' : 'text-slate-600'
-        return <span className={clsx('font-mono text-[11px]', p > 0 && 'font-semibold', c)}>{val}%</span>
+        const c = p > 20 ? 'text-rose-500' : p > 0 ? 'text-amber-500' : 'text-slate-400'
+        return <span className={clsx('font-black text-[11px] tabular-nums', c)}>{val}%</span>
       }
 
       case '_trend': {
         const delta = row._trendDelta
-        if (delta == null) return <span className="font-mono text-[10px] text-slate-500">— no prev</span>
-        const c = delta > 5 ? 'text-green-600' : delta > 0 ? 'text-green-600/70' : delta === 0 ? 'text-slate-600' : delta > -5 ? 'text-orange-500' : 'text-red-500'
+        if (delta == null) return <span className="text-slate-300">—</span>
+        const c = delta > 5 ? 'text-emerald-600' : delta > 0 ? 'text-emerald-500/70' : delta === 0 ? 'text-slate-400' : delta > -5 ? 'text-amber-500' : 'text-rose-500'
         const arrow = delta > 5 ? '▲' : delta > 0 ? '↗' : delta === 0 ? '→' : delta > -5 ? '↘' : '▼'
-        const str   = delta > 0 ? `+${delta}pp` : `${delta}pp`
-        return <span className={clsx('font-mono text-[11px] font-semibold', c)}>{arrow} {str}</span>
+        const str   = delta > 0 ? `+${delta}` : `${delta}`
+        return <span className={clsx('font-black text-[10px] tabular-nums px-1.5 py-0.5 rounded-lg bg-slate-50 border border-slate-100 shadow-sm', c)}>{arrow} {str}pp</span>
       }
 
       default:
-        return val ? <span className="text-slate-900 font-medium">{val}</span> : <span className="text-slate-400">—</span>
+        return val ? <span className="text-[#0F172A] font-black">{val}</span> : <span className="text-slate-300">—</span>
     }
   }
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col flex-1 min-h-0">
+    <div className="flex flex-col flex-1 min-h-0 font-funnel bg-white">
       {/* Header */}
-      <div className="mb-5 stagger stagger-1">
-        <div className="flex items-center gap-3 mb-1">
-          <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
-            <ShieldAlert className="w-4 h-4 text-red-600" />
+      <div className="mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shadow-lg">
+             <ShieldAlert className="w-5 h-5 text-amber-400" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight font-display text-slate-900">Alert Center</h2>
-            <p className="text-xs text-slate-800 mt-0.5 font-mono font-medium">
-              {colFiltered.length} of {alerts.length} alerts · Triage, analyze, and dispatch
+            <h2 className="text-xl font-black text-[#0F172A] tracking-tight">Alert Center</h2>
+            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-0.5">
+               {colFiltered.length} of {alerts.length} active alerts · Triage & Dispatch
             </p>
           </div>
         </div>
       </div>
 
       {/* Priority Quick Stats */}
-      <div className="flex items-center gap-3 mb-4 stagger stagger-2">
+      <div className="flex items-center gap-3 mb-6">
         {Object.entries(PRI).map(([key, { label, dot }]) => (
           <button
             key={key}
             onClick={() => setPriFilter(priFilter === key ? 'all' : key)}
             className={clsx(
-              'glass-inner px-4 py-2.5 flex items-center gap-2.5 cursor-pointer transition-all duration-200',
-              priFilter === key ? 'ring-1 ring-blue-600/25 bg-blue-50' : 'hover:bg-slate-50'
+              'px-5 py-3 rounded-[1.25rem] flex items-center gap-3 cursor-pointer transition-all duration-300 border shadow-sm group',
+              priFilter === key 
+                ? 'bg-[#0F172A] border-[#0F172A] ring-4 ring-slate-100' 
+                : 'bg-white border-slate-100 hover:border-amber-400 hover:shadow-md'
             )}
           >
-            <div className={clsx('w-2 h-2 rounded-full flex-shrink-0', dot)} />
-            <span className="text-[9px] font-mono font-bold text-slate-700">{key}</span>
-            <span className="text-xs font-semibold text-slate-900">{label}</span>
-            <span className="text-sm font-bold text-slate-950 font-mono">{priCounts[key]}</span>
+            <div className={clsx('w-2.5 h-2.5 rounded-full flex-shrink-0 animate-pulse', dot)} />
+            <div className="flex flex-col items-start leading-none">
+              <span className={clsx(
+                "text-[9px] font-black uppercase tracking-[0.15em]",
+                priFilter === key ? 'text-amber-400' : 'text-slate-400 group-hover:text-amber-500'
+              )}>{label}</span>
+              <span className={clsx(
+                "text-lg font-black mt-1",
+                priFilter === key ? 'text-white' : 'text-slate-800'
+              )}>{priCounts[key]}</span>
+            </div>
           </button>
         ))}
         {priFilter !== 'all' && (
-          <button onClick={() => setPriFilter('all')} className="text-xs text-slate-500 hover:text-slate-700 transition-colors">
-            Clear
+          <button 
+            onClick={() => setPriFilter('all')} 
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-[10px] font-black text-rose-500 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all ml-1"
+          >
+            <X className="w-3.5 h-3.5" /> CLEAR
           </button>
         )}
       </div>
 
       {/* Send Communication Panel (Restricted to Senders) */}
       {userRole !== 'receiver' && (
-        <div className="panel-featured p-5 mb-4 stagger stagger-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
-                <Send className="w-3.5 h-3.5 text-blue-600" />
+        <div className="bg-[#0F172A] p-6 mb-6 rounded-[2rem] shadow-xl border border-white/5 relative overflow-hidden group">
+          {/* Subtle noise/texture background effect would go here */}
+          <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+             <Send className="w-24 h-24 text-white rotate-12" />
+          </div>
+          
+          <div className="relative z-10 flex items-center justify-between">
+            <div className="flex items-center gap-5">
+              <div className="w-12 h-12 rounded-2xl bg-amber-400 text-[#0F172A] flex items-center justify-center shadow-[0_0_20px_rgba(251,191,36,0.3)]">
+                <Send className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Send Communication</h3>
-                <p className="text-[10px] text-slate-600 font-mono">Dispatch alerts via Power Automate integration</p>
+                <h3 className="text-sm font-black text-white tracking-tight uppercase tracking-[0.05em]">Communication Dispatch</h3>
+                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Power Automate Cloud Integration Service</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-6">
+              <div className="flex items-center p-1.5 bg-white/5 rounded-xl border border-white/10">
                 <button
                   onClick={() => setSendMode('auto')}
                   className={clsx(
-                    'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all',
-                    sendMode === 'auto' ? 'bg-green-100 text-green-600 ring-1 ring-sage/20' : 'text-slate-500 hover:text-slate-700'
+                    'flex items-center gap-2 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all',
+                    sendMode === 'auto' ? 'bg-amber-400 text-[#0F172A]' : 'text-slate-400 hover:text-white'
                   )}
                 >
                   <Zap className="w-3 h-3" />
-                  Automatic
+                  Auto
                 </button>
                 <button
                   onClick={() => { setSendMode('manual'); setSelected(new Set()); }}
                   className={clsx(
-                    'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all',
-                    sendMode === 'manual' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-700'
+                    'flex items-center gap-2 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all',
+                    sendMode === 'manual' ? 'bg-amber-400 text-[#0F172A]' : 'text-slate-400 hover:text-white'
                   )}
                 >
                   <Radio className="w-3 h-3" />
                   Manual
                 </button>
               </div>
-              <button onClick={handleSend} className="btn-primary flex items-center gap-2 text-xs">
-                <Send className="w-3 h-3" />
-                {sendMode === 'auto' ? 'Dispatch All P1+P2' : `Send Selected (${selected.size})`}
+              <button 
+                onClick={handleSend} 
+                disabled={sendMode === 'manual' && !selected.size}
+                className="flex items-center gap-2 px-6 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest bg-white text-[#0F172A] hover:bg-amber-400 transition-all shadow-lg disabled:opacity-30 disabled:cursor-not-allowed"
+              >
+                <Send className="w-3.5 h-3.5" />
+                {sendMode === 'auto' ? 'Dispatch All P1+P2' : `Send (${selected.size}) Alerts`}
               </button>
             </div>
           </div>
           {sendMode === 'manual' && selected.size > 0 && (
-            <div className="mt-3 pt-3 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-600">
-              <Radio className="w-3 h-3 text-blue-600" />
-              {selected.size} alert{selected.size !== 1 ? 's' : ''} selected
-              <button onClick={() => setSelected(new Set())} className="ml-2 text-slate-500 hover:text-slate-600 underline transition-colors">
-                Clear
+            <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-3 text-[10px] text-amber-400 font-black uppercase tracking-widest">
+              <Radio className="w-3 h-3 animate-pulse" />
+              {selected.size} Active Selection{selected.size !== 1 ? 's' : ''} ready
+              <button onClick={() => setSelected(new Set())} className="ml-auto text-slate-400 hover:text-white underline transition-colors">
+                Discard Selection
               </button>
             </div>
           )}
@@ -715,159 +759,122 @@ export default function AlertTable({ data, userRole }) {
       )}
 
       {/* Filter Bar */}
-      <div className="flex items-center gap-2.5 mb-3 flex-wrap stagger stagger-4">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
+      <div className="flex items-center gap-3 mb-6 p-2 bg-slate-50/50 rounded-2xl border border-slate-100">
+        <div className="relative flex-1 max-w-sm group">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-amber-500 transition-colors" />
           <input
             type="text"
-            placeholder="Search ID, SKU, site, alert..."
+            placeholder="Search Alert ID, SKU, Site..."
             value={search}
             onChange={e => { setSearch(e.target.value); setPage(1) }}
-            className="input-dark pl-9 w-52"
+            className="w-full pl-12 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-[11px] font-bold text-slate-700 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-50 transition-all placeholder:text-slate-400"
           />
         </div>
-        <select value={priFilter} onChange={e => { setPriFilter(e.target.value); setPage(1) }} className="select-dark">
-          <option value="all">All Priorities</option>
-          {Object.entries(PRI).map(([k, v]) => <option key={k} value={k}>{k} - {v.label}</option>)}
-        </select>
-        <select value={alertTypeFilter} onChange={e => { setAlertTypeFilter(e.target.value); setPage(1) }} className="select-dark">
-          <option value="all">All Types</option>
-          {alertTypes.map(t => <option key={t} value={t}>{t}</option>)}
-        </select>
-        <select value={siteTypeFilter} onChange={e => { setSiteTypeFilter(e.target.value); setSiteFilter('all'); setPage(1) }} className="select-dark">
-          <option value="all">All Site Types</option>
-          <option value="Factory">Factory</option>
-          <option value="DC">DC</option>
-        </select>
-        <select value={siteFilter} onChange={e => { setSiteFilter(e.target.value); setPage(1) }} className="select-dark">
-          <option value="all">All Sites ({availableSites.length})</option>
-          {availableSites.map(s => <option key={s} value={s}>{s}</option>)}
-        </select>
-        <select value={skuFilter} onChange={e => { setSkuFilter(e.target.value); setPage(1) }} className="select-dark">
-          <option value="all">All SKUs</option>
-          {skus.map(s => <option key={s} value={s}>{s}</option>)}
-        </select>
-        <select value={weekFilter} onChange={e => { setWeekFilter(e.target.value); setPage(1) }} className="select-dark">
-          <option value="all">All Weeks</option>
-          {weeks.map(w => <option key={w} value={String(w)}>Week {w}</option>)}
-        </select>
         
-        {selected.size > 0 && (
-          <button
-            onClick={() => setSelected(new Set())}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white bg-red-500 hover:bg-red-600 shadow-md shadow-red-500/20 transition-all scale-in-center animate-fade-in ml-auto"
-          >
-            <X className="w-3.5 h-3.5" />
-            <span>Clear Selection ({selected.size})</span>
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+           {[
+             { value: priFilter,       setter: setPriFilter,       options: [{v: 'all', l: 'All Priorities'}, ...Object.entries(PRI).map(([k, v]) => ({v: k, l: k}))] },
+             { value: alertTypeFilter, setter: setAlertTypeFilter, options: [{v: 'all', l: 'All Types'}, ...alertTypes.map(t => ({v: t, l: t}))] },
+             { value: siteTypeFilter,  setter: (v) => { setSiteTypeFilter(v); setSiteFilter('all'); }, options: [{v: 'all', l: 'All Types'}, {v: 'Factory', l: 'Factory'}, {v: 'DC', l: 'DC'}] },
+             { value: siteFilter,      setter: setSiteFilter,      options: [{v: 'all', l: `All Sites (${availableSites.length})`}, ...availableSites.map(s => ({v: s, l: s}))] },
+             { value: skuFilter,       setter: setSkuFilter,       options: [{v: 'all', l: 'All SKUs'}, ...skus.map(s => ({v: s, l: s}))] },
+             { value: weekFilter,      setter: setWeekFilter,      options: [{v: 'all', l: 'All Weeks'}, ...weeks.map(w => ({v: String(w), l: `Week ${w}`}))] }
+           ].map((f, idx) => (
+             <div className="relative" key={idx}>
+               <select 
+                 value={f.value} 
+                 onChange={e => { f.setter(e.target.value); setPage(1); }}
+                 className="pl-4 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-[11px] font-black text-slate-700 focus:outline-none focus:border-amber-400 transition-all appearance-none cursor-pointer min-w-[130px]"
+               >
+                 {f.options.map(opt => <option key={opt.v} value={opt.v}>{opt.l}</option>)}
+               </select>
+               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+             </div>
+           ))}
+        </div>
 
         {(activeTopFilterCount > 0 || activeColFilterCount > 0) && (
           <button
-            onClick={() => { resetTopFilters(); clearAllColFilters() }}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-500 bg-red-50 border border-red-200 hover:bg-red-100/50 transition-colors ${selected.size === 0 ? 'ml-1' : 'ml-2'}`}
+            onClick={() => { resetTopFilters(); clearAllColFilters(); setPage(1); }}
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[10px] font-black text-rose-500 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all ml-1"
           >
-            Clear Filters
+            <X className="w-3.5 h-3.5" /> RESET
           </button>
         )}
       </div>
 
       {/* Pagination + Controls Bar */}
-      <div className="flex items-center justify-between mb-2 text-[11px] font-mono text-slate-500">
-        {/* Left: row count + page size */}
-        <div className="flex items-center gap-3">
-          <span className="text-slate-800 font-medium">
-            {totalRows === 0 ? 'No rows' : `${((safePage - 1) * pageSize) + 1}–${Math.min(safePage * pageSize, totalRows)} of ${totalRows.toLocaleString()} rows`}
-          </span>
-          <div className="flex items-center gap-1">
-            <span className="text-slate-600 font-medium text-[10px]">Show</span>
-            {PAGE_SIZES.map(s => (
+      <div className="flex items-center justify-between mb-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
+        <span>
+          {totalRows === 0
+            ? 'No alerts matching criteria'
+            : `${((safePage - 1) * pageSize) + 1}-${Math.min(safePage * pageSize, totalRows)} of ${totalRows.toLocaleString()} Active Alerts`}
+        </span>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <span>Show</span>
+            {PAGE_SIZES.map(size => (
               <button
-                key={s}
-                onClick={() => { setPageSize(s); setPage(1) }}
+                key={size}
+                onClick={() => { setPageSize(size); setPage(1) }}
                 className={clsx(
-                  'px-2 py-0.5 rounded text-[10px] border transition-all cursor-pointer',
-                  s === pageSize ? 'border-blue-300 bg-blue-50 text-blue-600 font-bold' : 'border-slate-200 text-slate-500 hover:text-slate-600'
+                  'px-3 py-1 rounded-lg border transition-all cursor-pointer',
+                  size === pageSize ? 'bg-[#0F172A] border-[#0F172A] text-white' : 'bg-white border-slate-200 text-slate-500 hover:border-amber-400'
                 )}
-              >{s}</button>
+              >
+                {size}
+              </button>
             ))}
           </div>
-          {activeColFilterCount > 0 && (
+          <div className="flex items-center gap-2 border-l border-slate-100 pl-4 ml-2">
             <button
-              onClick={clearAllColFilters}
-              className="px-2.5 py-0.5 rounded text-[10px] border border-orange-500/20 bg-orange-500/8 text-orange-500 font-bold cursor-pointer hover:bg-orange-500/12 transition-colors"
+              onClick={() => setPage(p => Math.max(1, p - 1))}
+              disabled={safePage === 1}
+              className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:border-amber-400 disabled:opacity-30 disabled:hover:border-slate-200 transition-all cursor-pointer"
             >
-              Clear {activeColFilterCount} column filter{activeColFilterCount > 1 ? 's' : ''}
+              <ChevronLeft className="w-4 h-4" />
             </button>
-          )}
-        </div>
-        {/* Right: nav + jump + column toggle */}
-        <div className="flex items-center gap-1.5">
-          {[['«', 1], ['‹', safePage - 1]].map(([lbl, target], i) => {
-            const disabled = target < 1 || target === safePage
-            return (
-              <button key={i} onClick={() => setPage(target)} disabled={disabled}
-                className={clsx('w-7 h-7 flex items-center justify-center rounded-lg border text-[12px] transition-colors',
-                  disabled ? 'border-slate-200 text-slate-400 cursor-default' : 'border-slate-300 text-slate-600 hover:border-slate-300 cursor-pointer')}>
-                {lbl}
-              </button>
-            )
-          })}
-          <span className="px-2 text-slate-500">{safePage}/{totalPages}</span>
-          {[['›', safePage + 1], ['»', totalPages]].map(([lbl, target], i) => {
-            const disabled = target > totalPages || target === safePage
-            return (
-              <button key={i} onClick={() => setPage(target)} disabled={disabled}
-                className={clsx('w-7 h-7 flex items-center justify-center rounded-lg border text-[12px] transition-colors',
-                  disabled ? 'border-slate-200 text-slate-400 cursor-default' : 'border-slate-300 text-slate-600 hover:border-slate-300 cursor-pointer')}>
-                {lbl}
-              </button>
-            )
-          })}
-          <input
-            placeholder="#"
-            className="w-10 text-center px-1 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[10px] font-mono text-slate-600 focus:border-blue-300 focus:outline-none"
-            onKeyDown={e => {
-              if (e.key === 'Enter') {
-                const p = parseInt(e.target.value)
-                if (p >= 1 && p <= totalPages) setPage(p)
-                e.target.value = ''
-              }
-            }}
-          />
-          {/* Column visibility */}
-          <div className="relative ml-1">
+            <span className="text-slate-900 mx-1">{safePage} <span className="text-slate-300">/</span> {totalPages}</span>
             <button
-              onClick={() => setShowColToggle(v => !v)}
-              title="Show/hide columns"
-              className={clsx(
-                'w-7 h-7 flex items-center justify-center rounded-lg border transition-all cursor-pointer',
-                visibleCols.size < ALL_COLS.length
-                  ? 'border-blue-300 bg-blue-50 text-blue-600'
-                  : 'border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-600'
+              onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+              disabled={safePage === totalPages}
+              className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:border-amber-400 disabled:opacity-30 disabled:hover:border-slate-200 transition-all cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            
+            {/* Column visibility toggle */}
+            <div className="relative ml-2">
+              <button
+                onClick={() => setShowColToggle(v => !v)}
+                className={clsx(
+                  'p-1.5 rounded-lg border transition-all cursor-pointer',
+                  showColToggle ? 'bg-amber-400 border-amber-500 text-white' : 'border-slate-200 text-slate-500 hover:border-amber-400'
+                )}
+                title="Table Columns"
+              >
+                <Columns className="w-4 h-4" />
+              </button>
+              {showColToggle && (
+                <ColumnToggleDropdown
+                  visibleCols={visibleCols}
+                  setVisibleCols={setVisibleCols}
+                  onClose={() => setShowColToggle(false)}
+                />
               )}
-            >
-              <Columns className="w-3.5 h-3.5" />
-            </button>
-            {showColToggle && (
-              <ColumnToggleDropdown
-                visibleCols={visibleCols}
-                setVisibleCols={setVisibleCols}
-                onClose={() => setShowColToggle(false)}
-              />
-            )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Table */}
-      <div className="glass overflow-hidden flex-1 min-h-0 flex flex-col">
-        <div className="flex-1 min-h-0 overflow-auto">
-          <table className="w-full text-[12px]">
-            <thead className="sticky top-0 z-20" style={{ background: '#f1f5f9' }}>
-              <tr className="border-b border-slate-200">
+      {/* Table Container */}
+      <div className="flex-1 min-h-0 overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-sm flex flex-col mt-2">
+        <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
+          <table className="w-full text-[11px] border-collapse">
+            <thead className="sticky top-0 z-20">
+              <tr className="bg-[#0F172A] border-b border-white/10">
                 {sendMode === 'manual' && (
-                  <th className="w-20 px-3 py-3 border-b border-slate-200">
+                  <th className="px-5 py-4 border-b border-white/10 text-left">
                     <div className="flex items-center gap-2">
                       <input
                         type="checkbox"
@@ -876,18 +883,9 @@ export default function AlertTable({ data, userRole }) {
                           if (selected.size === paged.length) setSelected(new Set())
                           else setSelected(new Set(paged.map(a => a.Alert_ID)))
                         }}
-                        className="w-3.5 h-3.5 rounded border-slate-300 bg-white cursor-pointer"
-                        style={{ accentColor: '#c8a669' }}
+                        className="w-4 h-4 rounded border-white/20 bg-white/5 cursor-pointer ring-offset-[#0F172A] focus:ring-amber-400"
+                        style={{ accentColor: '#FFB800' }}
                       />
-                      {selected.size > 0 && (
-                        <button
-                          onClick={() => setSelected(new Set())}
-                          className="text-[9px] font-mono font-bold text-red-500 hover:text-red-600 transition-colors cursor-pointer whitespace-nowrap"
-                          title="Clear all selections"
-                        >
-                          Clear
-                        </button>
-                      )}
                     </div>
                   </th>
                 )}
@@ -896,35 +894,44 @@ export default function AlertTable({ data, userRole }) {
                   const hasFilter  = !!colFilters[col.key]
                   return (
                     <th key={col.key} className={clsx(
-                      'px-3 py-3 text-left select-none border-b border-slate-200 transition-all',
+                      'px-5 py-4 text-left select-none border-b border-white/10 transition-all',
                       col.narrow && 'w-16 whitespace-nowrap',
                       col.wide && 'min-w-[150px] whitespace-nowrap',
                       col.ultraWide && 'min-w-[400px] max-w-[500px] whitespace-normal'
                     )}>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <span
                           onClick={() => handleSort(col.key)}
                           className={clsx(
-                            'text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors',
-                            isSorted ? 'text-blue-600' : 'text-slate-700 hover:text-slate-900 font-extrabold'
+                            'text-[9px] font-black uppercase tracking-[0.15em] cursor-pointer transition-colors',
+                            isSorted ? 'text-amber-400' : 'text-slate-400 hover:text-white'
                           )}
                         >
                           {col.label}
-                          {isSorted && <span className="ml-1 text-[9px]">{sortDir === 'desc' ? '↓' : '↑'}</span>}
                         </span>
+                        {isSorted && (
+                          <div className={clsx(
+                            "w-4 h-4 rounded-full flex items-center justify-center transition-all",
+                            sortDir === 'desc' ? 'rotate-0' : 'rotate-180'
+                          )}>
+                             <ChevronDown className="w-3 h-3 text-amber-400" />
+                          </div>
+                        )}
                         {col.filterable && (
-                          <span
+                          <div
                             onClick={(e) => handleColFilterClick(col.key, e)}
                             className={clsx(
-                              'cursor-pointer text-[11px] px-0.5 py-px rounded transition-colors leading-none',
-                              hasFilter ? 'text-blue-600' : 'text-slate-400 hover:text-slate-600',
-                              openColFilter === col.key && 'bg-slate-100'
+                              'cursor-pointer w-6 h-6 flex items-center justify-center rounded-lg transition-all',
+                              hasFilter ? 'bg-amber-400 text-[#0F172A]' : 'text-slate-500 hover:bg-white/10 hover:text-amber-400',
+                              openColFilter === col.key && 'bg-white/10'
                             )}
-                            title="Filter column"
-                          >▼</span>
+                            title="Filter values"
+                          >
+                            <Filter className="w-3 h-3" />
+                          </div>
                         )}
                       </div>
-                      {hasFilter && <div className="h-px bg-gold/35 mt-1 rounded-full" />}
+                      {hasFilter && <div className="h-px bg-amber-400/50 mt-2 rounded-full mx-1" />}
                     </th>
                   )
                 })}

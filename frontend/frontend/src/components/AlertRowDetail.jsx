@@ -5,17 +5,17 @@ import { useState, useEffect } from 'react'
 // ── Static fallback (used when AI agent is unreachable) ───────────────────────
 
 const URGENCY = {
-  critical: { bg: 'bg-red-50',         border: 'border-red-200',          text: 'text-red-500'        },
-  high:     { bg: 'bg-orange-500/8',     border: 'border-orange-500/15',      text: 'text-orange-500'   },
-  medium:   { bg: 'bg-white/40',     border: 'border-slate-200',        text: 'text-slate-600'    },
-  low:      { bg: 'bg-sage/8',          border: 'border-green-100',            text: 'text-green-600'        },
+  critical: { bg: 'bg-rose-50',        border: 'border-rose-100',         text: 'text-rose-500'       },
+  high:     { bg: 'bg-amber-500/8',     border: 'border-amber-500/15',     text: 'text-amber-500'      },
+  medium:   { bg: 'bg-white/40',        border: 'border-slate-100',        text: 'text-slate-600'      },
+  low:      { bg: 'bg-emerald-50',      border: 'border-emerald-100',      text: 'text-emerald-600'    },
 }
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 function Section({ title, children }) {
   return (
-    <div className="mb-4 rounded-xl p-3.5 border border-slate-200 bg-white shadow-sm">
-      <div className="text-[9px] font-mono font-bold uppercase tracking-[0.18em] text-slate-500 mb-3 pb-2.5 border-b border-slate-100">
+    <div className="mb-6 rounded-[1.5rem] p-5 border border-slate-100 bg-white shadow-sm font-funnel">
+      <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-4 pb-3 border-b border-white/5">
         {title}
       </div>
       {children}
@@ -26,15 +26,15 @@ function Section({ title, children }) {
 function FlowBox({ label, value, accent, sub }) {
   return (
     <div className="text-center flex-1">
-      <div className="text-[8px] font-mono uppercase tracking-[0.12em] text-slate-600 mb-1">{label}</div>
+      <div className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-2 leading-none">{label}</div>
       <div
-        className="rounded-lg p-2"
-        style={{ background: accent ? `${accent}12` : '#F8FAFC', border: `1px solid ${accent || 'rgba(0, 0, 0, 0.08)'}` }}
+        className="rounded-xl p-3"
+        style={{ background: accent ? `${accent}08` : '#F8FAFC', border: `1px solid ${accent || 'rgba(0,0,0,0.06)'}` }}
       >
-        <div className="font-mono text-[15px] font-bold leading-none" style={{ color: accent || '#1E293B' }}>
+        <div className="font-black text-[16px] leading-tight" style={{ color: accent || '#0F172A' }}>
           {Number(value || 0).toLocaleString()}
         </div>
-        {sub && <div className="text-[8px] text-slate-600 mt-1">{sub}</div>}
+        {sub && <div className="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-tight">{sub}</div>}
       </div>
     </div>
   )
@@ -50,26 +50,26 @@ function FlowOp({ symbol, color }) {
 
 function ProgressBar({ label, value, colorFn, dimmed, note }) {
   const pct = Math.min(100, Math.max(0, value || 0))
-  const color = dimmed ? '#3f3f46' : colorFn(pct)
+  const color = dimmed ? '#94A3B8' : colorFn(pct)
   return (
-    <div className="mb-3">
-      <div className="flex justify-between mb-1.5">
-        <span className="text-[9px] font-mono uppercase tracking-[0.1em] text-slate-600">{label}</span>
-        <span className="text-[11px] font-mono font-bold" style={{ color }}>{value}%</span>
+    <div className="mb-5 last:mb-0">
+      <div className="flex justify-between mb-2">
+        <span className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-500">{label}</span>
+        <span className="text-[12px] font-black" style={{ color }}>{value}%</span>
       </div>
-      <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+      <div className="h-2 bg-slate-100 rounded-full overflow-hidden shadow-inner">
         <div
-          className="h-full rounded-full transition-all duration-700"
+          className="h-full rounded-full transition-all duration-1000"
           style={{ width: `${pct}%`, background: color }}
         />
       </div>
-      {note && <p className="text-[9px] font-mono text-slate-500 mt-1 italic">{note}</p>}
+      {note && <p className="text-[9px] font-bold text-slate-400 mt-2 italic px-1">{note}</p>}
     </div>
   )
 }
 
-const PRI_COLOR = { P1: '#EF4444', P2: '#F97316', P3: '#3B82F6' }
-const PRI_BG    = { P1: '#FEE2E2', P2: '#FFEDD5', P3: '#EFF6FF' }
+const PRI_COLOR = { P1: '#F43F5E', P2: '#F59E0B', P3: '#38BDF8' }
+const PRI_BG    = { P1: '#FFF1F2', P2: '#FFFBEB', P3: '#F0F9FF' }
 
 // ── Main Component ────────────────────────────────────────────────────────────
 export default function AlertRowDetail({ row, onClose }) {
@@ -84,8 +84,8 @@ export default function AlertRowDetail({ row, onClose }) {
   const maxStock = row['Target Max Stock (in Units)']    || 0
   const lt       = row['Lead Time']
 
-  const closingColor  = closing < 0 ? '#e07461' : closing < ss ? '#F97316' : closing > maxStock ? '#F97316' : '#7a9e7e'
-  const closingStatus = closing < ss ? '↓ below SS' : closing > maxStock ? '↑ above Max' : '✓ healthy'
+  const closingColor  = closing < 0 ? '#F43F5E' : closing < ss ? '#F59E0B' : closing > maxStock ? '#F59E0B' : '#10B981'
+  const closingStatus = closing < ss ? 'BELOW SAFETY' : closing > maxStock ? 'ABOVE MAX' : 'HEALTHY'
 
 
   return (
@@ -99,40 +99,40 @@ export default function AlertRowDetail({ row, onClose }) {
         style={{ background: '#FFFFFF', borderLeft: '1px solid rgba(255, 255, 255, 0.08)' }}
       >
         {/* Header */}
-        <div className="px-5 py-4 flex items-start justify-between" style={{ background: '#FFFFFF', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+        <div className="px-6 py-5 flex items-start justify-between bg-white border-b border-slate-100 font-funnel">
           <div>
-            <div className="font-mono text-[15px] font-bold text-slate-800 tracking-tight">{row.SKU}</div>
-            <div className="text-[10px] text-slate-600 font-mono mt-0.5">
-              {row.Site} ({row['Site Type'] || 'DC'}) · W{row.Week_Index} · {row['Business Unit'] || ''}
+            <div className="font-black text-[18px] text-[#0F172A] tracking-tight">{row.SKU}</div>
+            <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">
+              {row.Site} · {row['Site Type'] || 'DC'} · W{row.Week_Index}
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/[0.06] text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors text-sm"
+            className="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-50 text-slate-400 hover:text-[#0F172A] hover:bg-amber-400 transition-all text-sm shadow-sm"
           >
             ✕
           </button>
         </div>
 
         {/* Priority + Alert badges */}
-        <div className="px-5 py-3 flex items-center gap-2 flex-wrap" style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.06)' }}>
-          <button onClick={onClose} className="px-4 py-1 text-[10px] font-mono font-bold bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors cursor-pointer shadow-sm">
-            OK
+        <div className="px-6 py-4 flex items-center gap-3 flex-wrap border-b border-slate-50 bg-slate-50/30">
+          <button onClick={onClose} className="px-6 py-2 text-[10px] font-black uppercase tracking-widest bg-[#0F172A] text-white rounded-xl hover:bg-amber-400 hover:text-[#0F172A] transition-all cursor-pointer shadow-lg">
+            Done
           </button>
           <span
-            className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg"
-            style={{ background: PRI_BG[p], color: PRI_COLOR[p], border: `1px solid ${PRI_COLOR[p]}30` }}
+            className="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border shadow-sm"
+            style={{ background: PRI_BG[p], color: PRI_COLOR[p], borderColor: `${PRI_COLOR[p]}30` }}
           >
             {p}
           </span>
           <span
-            className="text-[10px] font-semibold px-2.5 py-1 rounded-lg"
-            style={{ background: PRI_BG[p], color: PRI_COLOR[p], border: `1px solid ${PRI_COLOR[p]}20` }}
+            className="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border shadow-sm"
+            style={{ background: PRI_BG[p], color: PRI_COLOR[p], borderColor: `${PRI_COLOR[p]}20` }}
           >
             {row.Alert}
           </span>
           {row.Alert_ID && (
-            <span className="font-mono text-[9px] text-slate-600 bg-white/[0.06] border border-slate-200 px-2 py-1 rounded">
+            <span className="text-[9px] font-bold text-slate-400 bg-white border border-slate-100 px-3 py-1.5 rounded-lg shadow-sm">
               {row.Alert_ID}
             </span>
           )}
@@ -142,35 +142,35 @@ export default function AlertRowDetail({ row, onClose }) {
         <div className="flex-1 overflow-y-auto p-4">
 
           {/* Inventory Flow */}
-          <Section title={`Inventory Flow — Week ${row.Week_Index}`}>
-            <div className="flex items-start gap-1.5 mb-3">
+          <Section title={`Inventory Lifecycle — Week ${row.Week_Index}`}>
+            <div className="flex items-start gap-2 mb-4">
               <FlowBox label="Opening"  value={opening} />
-              <FlowOp  symbol="+"  color="#7a9e7e" />
-              <FlowBox label="Supply"   value={supply}  accent={supply > 0 ? '#7a9e7e' : null} />
-              <FlowOp  symbol="−"  color="#e07461" />
-              <FlowBox label="Demand"   value={demand}  accent="#c07a6b" />
-              <FlowOp  symbol="="  color="#71717a" />
+              <FlowOp  symbol="+"  color="#10B981" />
+              <FlowBox label="Supply"   value={supply}  accent={supply > 0 ? '#10B981' : null} />
+              <FlowOp  symbol="−"  color="#F43F5E" />
+              <FlowBox label="Demand"   value={demand}  accent="#F43F5E" />
+              <FlowOp  symbol="="  color="#94A3B8" />
               <FlowBox label="Closing"  value={closing} accent={closingColor} sub={closingStatus} />
             </div>
-            <div className="flex gap-4 text-[9px] font-mono text-slate-500">
-              <span>SS: <strong className="text-slate-700">{ss.toLocaleString()}</strong></span>
-              <span>Max: <strong className="text-slate-700">{maxStock.toLocaleString()}</strong></span>
-              {lt != null && <span>LT: <strong className="text-slate-700">{lt} wks</strong></span>}
+            <div className="flex gap-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">
+              <span>Safety: <strong className="text-[#0F172A]">{ss.toLocaleString()}</strong></span>
+              <span>Capacity: <strong className="text-[#0F172A]">{maxStock.toLocaleString()}</strong></span>
+              {lt != null && <span>LeadTime: <strong className="text-[#0F172A]">{lt}w</strong></span>}
             </div>
           </Section>
 
           {/* Health Scores */}
-          <Section title="Health Scores">
+          <Section title="Intelligence Health Metrics">
             <ProgressBar
-              label="MSTN — Shortage Score (target: 100%)"
+              label="MSTN — Shortage Index (Target 100%)"
               value={row['MSTN%']}
-              colorFn={p => p < 50 ? '#e07461' : p < 90 ? '#F97316' : '#7a9e7e'}
+              colorFn={p => p < 50 ? '#F43F5E' : p < 90 ? '#F59E0B' : '#10B981'}
               dimmed={closing > maxStock}
             />
             <ProgressBar
-              label="ESTN — Excess Score (target: 0%)"
+              label="ESTN — Overflow Index (Target 0%)"
               value={row['ESTN%']}
-              colorFn={p => p > 20 ? '#e07461' : p > 0 ? '#F97316' : '#52525b'}
+              colorFn={p => p > 20 ? '#F43F5E' : p > 0 ? '#F59E0B' : '#64748B'}
               dimmed={closing < ss}
             />
           </Section>
@@ -178,10 +178,10 @@ export default function AlertRowDetail({ row, onClose }) {
           {/* Shortage / Excess callouts */}
           <div className="grid grid-cols-2 gap-3 mb-4">
             {[
-              { label: 'Shortage', value: row.Shortage || 0, unit: 'units', active: (row.Shortage || 0) > 0, color: '#e07461', bg: 'rgba(224,116,97,0.08)', border: 'rgba(224,116,97,0.18)' },
-              { label: 'Excess',   value: row.Excess   || 0, unit: 'units', active: (row.Excess   || 0) > 0, color: '#F97316', bg: 'rgba(212,160,74,0.08)',  border: 'rgba(212,160,74,0.18)'  },
-              { label: 'OOS Value', value: Number(row['Out of stock Value($)'] || 0), unit: '$', active: Number(row['Out of stock Value($)'] || 0) > 0, color: '#e07461', bg: 'rgba(224,116,97,0.08)', border: 'rgba(224,116,97,0.18)' },
-              { label: 'Excess Val', value: Number(row['Excess and over($)']   || 0), unit: '$', active: Number(row['Excess and over($)']   || 0) > 0, color: '#F97316', bg: 'rgba(212,160,74,0.08)',  border: 'rgba(212,160,74,0.18)'  },
+              { label: 'Shortage', value: row.Shortage || 0, unit: 'units', active: (row.Shortage || 0) > 0, color: '#F43F5E', bg: 'rgba(244,63,94,0.05)', border: 'rgba(244,63,94,0.15)' },
+              { label: 'Excess',   value: row.Excess   || 0, unit: 'units', active: (row.Excess   || 0) > 0, color: '#F59E0B', bg: 'rgba(245,158,11,0.05)',  border: 'rgba(245,158,11,0.15)'  },
+              { label: 'OOS Value', value: Number(row['Out of stock Value($)'] || 0), unit: '$', active: Number(row['Out of stock Value($)'] || 0) > 0, color: '#F43F5E', bg: 'rgba(244,63,94,0.05)', border: 'rgba(244,63,94,0.15)' },
+              { label: 'Excess Val', value: Number(row['Excess and over($)']   || 0), unit: '$', active: Number(row['Excess and over($)']   || 0) > 0, color: '#F59E0B', bg: 'rgba(245,158,11,0.05)',  border: 'rgba(245,158,11,0.15)'  },
             ].map(({ label, value, unit, active, color, bg, border }) => (
               <div
                 key={label}
@@ -199,10 +199,9 @@ export default function AlertRowDetail({ row, onClose }) {
 
           {/* Agentic RCA */}
           {row.Agentic_RCA && (
-            <Section title="Root Cause Analysis/AI Insights">
+            <Section title="Agentic Intelligence Insights">
               <div
-                className="rounded-lg p-3.5 text-[12px] leading-relaxed text-slate-800 relative overflow-hidden"
-                style={{ background: 'rgba(59,130,246,0.04)', borderLeft: '3px solid rgba(59,130,246,0.5)' }}
+                className="rounded-2xl p-5 text-[12px] leading-relaxed text-[#0F172A] relative overflow-hidden bg-amber-50/50 border-l-4 border-amber-400 font-medium"
               >
                 {row.Agentic_RCA}
               </div>
