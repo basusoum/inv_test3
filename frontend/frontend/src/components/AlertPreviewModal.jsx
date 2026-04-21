@@ -1,4 +1,4 @@
-import { Eye, X } from 'lucide-react'
+import { Eye, X, Send } from 'lucide-react'
 import clsx from 'clsx'
 
 const PRI_BADGE = {
