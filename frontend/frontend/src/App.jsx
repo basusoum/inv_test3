@@ -159,6 +159,7 @@ export default function App() {
                     validationState={validationState} 
                     setValidationState={setValidationState} 
                     onValidationSuccess={triggerDataRefresh}
+                    onProceed={() => setActiveTab('allocation')}
                   />
                 )}
               </motion.div>
