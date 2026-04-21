@@ -125,6 +125,7 @@ export default function DataValidationTab({ validationState, setValidationState,
   const [selectedKPI, setSelectedKPI] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState('');
+  const [showDbConfig, setShowDbConfig] = useState(false);
   const rowsPerPage = 10;
 
   // Helper to toggle variability metric expansion
@@ -288,146 +289,185 @@ export default function DataValidationTab({ validationState, setValidationState,
   };
 
   return (
-    <div className="flex flex-col pr-2 custom-scrollbar overflow-y-auto h-full">
+    <div className="flex flex-col space-y-3 animate-fade-in max-w-[1400px] mx-auto p-2">
       {/* Header Section */}
-      <div className="mb-8">
-        <h2 className="text-3xl font-bold text-[#0F172A] leading-normal pb-6 -mt-2 mb-2 overflow-visible">Data Source Configuration</h2>
-        <p className="text-base text-slate-600">Connect a database or upload a file to run integrity checks and generate KPIs.</p>
+      <div className="mb-0">
+        <h2 className="text-xl font-bold text-[#0F172A] mb-0">Data Source Configuration</h2>
+        <p className="text-[11px] text-slate-500">Connect your database or upload an Excel file to begin analysis</p>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-        {/* Configuration Panel (Left - 1/3) */}
-        <div className="xl:col-span-4 glass p-8 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col items-center">
-          {/* Tabs Toggle */}
-          <div className="flex bg-slate-100/80 p-1.5 rounded-2xl w-full mb-8">
-            <button
-              onClick={() => { setDataSource('file'); setError(null); setConnectionStatus(null); }}
-              className={`flex-1 flex items-center justify-center gap-2.5 py-3 text-sm font-semibold rounded-xl transition-all ${dataSource === 'file' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-                }`}
-            >
-              <UploadCloud className="w-4.5 h-4.5" /> File Upload
-            </button>
-            <button
-              onClick={() => { setDataSource('db'); setError(null); }}
-              className={`flex-1 flex items-center justify-center gap-2.5 py-3 text-sm font-semibold rounded-xl transition-all ${dataSource === 'db' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
-                }`}
-            >
-              <Database className="w-4.5 h-4.5" /> Database
-            </button>
-          </div>
+      <div className="flex flex-col gap-4">
+        {/* Results Panel (Right - 2/3) - Only show if we have results */}
+        {result && (
+          <div className="w-full xl:col-span-12 space-y-4 flex flex-col order-2">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 flex-1">
+              {/* KPI Cards (2-Row Layout) */}
+              {result.kpis && (
+                <div className="space-y-4">
+                  {/* Row 1: Scope & Scale (4 Cards) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {["Total Records", "SKUs", "Sites", "Planning Horizon"].map((key) => {
+                      const value = result.kpis[key];
+                      if (!value) return null;
+                      return <KPICard key={key} name={key} value={value} />;
+                    })}
+                  </div>
 
-          {/* File Upload Section */}
-          {dataSource === 'file' && (
-            <div className="w-full">
-              <div className="relative border-2 border-dotted border-slate-200 rounded-3xl p-12 hover:bg-slate-50/50 transition-colors text-center group mb-8 flex flex-col items-center justify-center min-h-[220px]">
-                <input
-                  type="file"
-                  accept=".csv, .xlsx, .xls"
-                  onChange={handleFileChange}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                />
-
-                {file ? (
-                  <div className="flex flex-col items-center animate-fade-in">
-                    <FileSpreadsheet className="w-12 h-12 text-blue-500 mb-4" />
-                    <p className="text-sm text-[#0F172A] font-bold mb-1 max-w-[200px] truncate">{file.name}</p>
-                    <p className="text-xs text-slate-400 font-mono">{(file.size / 1024 / 1024).toFixed(4)} MB</p>
+                  {/* Row 2: Audit & Quality Metrics (3 Cards) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {["Data Completeness", "Data Consistency", "Duplicates Found"].map((key) => {
+                      const value = result.kpis[key];
+                      if (!value) return null;
+                      return (
+                        <KPICard
+                          key={key}
+                          name={key}
+                          value={value}
+                          onClick={(key === "Data Completeness" || key === "Data Consistency") ? () => setSelectedKPI(selectedKPI === key ? null : key) : null}
+                          isSelected={selectedKPI === key}
+                        />
+                      );
+                    })}
                   </div>
-                ) : (
-                  <div className="flex flex-col items-center">
-                    <UploadCloud className="w-12 h-12 text-slate-300 mb-4 group-hover:text-blue-400 transition-colors" />
-                    <p className="text-sm text-[#0F172A] font-bold mb-1">Choose CSV or Excel file</p>
-                    <p className="text-xs text-slate-400">Drag and drop or click to browse</p>
-                  </div>
-                )}
-              </div>
-              <button
-                onClick={handleValidation}
-                disabled={loading}
-                className="w-full btn-primary py-4 px-6 text-base font-bold flex justify-center items-center gap-3"
-              >
-                {loading ? "Processing..." : "Run Validation & KPIs"}
-              </button>
-            </div>
-          )}
-
-          {/* Database Section */}
-          {dataSource === 'db' && (
-            <div className="w-full space-y-5 animate-fade-in">
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Database Type</label>
-                  <select name="db_type" value={dbConfig.db_type} onChange={handleDbChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-[#0F172A] focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer">
-                    <option value="oracle">Oracle Database</option>
-                    <option value="sqlserver">SQL Server</option>
-                  </select>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Host</label>
-                    <input type="text" name="host" value={dbConfig.host} onChange={handleDbChange} placeholder="localhost" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Port</label>
-                    <input type="text" name="port" value={dbConfig.port} onChange={handleDbChange} placeholder={dbConfig.db_type === 'oracle' ? '1521' : '1433'} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Database / SID</label>
-                  <input type="text" name="database" value={dbConfig.database} onChange={handleDbChange} placeholder="DB_NAME" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Username</label>
-                    <input type="text" name="username" value={dbConfig.username} onChange={handleDbChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Password</label>
-                    <input type="password" name="password" value={dbConfig.password} onChange={handleDbChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">SQL Query</label>
-                  <textarea name="query" value={dbConfig.query} onChange={handleDbChange} rows="3" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm resize-none"></textarea>
-                </div>
-              </div>
-
-              {connectionStatus && (
-                <div className={`p-4 rounded-xl text-xs font-bold flex items-center gap-3 border ${connectionStatus === 'success' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-red-50 text-red-700 border-red-100'
-                  }`}>
-                  {connectionStatus === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
-                  {connectionMsg}
                 </div>
               )}
+            </motion.div>
+          </div>
+        )}
 
-              <div className="flex flex-col gap-3">
-                <button
-                  onClick={handleTestConnection}
-                  disabled={testLoading}
-                  className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-6 rounded-xl transition-all flex justify-center items-center gap-2.5"
-                >
-                  <Activity className="w-4 h-4" /> {testLoading ? "Testing..." : "Test Connection"}
-                </button>
-                <button
-                  onClick={handleValidation}
-                  disabled={loading || connectionStatus !== 'success'}
-                  className="btn-primary w-full py-4 text-base font-bold"
-                >
-                  {loading ? "Processing..." : "Run Database Validation"}
-                </button>
+        {/* Configuration Section (Image 2 Layout) */}
+        {!result && (
+          <div className="flex flex-col gap-4 order-1">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+              {/* Upload File Card */}
+              <div className="glass p-3 rounded-3xl border border-slate-200 bg-white flex flex-col items-center group transition-all hover:shadow-md h-full">
+                <div className="w-full relative border-2 border-dashed border-amber-400/40 rounded-2xl p-4 bg-amber-50/10 mb-3 flex flex-col items-center justify-center min-h-[110px]">
+                  <input
+                    type="file"
+                    accept=".csv, .xlsx, .xls"
+                    onChange={handleFileChange}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                  />
+                  <div className="w-10 h-10 bg-amber-100/50 rounded-2xl flex items-center justify-center mb-2">
+                    <FileSpreadsheet className="w-5 h-5 text-amber-500" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#0F172A] mb-0.5">Upload File</h3>
+                  <p className="text-[10px] text-slate-500 text-center max-w-xs leading-tight">
+                    Upload your inventory data in .xlsx, .csv, other format
+                  </p>
+                </div>
+
+                <div className="w-full flex flex-col gap-2 mt-auto">
+                  <div className="relative group/btn">
+                    <button className="w-full py-2 px-6 rounded-xl border border-slate-200 text-[#0F172A] font-bold text-[10px] bg-white hover:bg-slate-50 transition-colors flex items-center justify-center gap-2">
+                      {file ? file.name : "Choose File"}
+                    </button>
+                  </div>
+                  
+                  <button
+                    onClick={handleValidation}
+                    disabled={loading || !file}
+                    className="w-full py-2.5 px-6 rounded-xl bg-[#FFB800] hover:bg-[#F2AE00] disabled:bg-amber-100 disabled:text-amber-300 text-white font-black text-[10px] uppercase tracking-wider transition-all shadow-lg shadow-amber-200/50 flex justify-center items-center gap-3"
+                  >
+                    {loading ? "Processing..." : "Run Validation & KPI"}
+                  </button>
+                </div>
+              </div>
+
+              {/* Connect Database Card */}
+              <div className="glass p-3 rounded-3xl border border-slate-200 bg-white flex flex-col items-center group transition-all hover:shadow-md h-full">
+                <div className="w-full bg-amber-50/50 rounded-2xl p-4 mb-3 flex flex-col items-center justify-center min-h-[110px]">
+                  <div className="w-10 h-10 bg-amber-100/70 rounded-2xl flex items-center justify-center mb-2">
+                    <Database className="w-5 h-5 text-amber-600" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#0F172A] mb-0.5">Connect Database</h3>
+                  <p className="text-[10px] text-slate-500 text-center max-w-xs leading-tight">
+                    Connect to your existing inventory database system
+                  </p>
+                </div>
+
+                <div className="w-full flex flex-col gap-2 mt-auto">
+                  {!showDbConfig ? (
+                    <>
+                      <button 
+                        onClick={() => setShowDbConfig(true)}
+                        className="w-full py-2 px-6 rounded-xl border border-slate-200 text-[#0F172A] font-bold text-[10px] bg-white hover:bg-slate-50 transition-colors flex items-center justify-center gap-2"
+                      >
+                        Configure Connection
+                      </button>
+                      <p className="text-[10px] text-slate-400 text-center font-medium italic mt-1">
+                        Database connection requires backend setup
+                      </p>
+                    </>
+                  ) : (
+                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4 w-full">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="col-span-2">
+                          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">DB Type</label>
+                          <select name="db_type" value={dbConfig.db_type} onChange={handleDbChange} className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            <option value="oracle">Oracle</option>
+                            <option value="sqlserver">SQL Server</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Host</label>
+                          <input type="text" name="host" value={dbConfig.host} onChange={handleDbChange} className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Port</label>
+                          <input type="text" name="port" value={dbConfig.port} onChange={handleDbChange} className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+                        </div>
+                      </div>
+                      
+                      <div className="flex gap-2 mt-4">
+                        <button 
+                          onClick={() => setShowDbConfig(false)}
+                          className="flex-1 py-2 text-[10px] font-bold text-slate-500 hover:text-slate-700"
+                        >
+                          Back
+                        </button>
+                        <button 
+                          onClick={handleTestConnection}
+                          disabled={testLoading}
+                          className="flex-2 py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-[10px] font-bold"
+                        >
+                          {testLoading ? "..." : "Test"}
+                        </button>
+                        <button 
+                          onClick={handleValidation}
+                          disabled={connectionStatus !== 'success'}
+                          className="flex-2 py-2 px-4 bg-blue-600 text-white rounded-xl text-[10px] font-bold"
+                        >
+                          Run
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
               </div>
             </div>
-          )}
 
-          {error && (
-            <div className="mt-6 w-full p-4 bg-red-50 border border-red-100 rounded-2xl text-red-600 text-sm font-semibold flex items-center gap-3 animate-slide-up">
-              <AlertTriangle className="w-5 h-5 text-red-500 shrink-0" />
-              {error}
+            {/* File Requirements Section */}
+            <div className="bg-[#F8F9FA] rounded-3xl p-3 border border-slate-100">
+              <h4 className="text-sm font-bold text-[#0F172A] mb-2">File Requirements</h4>
+              <div className="grid grid-cols-1 gap-2">
+                {[
+                  "Supported Format (.xlsx, .xls, .csv, other)",
+                  "Maximum file size: 10MB",
+                  "Data integrity checks will run automatically on upload"
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2 text-[10px] text-slate-600 font-medium">
+                    <div className="w-4 h-4 rounded-full bg-emerald-50 flex items-center justify-center border border-emerald-100 shrink-0">
+                      <CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" />
+                    </div>
+                    {item}
+                  </div>
+                ))}
+              </div>
             </div>
-          )}
-        </div>
-
-        {/* Results Panel (Right - 2/3) */}
+          </div>
+        )}
+      </div>
         <div className="xl:col-span-8 space-y-8 flex flex-col">
           {result ? (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8 flex-1">
@@ -1071,6 +1111,5 @@ export default function DataValidationTab({ validationState, setValidationState,
           )}
         </div>
       </div>
-    </div>
   );
 }

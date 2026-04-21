@@ -10,6 +10,7 @@ import useData from './hooks/useData'
 import { AlertProvider } from './context/AlertContext'
 import Auth from './components/Auth'
 import Header from './components/Header'
+import NavigationBar from './components/NavigationBar'
 
 const pageVariants = {
   initial: { opacity: 0, y: 14, filter: 'blur(6px)' },
@@ -118,20 +119,19 @@ export default function App() {
           </div>
         </div>
       ) : (
-        <div className="min-h-screen flex">
-          <Sidebar 
+        <div className="h-screen flex flex-col bg-[#F8F9FA] overflow-hidden">
+          <Header 
+            userName={user?.name || 'Narayanaswamy'} 
+            role={user?.role === 'sender' ? 'Project Manager' : 'Analyst'}
+            onSignOut={() => setUser(null)} 
+          />
+          <NavigationBar 
             activeTab={activeTab} 
             onTabChange={setActiveTab} 
-            alertCount={derived?.totalAlerts} 
-            userRole={user?.role}
-            isProcessed={validationState.processed}
+            isProcessed={validationState.processed} 
           />
-          <main className="flex-1 ml-[68px] h-screen overflow-hidden flex flex-col relative" style={{ background: '#F8F9FA' }}>
-            <Header 
-              userName={user?.name || 'Anshita'} 
-              role={user?.role}
-              onSignOut={() => setUser(null)} 
-            />
+          
+          <main className="flex-1 overflow-y-auto relative custom-scrollbar mt-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -140,7 +140,7 @@ export default function App() {
                 animate="animate"
                 exit="exit"
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="px-7 pb-7 pt-20 flex-1 flex flex-col min-h-0"
+                className="px-4 pb-0 pt-0"
               >
                 {activeTab === 'allocation' && (
                   validationState.processed ? <AllocationTable data={pivotData} /> : 
