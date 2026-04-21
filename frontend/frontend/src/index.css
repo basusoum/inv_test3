@@ -10,11 +10,11 @@
 @layer base {
   html { 
     color-scheme: light;
-    font-family: 'Funnel Sans', sans-serif !important;
+    font-family: 'Funnel Sans', sans-serif;
   }
 
   body {
-    font-family: 'Funnel Sans', sans-serif !important;
+    font-family: 'Funnel Sans', sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     background-color: #F8F9FA;
     /* Faint cool grid */

@@ -14,7 +14,7 @@ const URGENCY = {
 // ── Sub-components ────────────────────────────────────────────────────────────
 function Section({ title, children }) {
   return (
-    <div className="mb-6 rounded-[1.5rem] p-5 border border-slate-100 bg-white shadow-sm font-funnel">
+    <div className="mb-6 rounded-[1.5rem] p-5 border border-slate-100 bg-white shadow-sm">
       <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-4 pb-3 border-b border-white/5">
         {title}
       </div>
@@ -99,7 +99,7 @@ export default function AlertRowDetail({ row, onClose }) {
         style={{ background: '#FFFFFF', borderLeft: '1px solid rgba(255, 255, 255, 0.08)' }}
       >
         {/* Header */}
-        <div className="px-6 py-5 flex items-start justify-between bg-white border-b border-slate-100 font-funnel">
+        <div className="px-6 py-5 flex items-start justify-between bg-white border-b border-slate-100">
           <div>
             <div className="font-black text-[18px] text-[#0F172A] tracking-tight">{row.SKU}</div>
             <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">

@@ -643,7 +643,7 @@ export default function AlertTable({ data, userRole }) {
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col flex-1 min-h-0 font-funnel bg-white">
+    <div className="flex flex-col flex-1 min-h-0 bg-white">
       {/* Header */}
       <div className="mb-6">
         <div className="flex items-center gap-3">
@@ -697,7 +697,7 @@ export default function AlertTable({ data, userRole }) {
 
       {/* Send Communication Panel (Restricted to Senders) */}
       {userRole !== 'receiver' && (
-        <div className="bg-[#0F172A] p-6 mb-6 rounded-[2rem] shadow-xl border border-white/5 relative overflow-hidden group">
+        <div className="bg-[#0F172A] rounded-[2rem] p-8 mb-8 border border-slate-800 shadow-2xl relative overflow-hidden group">
           {/* Subtle noise/texture background effect would go here */}
           <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
              <Send className="w-24 h-24 text-white rotate-12" />

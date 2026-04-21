@@ -16,7 +16,7 @@ function AlertCard({ alert }) {
   const priStyle = PRI_BADGE[alert.Priority] || PRI_BADGE.P3
 
   return (
-    <div className="bg-white p-5 mb-4 last:mb-0 rounded-2xl border border-slate-100 shadow-sm font-funnel">
+    <div className="bg-white p-5 mb-4 last:mb-0 rounded-2xl border border-slate-100 shadow-sm">
       {/* Row 1: Alert ID + Date */}
       <div className="flex items-start justify-between mb-4 pb-3 border-b border-slate-50">
         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{alert.Alert_ID}</span>
@@ -72,7 +72,7 @@ export default function AlertPreviewModal({ alerts, onConfirm, onDiscard }) {
         className="fixed inset-0 z-50 flex items-center justify-center p-6 pointer-events-none"
       >
         <div
-          className="bg-white pointer-events-auto w-full max-w-lg flex flex-col animate-slide-up shadow-[0_30px_90px_rgba(0,0,0,0.3)] rounded-[2.5rem] border border-slate-100 font-funnel overflow-hidden"
+          className="bg-white pointer-events-auto w-full max-w-lg flex flex-col animate-slide-up shadow-[0_30px_90px_rgba(0,0,0,0.3)] rounded-[2.5rem] border border-slate-100 overflow-hidden"
           style={{ maxHeight: '85vh' }}
           onClick={e => e.stopPropagation()}
         >
