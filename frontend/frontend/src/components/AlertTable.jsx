@@ -643,7 +643,7 @@ export default function AlertTable({ data, userRole }) {
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col flex-1 min-h-0 bg-white">
+    <div className="flex-1 min-h-0 overflow-y-auto p-4 bg-white">
       {/* Header */}
       <div className="mb-6">
         <div className="flex items-center gap-3">

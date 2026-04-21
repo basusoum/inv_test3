@@ -336,7 +336,7 @@ export default function AllocationTable({ data }) {
   }, [filtered, weekCols]);
 
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto p-6 font-funnel bg-white">
+    <div className="flex-1 min-h-0 overflow-y-auto p-4 font-funnel bg-white">
       {/* Simplified Page Header */}
       <div className="mb-6">
         <div className="flex items-center gap-3">

@@ -9,7 +9,7 @@ export default function AnalyticsTab({ data, derived }) {
   const [view, setView] = useState('metrics') // 'metrics' or 'map'
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-transparent">
+    <div className="flex-1 flex flex-col min-h-0 p-4 bg-transparent">
       {/* Tab Switcher & Header */}
       <div className="flex items-center justify-between mb-8 stagger stagger-1">
         <div className="flex items-center gap-4">
