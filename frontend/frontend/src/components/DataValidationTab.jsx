@@ -639,13 +639,13 @@ export default function DataValidationTab({ validationState, setValidationState,
               {/* Column 3: Data Inspection Report */}
               <div className="glass p-5 rounded-3xl border border-slate-100 bg-white">
                 <h4 className="text-xs font-black text-slate-800 mb-4 flex items-center gap-2">
-                  <FileSearch className="w-4 h-4 text-blue-500" />
+                  <FileSearch className="w-4 h-4 text-amber-500" />
                   Inspection Insights
                 </h4>
                 <div className="space-y-2 max-h-[160px] overflow-y-auto custom-scrollbar pr-1">
                   {(result.validation || []).map((msg, i) => (
-                    <div key={i} className="flex gap-2 p-2 bg-blue-50/30 rounded-lg border border-blue-100/50">
-                      <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0" />
+                    <div key={i} className="flex gap-2 p-2 bg-amber-50/30 rounded-lg border border-amber-100/50 text-amber-700">
+                      <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
                       <p className="text-[10px] font-medium text-slate-600 leading-tight">{cleanMessage(msg)}</p>
                     </div>
                   ))}

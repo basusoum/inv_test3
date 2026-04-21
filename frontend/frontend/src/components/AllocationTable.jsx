@@ -72,7 +72,7 @@ export default function AllocationTable({ data }) {
   const [siteFilter, setSiteFilter] = useState('all')
   const [search, setSearch] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
-  const [expandedBlocks, setExpandedBlocks] = useState(new Set())
+  const [collapsedBlocks, setCollapsedBlocks] = useState(new Set())
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(12)
   
@@ -305,7 +305,7 @@ export default function AllocationTable({ data }) {
   }
 
   const toggleBlock = (key) => {
-    setExpandedBlocks(prev => {
+    setCollapsedBlocks(prev => {
       const next = new Set(prev)
       next.has(key) ? next.delete(key) : next.add(key)
       return next
@@ -421,13 +421,6 @@ export default function AllocationTable({ data }) {
             <FileSpreadsheet className="w-4 h-4" />
             Data filter view
           </button>
-          <button 
-             onClick={() => handleDownloadCSV(filtered.flatMap(b => b.rows))}
-             className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[11px] font-black text-white bg-slate-800 hover:bg-slate-900 transition-all shadow-sm"
-          >
-             <Download className="w-4 h-4 text-amber-400" />
-             EXPORT ALL
-          </button>
         </div>
       </div>
 
@@ -493,7 +486,7 @@ export default function AllocationTable({ data }) {
             <tbody>
               {pagedBlocks.map((block) => {
                 const key = `${block.sku}|${block.site}`
-                const isExpanded = expandedBlocks.has(key)
+                const isExpanded = !collapsedBlocks.has(key)
                 const isFactory = block.siteType === 'Factory'
 
                 // Statistical thresholds for color cohorts
@@ -597,8 +590,8 @@ export default function AllocationTable({ data }) {
                             if (figureName === 'Value Impact' && !isZero) {
                               const sRow = block.rows.find(r => r['Figure Name'] === 'Shortage')
                               const eRow = block.rows.find(r => r['Figure Name'] === 'Excess')
-                              if (sRow && Number(sRow[w]) > 0) overrideColor = 'text-rose-500 font-bold'
-                              else if (eRow && Number(eRow[w]) > 0) overrideColor = 'text-amber-600 font-bold'
+                              if (sRow && Number(sRow[w]) > 0) overrideColor = 'text-rose-900 font-bold'
+                              else if (eRow && Number(eRow[w]) > 0) overrideColor = 'text-rose-600 font-bold'
                             }
 
                             let cohortText = null
@@ -607,16 +600,16 @@ export default function AllocationTable({ data }) {
                               const { mean, stdDev } = sObj
                               if (stdDev > 0) {
                                 const zScore = (num - mean) / stdDev
-                                if (zScore > 3) cohortText = 'text-rose-600 font-black'
-                                else if (zScore > 1.5) cohortText = 'text-amber-600 font-black'
-                              } else if (num > mean) cohortText = 'text-rose-600 font-black'
+                                if (zScore > 3) cohortText = 'text-rose-900 font-black'
+                                else if (zScore > 1.5) cohortText = 'text-rose-600 font-black'
+                              } else if (num > mean) cohortText = 'text-rose-900 font-black'
                             }
 
                             return (
                               <td key={w} className={clsx(
                                 'px-4 py-2 text-right tabular-nums font-bold text-[10px] transition-all duration-300 border-b border-slate-50',
                                 isKeyMetric
-                                  ? 'text-amber-700/90'
+                                  ? 'text-rose-600'
                                   : (cohortText || overrideColor || (isNeg ? 'text-rose-400' : isZero ? 'text-slate-300' : 'text-slate-600'))
                               )}>
                                 {formatted}
@@ -746,12 +739,6 @@ export default function AllocationTable({ data }) {
                     >
                       Cancel
                     </button>
-                    <button 
-                       className="border border-slate-200 text-slate-400 font-bold py-2.5 px-8 rounded-xl transition-all text-xs"
-                       onClick={() => {}}
-                    >
-                      Help
-                    </button>
                   </div>
                 </div>
               ) : (
@@ -800,7 +787,7 @@ export default function AllocationTable({ data }) {
                               onClick={() => handleDownloadCSV(flattened)}
                            >
                              <Download className="w-4 h-4 text-amber-400" />
-                             DOWNLOAD CSV
+                             EXPORT (.csv)
                            </button>
                         </div>
 

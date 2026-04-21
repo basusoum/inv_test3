@@ -5,7 +5,7 @@ import clsx from 'clsx'
 const NAV = [
   { id: 'validation', label: 'Data Validation',  desc: 'File Checks & KPIs',icon: FileCheck },
   { id: 'allocation', label: 'Allocation Table', desc: 'Network Overview',  icon: LayoutGrid },
-  { id: 'alerts',     label: 'Alert Center',     desc: 'Triage & Dispatch', icon: ShieldAlert },
+  { id: 'alerts',     label: 'Alert Center',     desc: 'Triage, analyze & dispatch', icon: ShieldAlert },
   { id: 'dashboard',  label: 'Analytics',        desc: 'Metrics & Trends',  icon: BarChart3 },
 ]
 

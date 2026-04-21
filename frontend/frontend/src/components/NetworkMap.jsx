@@ -24,7 +24,7 @@ const getStatus = (endInv, safetyStock, maxStock) => {
 const STATUS_META = {
   shortage: { label: 'Shortage', color: '#EF4444', light: 'rgba(239,68,68,0.15)',  icon: AlertTriangle, glow: 'rgba(239,68,68,0.4)',  cls: 'text-red-400'     },
   healthy:  { label: 'Healthy',  color: '#10B981', light: 'rgba(16,185,129,0.15)', icon: CheckCircle,   glow: 'rgba(16,185,129,0.4)', cls: 'text-emerald-400' },
-  excess:   { label: 'Excess',   color: '#3B82F6', light: 'rgba(59,130,246,0.15)',  icon: TrendingUp,    glow: 'rgba(59,130,246,0.4)', cls: 'text-blue-400'    },
+  excess:   { label: 'Excess',   color: '#EF4444', light: 'rgba(239,68,68,0.15)',  icon: TrendingUp,    glow: 'rgba(239,68,68,0.4)', cls: 'text-red-400'      },
 }
 
 function SkuDropdown({ skuList, selectedSku, onSelectSku }) {
@@ -401,8 +401,8 @@ function NodeDetailPane({ node, weekData, activeWeekIndex, onClose, allWeeks, on
               <div className="p-2.5 space-y-1.5">
                 {[
                   { label: 'End Inventory', val: wk.endInv, color: 'text-white', bold: true },
-                  { label: 'Safety Stock', val: wk.safetyStock, suffix: '(min)', color: 'text-white' },
-                  { label: 'Max Stock', val: wk.maxStock, suffix: '(max)', color: 'text-white' },
+                  { label: 'Safety Stock', val: wk.safetyStock, color: 'text-white' },
+                  { label: 'Max Stock', val: wk.maxStock, color: 'text-white' },
                   { label: 'Demand', val: wk.demand, color: 'text-white' },
                   { label: 'Supply', val: wk.supply, color: 'text-white' },
                   { label: 'Shortage', val: wk.shortage, color: wk.shortage > 0 ? 'text-red-400' : 'text-white/20' },
@@ -456,6 +456,8 @@ export default function NetworkMap({ data }) {
   const [selectedDC,      setSelectedDC]      = useState('all') 
   const [hoveredNodeId,   setHoveredNodeId]   = useState(null)
 
+
+
   // 1. Dynamic Site Discovery
   const sites = useMemo(() => {
     if (!data?.length) return []
@@ -492,6 +494,16 @@ export default function NetworkMap({ data }) {
     
     return Object.values(siteMap)
   }, [data])
+
+  const getDynamicNodeColor = (siteId) => {
+    const site = sites.find(s => s.id === siteId)
+    const isFactory = site?.type === 'Factory'
+    
+    if (selectedSku === 'all') return isFactory ? '#F59E0B' : '#60a5fa' // Factory: Yellow, DC: Blue
+    const status = siteStatusForWeek[siteId] || 'healthy'
+    if (status === 'healthy') return '#10B981' // Green
+    return '#EF4444' // Red for shortage/excess
+  }
 
   // 2. Dynamic Factory → DC mapping
   const factoryDcMap = useMemo(() => {
@@ -548,7 +560,11 @@ export default function NetworkMap({ data }) {
     const siteKey = data[0]?.["Site ID"] ? "Site ID" : "Site"
     
     sites.forEach(site => {
-      const rows = data.filter(r => r[siteKey] === site.id && r.Week_Index === activeWeekIndex)
+      const rows = data.filter(r => 
+        r[siteKey] === site.id && 
+        r.Week_Index === activeWeekIndex &&
+        (selectedSku === 'all' || r.SKU === selectedSku)
+      )
       if (!rows.length) { result[site.id] = 'healthy'; return }
       let endInv = 0, safetyStock = 0, maxStock = 0
       const seen = new Set()
@@ -564,7 +580,7 @@ export default function NetworkMap({ data }) {
       result[site.id] = getStatus(endInv, safetyStock, maxStock)
     })
     return result
-  }, [data, activeWeekIndex, sites])
+  }, [data, activeWeekIndex, sites, selectedSku])
 
   const siteWeekData = useMemo(() => {
     if (!data?.length || !effectiveSiteIds.length) return []
@@ -785,10 +801,10 @@ export default function NetworkMap({ data }) {
 
                 {/* Site Markers */}
                 {sites.map(site => {
-                  const status = siteStatusForWeek[site.id] || 'healthy'
-                  const meta = STATUS_META[status]
-                  const nodeColor = site.type === 'Factory' ? '#F59E0B' : meta.color
-                  const isSelected = selectedNode?.id === site.id
+                const status = siteStatusForWeek[site.id] || 'healthy'
+                const meta = STATUS_META[status]
+                const nodeColor = getDynamicNodeColor(site.id)
+                const isSelected = selectedNode?.id === site.id
 
                   return (
                     <Marker 
@@ -814,11 +830,16 @@ export default function NetworkMap({ data }) {
                         )}
 
                         {/* Outer Soft Glow */}
-                        <circle r={isSelected ? 10 : 8} fill={nodeColor} opacity={0.3} filter="url(#glow)" />
+                        <circle 
+                          r={site.type === 'Factory' ? (isSelected ? 14 : 12) : (isSelected ? 10 : 8)} 
+                          fill={nodeColor} 
+                          opacity={0.3} 
+                          filter="url(#glow)" 
+                        />
                         
                         {/* Main Interaction Circle */}
                         <motion.circle
-                          r={isSelected ? 7 : 6}
+                          r={site.type === 'Factory' ? (isSelected ? 9 : 8) : (isSelected ? 7 : 6)}
                           fill={nodeColor}
                           stroke="#020617"
                           strokeWidth="2.5"
@@ -924,12 +945,16 @@ export default function NetworkMap({ data }) {
                       onClick={() => setSelectedNode(site)}
                       className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl border border-slate-800 hover:border-slate-600 bg-slate-800/20 hover:bg-slate-700/40 transition-all text-left group overflow-hidden relative shadow-sm"
                     >
-                      <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: site.type === 'Factory' ? '#F59E0B' : meta.color, boxShadow: `0 0 10px ${site.type === 'Factory' ? '#F59E0B' : meta.color}40` }} />
+                      <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: getDynamicNodeColor(site.id), boxShadow: `0 0 10px ${getDynamicNodeColor(site.id)}40` }} />
                       <div className="flex-1 min-w-0">
                         <span className="text-[11px] font-black text-slate-300 group-hover:text-white uppercase block leading-tight">{site.id}</span>
                         <span className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">{site.city}</span>
                       </div>
-                      <span className="text-[10px] font-black tracking-tighter transition-colors group-hover:text-white" style={{ color: meta.color }}>{meta.label}</span>
+                      {status !== 'healthy' && (
+                        <span className="text-[10px] font-black tracking-tighter transition-colors group-hover:text-white" style={{ color: meta.color }}>
+                          {meta.label}
+                        </span>
+                      )}
                     </button>
                   )
                 })}

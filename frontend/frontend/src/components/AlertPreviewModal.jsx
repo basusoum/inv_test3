@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { Eye, X, Send } from 'lucide-react'
 import clsx from 'clsx'
 
@@ -16,30 +17,30 @@ function AlertCard({ alert }) {
   const priStyle = PRI_BADGE[alert.Priority] || PRI_BADGE.P3
 
   return (
-    <div className="bg-white p-5 mb-4 last:mb-0 rounded-2xl border border-slate-100 shadow-sm">
+    <div className="bg-white p-3 mb-2 last:mb-0 rounded-2xl border border-slate-100 shadow-sm">
       {/* Row 1: Alert ID + Date */}
-      <div className="flex items-start justify-between mb-4 pb-3 border-b border-slate-50">
+      <div className="flex items-start justify-between mb-2 pb-1.5 border-b border-slate-50">
         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{alert.Alert_ID}</span>
         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{dispatchDate}</span>
       </div>
 
       {/* Grid: SKU / Site / Week / Type */}
-      <div className="grid grid-cols-2 gap-x-8 gap-y-4 mb-5">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-2 mb-3">
         <div>
-          <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1.5">Stock Unit (SKU)</div>
-          <div className="text-[14px] font-black text-[#0F172A] tracking-tight">{alert.SKU}</div>
+          <div className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-400 mb-0.5">Stock Unit (SKU)</div>
+          <div className="text-[12px] font-black text-[#0F172A] tracking-tight">{alert.SKU}</div>
         </div>
         <div>
-          <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1.5">Site Location</div>
-          <div className="text-[14px] font-bold text-slate-700">{alert.Site}</div>
+          <div className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-400 mb-0.5">Site Location</div>
+          <div className="text-[12px] font-bold text-slate-700">{alert.Site}</div>
         </div>
         <div>
-          <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1.5">Horizon</div>
-          <div className="text-[14px] font-black text-[#0F172A]">W{alert.Week_Index}</div>
+          <div className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-400 mb-0.5">Horizon</div>
+          <div className="text-[12px] font-black text-[#0F172A]">W{alert.Week_Index}</div>
         </div>
         <div>
-          <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1.5">Priority</div>
-          <span className={clsx('text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border shadow-sm', priStyle)}>
+          <div className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-400 mb-0.5">Priority</div>
+          <span className={clsx('text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-lg border shadow-sm', priStyle)}>
             {alert.Priority}
           </span>
         </div>
@@ -47,9 +48,9 @@ function AlertCard({ alert }) {
 
       {/* RCA Summary */}
       {alert.RCA_Summary && (
-        <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
-          <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Operational Context</div>
-          <p className="text-[12px] text-slate-700 leading-relaxed font-medium">{alert.RCA_Summary}</p>
+        <div className="bg-slate-50/50 p-2.5 rounded-xl border border-slate-100">
+          <div className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-400 mb-0.5">Operational Context</div>
+          <p className="text-[10px] text-slate-700 leading-tight font-medium">{alert.RCA_Summary}</p>
         </div>
       )}
     </div>
@@ -59,17 +60,17 @@ function AlertCard({ alert }) {
 export default function AlertPreviewModal({ alerts, onConfirm, onDiscard }) {
   const count = alerts.length
 
-  return (
+  return createPortal(
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 z-50 backdrop-blur-sm animate-fade-in"
+        className="fixed inset-0 bg-black/60 z-[9999] backdrop-blur-sm animate-fade-in"
         onClick={onDiscard}
       />
 
-      {/* Modal */}
+      {/* Modal Wrapper (Scrollable area) */}
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-6 pointer-events-none"
+        className="fixed inset-0 z-[10000] flex items-start justify-center p-6 pt-12 pointer-events-none overflow-y-auto custom-scrollbar"
       >
         <div
           className="bg-white pointer-events-auto w-full max-w-lg flex flex-col animate-slide-up shadow-[0_30px_90px_rgba(0,0,0,0.3)] rounded-[2.5rem] border border-slate-100 overflow-hidden"
@@ -77,8 +78,8 @@ export default function AlertPreviewModal({ alerts, onConfirm, onDiscard }) {
           onClick={e => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="px-8 pt-7 pb-6 border-b border-slate-100 flex items-start justify-between flex-shrink-0 bg-white">
-            <div className="flex items-center gap-4">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-start justify-between flex-shrink-0 bg-white">
+            <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-[#0F172A] text-white flex items-center justify-center flex-shrink-0 shadow-lg">
                 <Eye className="w-6 h-6 text-amber-400" />
               </div>
@@ -98,13 +99,13 @@ export default function AlertPreviewModal({ alerts, onConfirm, onDiscard }) {
           </div>
 
           {/* Scrollable alert list */}
-          <div className="flex-1 overflow-y-auto px-8 py-6 min-h-0 bg-slate-50/30 custom-scrollbar">
+          <div className="flex-1 overflow-y-auto px-5 py-4 min-h-0 bg-slate-50/30 custom-scrollbar">
             {alerts.map(alert => (
               <AlertCard key={`${alert.Alert_ID}-${alert.Week_Index}`} alert={alert} />
             ))}
           </div>
           {/* Footer actions */}
-          <div className="px-8 py-6 border-t border-slate-100 flex items-center justify-end gap-4 flex-shrink-0 bg-white">
+          <div className="px-5 py-4 border-t border-slate-100 flex items-center justify-end gap-3 flex-shrink-0 bg-white">
             <button
               onClick={onDiscard}
               className="px-6 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 hover:bg-slate-100 hover:text-slate-600 transition-all"
@@ -121,6 +122,7 @@ export default function AlertPreviewModal({ alerts, onConfirm, onDiscard }) {
           </div>
         </div>
       </div>
-    </>
+    </>,
+    document.body
   )
 }

@@ -6,8 +6,20 @@ export default function Auth({ onAuthenticated }) {
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-
+  const [email, setEmail] = useState('');
   const [persona, setPersona] = useState('sender'); // 'sender' or 'receiver'
+
+  const deriveNameFromEmail = (emailStr) => {
+    if (!emailStr) return 'User';
+    // Extract part before @
+    const namePart = emailStr.split('@')[0];
+    // Split by common delimiters: dot, underscore, hyphen
+    const parts = namePart.split(/[._-]/);
+    // Capitalize each part and join
+    return parts
+      .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
+      .join(' ');
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -15,7 +27,8 @@ export default function Auth({ onAuthenticated }) {
     // Simulate authentication delay
     setTimeout(() => {
       setIsLoading(false);
-      onAuthenticated({ name: 'Anshita', role: persona });
+      const name = deriveNameFromEmail(email);
+      onAuthenticated({ name: name || 'User', role: persona });
     }, 1500);
   };
 
@@ -113,6 +126,8 @@ export default function Auth({ onAuthenticated }) {
                 <input
                   type="email"
                   required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="block w-full pl-9 pr-4 py-2 border border-[#D1D5DB] rounded-lg bg-[#FAFAFA] focus:outline-none focus:ring-1 focus:ring-[#FFA500]/50 transition-all text-[13px] text-slate-900 placeholder:text-slate-400"
                   placeholder="product.manager@company.com"
                 />

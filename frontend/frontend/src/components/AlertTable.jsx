@@ -415,9 +415,23 @@ export default function AlertTable({ data, userRole }) {
   // ── Counts for quick stats ───────────────────────────────────────────────────
   const priCounts = useMemo(() => {
     const c = { P1: 0, P2: 0, P3: 0 }
-    for (const a of topFiltered) if (c[a.Priority] !== undefined) c[a.Priority]++
+    const filteredIgnoringPri = enrichedAlerts.filter(a => {
+      if (skuFilter       !== 'all' && a.SKU             !== skuFilter)       return false
+      if (siteFilter      !== 'all' && a.Site            !== siteFilter)      return false
+      if (siteTypeFilter  !== 'all' && a['Site Type']    !== siteTypeFilter)   return false
+      if (alertTypeFilter !== 'all' && a['Alert Type']   !== alertTypeFilter) return false
+      if (weekFilter      !== 'all' && String(a.Week_Index) !== weekFilter)   return false
+      if (search) {
+        const s = search.toLowerCase()
+        if (!(a.Alert_ID?.toLowerCase().includes(s) || a.SKU?.toLowerCase().includes(s) ||
+              a.Site?.toLowerCase().includes(s)      || a.Alert?.toLowerCase().includes(s)))
+          return false
+      }
+      return true
+    })
+    for (const a of filteredIgnoringPri) if (c[a.Priority] !== undefined) c[a.Priority]++
     return c
-  }, [topFiltered])
+  }, [enrichedAlerts, skuFilter, siteFilter, siteTypeFilter, alertTypeFilter, weekFilter, search])
 
   const activeCols          = useMemo(() => ALL_COLS.filter(c => visibleCols.has(c.key)), [visibleCols])
   const activeColFilterCount = Object.keys(colFilters).length
@@ -643,46 +657,43 @@ export default function AlertTable({ data, userRole }) {
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto p-4 bg-white">
+    <div className="flex-1 min-h-0 overflow-y-auto p-2 bg-white">
       {/* Header */}
-      <div className="mb-6">
+      <div className="mb-2">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shadow-lg">
-             <ShieldAlert className="w-5 h-5 text-amber-400" />
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-rose-500 flex items-center justify-center shadow-sm border border-blue-100">
+             <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
             <h2 className="text-xl font-black text-[#0F172A] tracking-tight">Alert Center</h2>
-            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-0.5">
-               {colFiltered.length} of {alerts.length} active alerts · Triage & Dispatch
+            <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+               {colFiltered.length} of {alerts.length} alerts · Triage, analyze, and dispatch
             </p>
           </div>
         </div>
       </div>
 
       {/* Priority Quick Stats */}
-      <div className="flex items-center gap-3 mb-6">
+      <div className="flex items-center gap-3 mb-2">
         {Object.entries(PRI).map(([key, { label, dot }]) => (
           <button
             key={key}
             onClick={() => setPriFilter(priFilter === key ? 'all' : key)}
             className={clsx(
-              'px-5 py-3 rounded-[1.25rem] flex items-center gap-3 cursor-pointer transition-all duration-300 border shadow-sm group',
+              'px-4 py-2.5 rounded-2xl flex items-center justify-between min-w-[150px] cursor-pointer transition-all duration-300 border shadow-sm group',
               priFilter === key 
-                ? 'bg-[#0F172A] border-[#0F172A] ring-4 ring-slate-100' 
-                : 'bg-white border-slate-100 hover:border-amber-400 hover:shadow-md'
+                ? 'bg-slate-50 border-slate-900 ring-4 ring-slate-100' 
+                : 'bg-white border-slate-100 hover:border-slate-300 hover:shadow-md'
             )}
           >
-            <div className={clsx('w-2.5 h-2.5 rounded-full flex-shrink-0 animate-pulse', dot)} />
-            <div className="flex flex-col items-start leading-none">
-              <span className={clsx(
-                "text-[9px] font-black uppercase tracking-[0.15em]",
-                priFilter === key ? 'text-amber-400' : 'text-slate-400 group-hover:text-amber-500'
-              )}>{label}</span>
-              <span className={clsx(
-                "text-lg font-black mt-1",
-                priFilter === key ? 'text-white' : 'text-slate-800'
-              )}>{priCounts[key]}</span>
+            <div className="flex items-center gap-3">
+              <div className={clsx('w-2 h-2 rounded-full flex-shrink-0', dot)} />
+              <div className="flex items-center gap-1.5 leading-none">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">{key}</span>
+                <span className="text-[12px] font-black text-[#0F172A] tracking-tight">{label}</span>
+              </div>
             </div>
+            <span className="text-[16px] font-black text-[#0F172A] ml-4 tabular-nums">{priCounts[key]}</span>
           </button>
         ))}
         {priFilter !== 'all' && (
@@ -695,41 +706,39 @@ export default function AlertTable({ data, userRole }) {
         )}
       </div>
 
-      {/* Send Communication Panel (Restricted to Senders) */}
       {userRole !== 'receiver' && (
-        <div className="bg-[#0F172A] rounded-[2rem] p-8 mb-8 border border-slate-800 shadow-2xl relative overflow-hidden group">
-          {/* Subtle noise/texture background effect would go here */}
-          <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-             <Send className="w-24 h-24 text-white rotate-12" />
+        <div className="bg-slate-50 rounded-[2rem] p-5 mb-4 border border-slate-200 shadow-sm relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-5 opacity-5 group-hover:opacity-10 transition-opacity">
+             <Send className="w-20 h-20 text-[#0F172A] rotate-12" />
           </div>
           
           <div className="relative z-10 flex items-center justify-between">
             <div className="flex items-center gap-5">
-              <div className="w-12 h-12 rounded-2xl bg-amber-400 text-[#0F172A] flex items-center justify-center shadow-[0_0_20px_rgba(251,191,36,0.3)]">
-                <Send className="w-6 h-6" />
+              <div className="w-10 h-10 rounded-xl bg-amber-400 text-[#0F172A] flex items-center justify-center shadow-lg">
+                <Send className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-black text-white tracking-tight uppercase tracking-[0.05em]">Communication Dispatch</h3>
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Power Automate Cloud Integration Service</p>
+                <h3 className="text-[13px] font-black text-[#0F172A] tracking-tight">Communication Dispatch</h3>
+                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-0.5">Power Automate Cloud Integration Service</p>
               </div>
             </div>
             <div className="flex items-center gap-6">
-              <div className="flex items-center p-1.5 bg-white/5 rounded-xl border border-white/10">
+              <div className="flex items-center p-1 bg-white rounded-xl border border-slate-200 shadow-sm">
                 <button
                   onClick={() => setSendMode('auto')}
                   className={clsx(
-                    'flex items-center gap-2 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all',
-                    sendMode === 'auto' ? 'bg-amber-400 text-[#0F172A]' : 'text-slate-400 hover:text-white'
+                    'flex items-center gap-2 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all',
+                    sendMode === 'auto' ? 'bg-amber-400 text-[#0F172A] shadow-sm' : 'text-slate-400 hover:text-[#0F172A]'
                   )}
                 >
                   <Zap className="w-3 h-3" />
-                  Auto
+                  Automatic
                 </button>
                 <button
                   onClick={() => { setSendMode('manual'); setSelected(new Set()); }}
                   className={clsx(
-                    'flex items-center gap-2 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all',
-                    sendMode === 'manual' ? 'bg-amber-400 text-[#0F172A]' : 'text-slate-400 hover:text-white'
+                    'flex items-center gap-2 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all',
+                    sendMode === 'manual' ? 'bg-amber-400 text-[#0F172A] shadow-sm' : 'text-slate-400 hover:text-[#0F172A]'
                   )}
                 >
                   <Radio className="w-3 h-3" />
@@ -739,7 +748,7 @@ export default function AlertTable({ data, userRole }) {
               <button 
                 onClick={handleSend} 
                 disabled={sendMode === 'manual' && !selected.size}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest bg-white text-[#0F172A] hover:bg-amber-400 transition-all shadow-lg disabled:opacity-30 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-[#0F172A] text-white hover:bg-amber-400 hover:text-[#0F172A] transition-all shadow-lg disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <Send className="w-3.5 h-3.5" />
                 {sendMode === 'auto' ? 'Dispatch All P1+P2' : `Send (${selected.size}) Alerts`}
@@ -747,10 +756,10 @@ export default function AlertTable({ data, userRole }) {
             </div>
           </div>
           {sendMode === 'manual' && selected.size > 0 && (
-            <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-3 text-[10px] text-amber-400 font-black uppercase tracking-widest">
+            <div className="mt-3 pt-3 border-t border-slate-200 flex items-center gap-3 text-[10px] text-amber-600 font-black uppercase tracking-widest">
               <Radio className="w-3 h-3 animate-pulse" />
               {selected.size} Active Selection{selected.size !== 1 ? 's' : ''} ready
-              <button onClick={() => setSelected(new Set())} className="ml-auto text-slate-400 hover:text-white underline transition-colors">
+              <button onClick={() => setSelected(new Set())} className="ml-auto text-slate-400 hover:text-[#0F172A] underline transition-colors">
                 Discard Selection
               </button>
             </div>
@@ -758,8 +767,9 @@ export default function AlertTable({ data, userRole }) {
         </div>
       )}
 
+
       {/* Filter Bar */}
-      <div className="flex items-center gap-3 mb-6 p-2 bg-slate-50/50 rounded-2xl border border-slate-100">
+      <div className="flex items-center gap-3 mb-2 p-2 bg-slate-50/50 rounded-2xl border border-slate-100">
         <div className="relative flex-1 max-w-sm group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-amber-500 transition-colors" />
           <input
@@ -969,7 +979,7 @@ export default function AlertTable({ data, userRole }) {
                   )}
                   {activeCols.map(col => (
                     <td key={col.key} className={clsx(
-                      'px-3 py-2.5 text-slate-900 transition-all align-top',
+                      'px-3 py-1 text-slate-900 transition-all align-top',
                       col.narrow && 'whitespace-nowrap',
                       col.wide && 'max-w-[280px] whitespace-nowrap text-ellipsis overflow-hidden',
                       col.ultraWide && 'min-w-[400px] max-w-[500px] whitespace-normal leading-relaxed text-[11px]'

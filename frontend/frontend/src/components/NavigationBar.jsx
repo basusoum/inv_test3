@@ -26,13 +26,13 @@ export default function NavigationBar({ activeTab, onTabChange, isProcessed }) {
                 'relative flex items-center gap-2 px-6 h-8 transition-all duration-200 group border-b-2',
                 isActive 
                   ? 'border-[#FFA500] text-[#FFA500] bg-white/5' 
-                  : 'border-transparent text-slate-400 hover:text-white hover:bg-white/5',
+                  : `border-transparent ${isProcessed ? 'text-white' : 'text-slate-400'} hover:text-white hover:bg-white/5`,
                 isDisabled && 'opacity-30 cursor-not-allowed'
               )}
             >
               <Icon className={clsx(
                 'w-4 h-4',
-                isActive ? 'text-[#FFA500]' : 'text-slate-400 group-hover:text-white'
+                isActive ? 'text-[#FFA500]' : (isProcessed ? 'text-white' : 'text-slate-400 group-hover:text-white')
               )} />
               <span className="text-[12px] font-bold tracking-wide">
                 {label}
