@@ -1,15 +1,21 @@
 import { useState, useMemo, useEffect, Fragment } from 'react'
-import { Search, Building2, Warehouse, Table2, Download, X, Settings, Filter, FileSpreadsheet, ChevronRight, ShieldAlert, Package, Zap, Coins, TrendingUp } from 'lucide-react'
+import { 
+  Search, Building2, Warehouse, Table2, Download, X, Settings, 
+  Filter, FileSpreadsheet, ChevronRight, ChevronLeft, ShieldAlert, Package, 
+  Zap, Coins, TrendingUp, Info, ChevronDown, ChevronUp, Activity,
+  Globe, Layout
+} from 'lucide-react'
 import clsx from 'clsx'
 import Papa from 'papaparse'
+import { motion, AnimatePresence } from 'framer-motion'
 import DualRangeSlider from './DualRangeSlider'
 
 const CAT = {
-  Inv:    { bg: 'bg-gold/[0.04]',   text: 'text-blue-600/80',   accent: 'border-l-gold/20' },
-  Demand: { bg: 'bg-copper/[0.04]', text: 'text-orange-500/80', accent: 'border-l-copper/20' },
-  Supply: { bg: 'bg-sage/[0.04]',   text: 'text-green-600/80',   accent: 'border-l-sage/20' },
-  Val:    { bg: 'bg-purple-500/[0.03]', text: 'text-purple-600/80', accent: 'border-l-purple-300' },
-  '':     { bg: '',                  text: 'text-slate-500',  accent: 'border-l-slate-300' },
+  Inv:    { bg: 'bg-amber-50/30',      text: 'text-amber-700',    accent: 'border-l-amber-400' },
+  Demand: { bg: 'bg-rose-50/30',       text: 'text-rose-700',     accent: 'border-l-rose-400' },
+  Supply: { bg: 'bg-emerald-50/30',    text: 'text-emerald-700',  accent: 'border-l-emerald-400' },
+  Val:    { bg: 'bg-amber-50/30',      text: 'text-amber-700',    accent: 'border-l-amber-400' },
+  '':     { bg: '',                    text: 'text-slate-500',    accent: 'border-l-slate-200' },
 }
 
 const PAGE_SIZES = [8, 12, 20, 50]
@@ -66,7 +72,7 @@ export default function AllocationTable({ data }) {
   const [siteFilter, setSiteFilter] = useState('all')
   const [search, setSearch] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
-  const [collapsedBlocks, setCollapsedBlocks] = useState(new Set())
+  const [expandedBlocks, setExpandedBlocks] = useState(new Set())
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(12)
   
@@ -299,136 +305,187 @@ export default function AllocationTable({ data }) {
   }
 
   const toggleBlock = (key) => {
-    setCollapsedBlocks(prev => {
+    setExpandedBlocks(prev => {
       const next = new Set(prev)
       next.has(key) ? next.delete(key) : next.add(key)
       return next
     })
   }
 
+  const summaryKpis = useMemo(() => {
+    if (filtered.length === 0) return { skus: 0, sites: 0, avgMstn: '0%', impact: '$0' };
+    const uniqueSkus = new Set(filtered.map(b => b.sku));
+    const uniqueSites = new Set(filtered.map(b => b.site));
+    let totalMstn = 0; let mstnCount = 0; let totalImpact = 0;
+    filtered.forEach(b => {
+      const mstnRow = b.rows.find(r => r['Figure Name'] === 'MSTN%');
+      const impactRow = b.rows.find(r => r['Figure Name'] === 'Value Impact');
+      if (mstnRow) weekCols.forEach(w => {
+        const v = Number(mstnRow[w]); if (!isNaN(v)) { totalMstn += v; mstnCount++; }
+      });
+      if (impactRow) weekCols.forEach(w => {
+        const v = Number(impactRow[w]); if (!isNaN(v)) totalImpact += v;
+      });
+    });
+    return {
+      skus: uniqueSkus.size,
+      sites: uniqueSites.size,
+      avgMstn: mstnCount > 0 ? (totalMstn / mstnCount * 100).toFixed(1) + '%' : '0%',
+      impact: totalImpact > 1000000 ? '$' + (totalImpact/1000000).toFixed(1) + 'M' : '$' + (totalImpact/1000).toFixed(0) + 'K'
+    };
+  }, [filtered, weekCols]);
+
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto">
-      {/* Page Header */}
-      <div className="mb-6 stagger stagger-1">
-        <div className="flex items-center gap-3 mb-1">
-          <Table2 className="w-5 h-5 text-blue-600 flex-shrink-0" />
+    <div className="flex-1 min-h-0 overflow-y-auto p-6 font-funnel bg-white">
+      {/* Simplified Page Header */}
+      <div className="mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shadow-lg">
+             <Layout className="w-5 h-5 text-amber-400" />
+          </div>
           <div>
-            <h2 className="text-2xl font-bold tracking-tight font-display text-slate-800">Allocation Table</h2>
-            <p className="text-xs text-slate-600 mt-0.5 font-mono">
-              POC Network Overview &mdash; {filtered.length} of {blocks.length} SKU-Site blocks
+            <h2 className="text-xl font-black text-[#0F172A] tracking-tight">Allocation Table</h2>
+            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-0.5">
+              {filtered.length} of {blocks.length} SKU-Site blocks
             </p>
           </div>
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="flex items-center gap-3 mb-5 flex-wrap stagger stagger-2">
-        <div className="relative flex-1 max-w-xs">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+      {/* Control Bar */}
+      <div className="flex items-center gap-3 mb-6 p-2 bg-slate-50/50 rounded-2xl border border-slate-100">
+        <div className="relative flex-1 max-w-sm group">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-amber-500 transition-colors" />
           <input
             type="text"
             placeholder="Search SKU, site, description..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="input-dark"
+            className="w-full pl-12 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-[11px] font-bold text-slate-700 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-50 transition-all placeholder:text-slate-400"
           />
         </div>
-        <select value={typeFilter} onChange={e => { setTypeFilter(e.target.value); setSiteFilter('all'); }} className="select-dark">
-          <option value="all">All Site Types</option>
-          <option value="Factory">Factory</option>
-          <option value="DC">DC</option>
-        </select>
-        <select value={siteFilter} onChange={e => setSiteFilter(e.target.value)} className="select-dark">
-          <option value="all">All Sites ({availableSites.length})</option>
-          {availableSites.map(s => <option key={s} value={s}>{s}</option>)}
-        </select>
-        <select value={skuFilter} onChange={e => setSkuFilter(e.target.value)} className="select-dark">
-          <option value="all">All SKUs ({skus.length})</option>
-          {skus.map(s => <option key={s} value={s}>{s}</option>)}
-        </select>
+        
+        <div className="flex items-center gap-2">
+           <div className="relative">
+             <select 
+               value={typeFilter} 
+               onChange={e => { setTypeFilter(e.target.value); setSiteFilter('all'); }}
+               className="pl-4 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-[11px] font-black text-slate-700 focus:outline-none focus:border-amber-400 transition-all appearance-none cursor-pointer min-w-[140px]"
+             >
+               <option value="all">All Site Types</option>
+               <option value="Factory">Factory</option>
+               <option value="DC">DC</option>
+             </select>
+             <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+           </div>
+           
+           <div className="relative">
+             <select 
+               value={siteFilter} 
+               onChange={e => setSiteFilter(e.target.value)}
+               className="pl-4 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-[11px] font-black text-slate-700 focus:outline-none focus:border-amber-400 transition-all appearance-none cursor-pointer min-w-[140px]"
+             >
+               <option value="all">All Sites ({availableSites.length})</option>
+               {availableSites.map(s => <option key={s} value={s}>{s}</option>)}
+             </select>
+             <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+           </div>
+
+           <div className="relative">
+             <select 
+               value={skuFilter} 
+               onChange={e => setSkuFilter(e.target.value)}
+               className="pl-4 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-[11px] font-black text-slate-700 focus:outline-none focus:border-amber-400 transition-all appearance-none cursor-pointer min-w-[140px]"
+             >
+               <option value="all">All SKUs ({skus.length})</option>
+               {skus.map(s => <option key={s} value={s}>{s}</option>)}
+             </select>
+             <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+           </div>
+        </div>
+
         {(search || skuFilter !== 'all' || siteFilter !== 'all' || typeFilter !== 'all') && (
           <button
             onClick={() => { setSearch(''); setSkuFilter('all'); setSiteFilter('all'); setTypeFilter('all'); setPage(1); }}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-500 bg-red-50 border border-red-200 hover:bg-red-100/50 transition-colors ml-1"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[10px] font-black text-rose-500 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all ml-1"
           >
-            Clear Filters
+            <X className="w-3.5 h-3.5" /> RESET
           </button>
         )}
-        
+
         <div className="flex items-center gap-2 ml-auto">
-          {/* Download button removed */}
-          
           <button
             onClick={() => { setIsDataModalOpen(true); setModalView('settings'); }}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[11px] font-black text-amber-600 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition-all shadow-sm"
           >
             <FileSpreadsheet className="w-4 h-4" />
             Data filter view
           </button>
+          <button 
+             onClick={() => handleDownloadCSV(filtered.flatMap(b => b.rows))}
+             className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[11px] font-black text-white bg-slate-800 hover:bg-slate-900 transition-all shadow-sm"
+          >
+             <Download className="w-4 h-4 text-amber-400" />
+             EXPORT ALL
+          </button>
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 mb-3 text-[11px] font-mono text-slate-600 stagger stagger-3 flex-wrap">
+      <div className="flex items-center justify-between mb-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
         <span>
           {filtered.length === 0
-            ? 'No blocks'
-            : `${pageStart}-${pageEnd} of ${filtered.length.toLocaleString()} blocks`}
+            ? 'No blocks found'
+            : `${pageStart}-${pageEnd} of ${filtered.length.toLocaleString()} SKU-SITE Blocks`}
         </span>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1">
-            <span className="text-slate-500 text-[10px]">Show</span>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <span>Show</span>
             {PAGE_SIZES.map(size => (
               <button
                 key={size}
                 onClick={() => { setPageSize(size); setPage(1) }}
                 className={clsx(
-                  'px-2 py-0.5 rounded text-[10px] border transition-all cursor-pointer',
-                  size === pageSize ? 'border-blue-300 bg-gold/[0.06] text-blue-600 font-bold' : 'border-slate-200 text-slate-600 hover:text-slate-700'
+                  'px-3 py-1 rounded-lg border transition-all',
+                  size === pageSize ? 'bg-[#0F172A] border-[#0F172A] text-white' : 'bg-white border-slate-200 text-slate-500 hover:border-amber-400'
                 )}
               >
                 {size}
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2 border-l border-slate-100 pl-4 ml-2">
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={safePage === 1}
-              className={clsx(
-                'px-2 py-1 rounded-lg border transition-colors',
-                safePage === 1 ? 'border-slate-100 text-slate-500 cursor-default' : 'border-slate-200 text-slate-700 hover:border-white/[0.12]'
-              )}
+              className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:border-amber-400 disabled:opacity-30 disabled:hover:border-slate-200 transition-all"
             >
-              Prev
+              <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-1 text-slate-600">{safePage}/{totalPages}</span>
+            <span className="text-slate-900 mx-1">{safePage} <span className="text-slate-300">/</span> {totalPages}</span>
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={safePage === totalPages}
-              className={clsx(
-                'px-2 py-1 rounded-lg border transition-colors',
-                safePage === totalPages ? 'border-slate-100 text-slate-500 cursor-default' : 'border-slate-200 text-slate-700 hover:border-white/[0.12]'
-              )}
+              className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:border-amber-400 disabled:opacity-30 disabled:hover:border-slate-200 transition-all"
             >
-              Next
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Table */}
-      <div className="glass overflow-hidden">
-        <div className="overflow-x-auto max-h-[calc(100vh-220px)]">
-          <table className="w-full text-[12px] border-collapse">
+      {/* Table Section */}
+      <div className="bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm">
+        <div className="overflow-x-auto max-h-[calc(100vh-280px)] custom-scrollbar">
+          <table className="w-full text-[11px] border-collapse">
             <thead className="sticky top-0 z-30">
-              <tr className="bg-slate-100 border-b border-slate-200">
-                <th className="sticky left-0 z-40 px-4 py-3 text-left font-semibold text-slate-800 uppercase tracking-wider text-[10px] min-w-[200px] border-b border-slate-200 shadow-[2px_0_5px_rgba(0,0,0,0.05)]" style={{ background: '#f1f5f9' }}>
+              <tr className="bg-[#0F172A] border-b border-slate-800">
+                <th className="sticky left-0 z-40 px-6 py-4 text-left font-black text-white uppercase tracking-[0.2em] text-[9px] min-w-[200px] border-b border-slate-800 bg-[#0F172A] shadow-[2px_0_10px_rgba(0,0,0,0.2)]">
                   Figure Name
                 </th>
                 {weekCols.map((w, idx) => (
-                  <th key={w} className="px-3 py-3 text-right font-semibold uppercase tracking-wider text-[10px] whitespace-nowrap min-w-[88px] border-b border-slate-200">
-                    <div className="text-slate-800">Week {idx + 1}</div>
-                    <div className="text-[9px] text-slate-500 font-normal mt-0.5">{formatWeekHeader(w)}</div>
+                  <th key={w} className="px-4 py-4 text-right font-black uppercase tracking-[0.1em] text-[9px] whitespace-nowrap min-w-[90px] border-b border-slate-800">
+                    <div className="text-amber-400">Week {idx + 1}</div>
+                    <div className="text-slate-400 font-bold mt-0.5">{formatWeekHeader(w)}</div>
                   </th>
                 ))}
               </tr>
@@ -436,7 +493,7 @@ export default function AllocationTable({ data }) {
             <tbody>
               {pagedBlocks.map((block) => {
                 const key = `${block.sku}|${block.site}`
-                const collapsed = collapsedBlocks.has(key)
+                const isExpanded = expandedBlocks.has(key)
                 const isFactory = block.siteType === 'Factory'
 
                 // Statistical thresholds for color cohorts
@@ -454,68 +511,79 @@ export default function AllocationTable({ data }) {
 
                 return (
                   <Fragment key={key}>
-                    {/* Block Header */}
+                    {/* Block Header Row */}
                     <tr
                       className={clsx(
-                        'cursor-pointer transition-all duration-300',
-                        isFactory
-                          ? 'hover:bg-gold/[0.05]'
-                          : 'hover:bg-copper/[0.04]'
+                        'cursor-pointer transition-all duration-300 group select-none',
+                        isFactory ? 'bg-amber-50/40 hover:bg-amber-50/80' : 'bg-slate-50/40 hover:bg-slate-50/80'
                       )}
-                      style={{ background: isFactory ? 'rgba(200,166,105,0.03)' : 'rgba(192,122,107,0.025)' }}
                       onClick={() => toggleBlock(key)}
                     >
-                      <td colSpan={1 + weekCols.length} className="px-4 py-2.5" style={{ borderTop: `1px solid ${isFactory ? 'rgba(200,166,105,0.08)' : 'rgba(192,122,107,0.07)'}` }}>
-                        <div className="flex items-center gap-3">
-                          <div className={clsx(
-                            'w-6 h-6 rounded-md flex items-center justify-center text-xs',
-                            isFactory ? 'bg-gold/[0.1] text-blue-600/80' : 'bg-copper/[0.1] text-orange-500/80'
-                          )}>
-                            {isFactory ? <Building2 className="w-3.5 h-3.5" /> : <Warehouse className="w-3.5 h-3.5" />}
+                      <td colSpan={1 + weekCols.length} className="px-6 py-3 border-y border-slate-100/50">
+                        <div className="flex items-center justify-between group-hover:translate-x-1 transition-transform duration-300">
+                          <div className="flex items-center gap-4">
+                            <div className={clsx(
+                              'w-8 h-8 rounded-xl flex items-center justify-center shadow-sm',
+                              isFactory ? 'bg-amber-100 text-amber-600' : 'bg-slate-200 text-slate-600'
+                            )}>
+                              {isFactory ? <Building2 className="w-4 h-4" /> : <Warehouse className="w-4 h-4" />}
+                            </div>
+                            <div className="flex items-baseline gap-2">
+                              <span className="font-black text-sm text-slate-800 tracking-tight">{block.sku}</span>
+                              <span className="text-[10px] font-black text-slate-300">@</span>
+                              <span className="font-bold text-xs text-slate-500 uppercase tracking-wider">{block.site}</span>
+                            </div>
+                             <span className={clsx(
+                              'text-[8px] font-black px-2 py-0.5 rounded-lg uppercase tracking-[0.1em] border shadow-sm flex items-center gap-1',
+                              isFactory ? 'bg-amber-400 border-amber-500 text-white' : 'bg-slate-800 border-slate-900 text-slate-100'
+                            )}>
+                              {block.siteType}
+                              <ChevronDown className={clsx("w-3 h-3 transition-transform duration-300", isExpanded && "rotate-180")} />
+                            </span>
                           </div>
-                          <span className="font-bold text-[13px] text-slate-700">{block.sku}</span>
-                          <span className="text-slate-400">|</span>
-                          <span className="font-medium text-slate-600">{block.site}</span>
-                          <span className={clsx(
-                            'text-[9px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider',
-                            isFactory ? 'bg-gold/[0.08] text-blue-600/70' : 'bg-copper/[0.08] text-orange-500/70'
-                          )}>
-                            {block.siteType}
-                          </span>
-                          <svg className={clsx('w-4 h-4 text-slate-500 transition-transform', !collapsed && 'rotate-180')} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-                          </svg>
+                          
+                          <div className="flex items-center gap-3">
+                             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                               {isExpanded ? 'Click to hide' : 'Click to expand details'}
+                             </span>
+                             <div className={clsx(
+                                'w-6 h-6 rounded-lg flex items-center justify-center transition-all duration-300',
+                                isExpanded ? 'bg-amber-400 text-white rotate-180' : 'bg-slate-100 text-slate-400'
+                             )}>
+                               <ChevronDown className="w-4 h-4" />
+                             </div>
+                          </div>
                         </div>
                       </td>
                     </tr>
 
-                    {/* Figure Rows */}
-                    {!collapsed && block.rows
+                    {/* Figure Rows with Animation */}
+                    <AnimatePresence initial={false}>
+                    {isExpanded && block.rows
                       .filter(row => row['Figure Name'] !== 'MSTN Thresold' && row['Figure Name'] !== 'ESTN Thresold')
                       .map((row, ri) => {
                       const cat = row.Category || ''
                       const s = CAT[cat] || CAT['']
-                      const isEven = ri % 2 === 0
                       const figureName = row['Figure Name'] || ''
                       const isKeyMetric = (figureName === 'MSTN%' || figureName === 'ESTN%')
+                      
                       return (
-                        <tr
-                          key={ri}
+                        <motion.tr
+                          key={`${key}-${ri}`}
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
                           className={clsx(
-                            'border-b transition-colors hover:bg-white/[0.025]',
-                            isKeyMetric
-                              ? 'border-b-gold/15 bg-gold/[0.06]'
-                              : 'border-b-white/[0.03]',
-                            !isKeyMetric && s.bg,
-                            'border-l-2',
-                            isKeyMetric ? 'border-l-gold/40' : s.accent
+                            'transition-colors hover:bg-slate-50/50 group/row',
+                            isKeyMetric ? 'bg-amber-50/30' : '',
+                            'border-l-4',
+                            isKeyMetric ? 'border-l-amber-400' : s.accent
                           )}
-                          style={!isKeyMetric && !isEven ? undefined : (!isKeyMetric ? { background: 'rgba(255,255,255,0.01)' } : undefined)}
                         >
                           <td className={clsx(
-                            'sticky left-0 z-10 px-4 py-[6px] font-medium whitespace-nowrap',
-                            isKeyMetric ? 'text-blue-600 font-semibold' : s.text
-                          )} style={{ background: isKeyMetric ? '#F8FAFC' : '#FFFFFF' }}>
+                            'sticky left-0 z-10 px-6 py-2 font-black whitespace-nowrap text-[10px] border-b border-slate-50',
+                            isKeyMetric ? 'text-amber-700 uppercase tracking-widest' : s.text
+                          )} style={{ background: isKeyMetric ? '#FFFBEB' : '#FFFFFF' }}>
                             {figureName}
                           </td>
                           {weekCols.map(w => {
@@ -529,42 +597,36 @@ export default function AllocationTable({ data }) {
                             if (figureName === 'Value Impact' && !isZero) {
                               const sRow = block.rows.find(r => r['Figure Name'] === 'Shortage')
                               const eRow = block.rows.find(r => r['Figure Name'] === 'Excess')
-                              if (sRow && Number(sRow[w]) > 0) overrideColor = 'text-red-500 font-bold'
+                              if (sRow && Number(sRow[w]) > 0) overrideColor = 'text-rose-500 font-bold'
                               else if (eRow && Number(eRow[w]) > 0) overrideColor = 'text-amber-600 font-bold'
                             }
 
                             let cohortText = null
                             const sObj = stats[figureName]
-                            
                             if (sObj && !isZero) {
                               const { mean, stdDev } = sObj
                               if (stdDev > 0) {
                                 const zScore = (num - mean) / stdDev
-                                if (zScore > 3) {
-                                  cohortText = 'text-red-600 font-bold'
-                                } else if (zScore > 1.5) {
-                                  cohortText = 'text-amber-600 font-bold'
-                                }
-                              } else if (num > mean) {
-                                // Fallback if all values were the same but now we have a spike
-                                cohortText = 'text-red-600 font-bold'
-                              }
+                                if (zScore > 3) cohortText = 'text-rose-600 font-black'
+                                else if (zScore > 1.5) cohortText = 'text-amber-600 font-black'
+                              } else if (num > mean) cohortText = 'text-rose-600 font-black'
                             }
 
                             return (
                               <td key={w} className={clsx(
-                                'px-3 py-[6px] text-right tabular-nums font-mono text-[11px] transition-all duration-300',
+                                'px-4 py-2 text-right tabular-nums font-bold text-[10px] transition-all duration-300 border-b border-slate-50',
                                 isKeyMetric
-                                  ? 'text-blue-600/90 font-semibold'
-                                  : (cohortText || overrideColor || (isNeg ? 'text-red-400' : isZero ? 'text-slate-500' : 'text-slate-700'))
+                                  ? 'text-amber-700/90'
+                                  : (cohortText || overrideColor || (isNeg ? 'text-rose-400' : isZero ? 'text-slate-300' : 'text-slate-600'))
                               )}>
                                 {formatted}
                               </td>
                             )
                           })}
-                        </tr>
+                        </motion.tr>
                       )
                     })}
+                    </AnimatePresence>
                   </Fragment>
                 )
               })}
@@ -574,16 +636,30 @@ export default function AllocationTable({ data }) {
       </div>
 
       {/* Data Filter View Modal */}
+      <AnimatePresence>
       {isDataModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-slate-200">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md"
+        >
+          <motion.div 
+            initial={{ scale: 0.95, opacity: 0, y: 20 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+            className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-[0_32px_120px_-20px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col max-h-[90vh] border border-white/20"
+          >
             {/* Modal Header */}
-            <div className="bg-slate-100 px-6 py-4 flex items-center justify-between border-b border-slate-200">
-              <div className="flex items-center gap-2">
-                <div className="bg-blue-600 p-1 rounded">
-                  <FileSpreadsheet className="w-4 h-4 text-white" />
+            <div className="bg-[#0F172A] px-10 py-6 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center shadow-lg shadow-amber-900/20 text-[#0F172A]">
+                  <FileSpreadsheet className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-slate-800 tracking-tight">Data Settings</h3>
+                <div>
+                  <h3 className="text-lg font-black text-white tracking-tight">Data Settings</h3>
+                  <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Configure your analysis scope</p>
+                </div>
               </div>
               <button 
                 onClick={() => {
@@ -591,109 +667,57 @@ export default function AllocationTable({ data }) {
                   setModalFilters(INITIAL_MODAL_FILTERS)
                   setModalView('settings')
                 }}
-                className="text-slate-400 hover:text-slate-600 transition-colors p-1 hover:bg-slate-200 rounded-lg"
+                className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 transition-all group"
               >
-                <X className="w-5 h-5" />
+                <X className="w-6 h-6 group-hover:rotate-90 transition-transform duration-300" />
               </button>
             </div>
 
             {/* Modal Content */}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-10 custom-scrollbar">
               {modalView === 'settings' ? (
-                <div className="space-y-6">
-                  <div className="grid grid-cols-2 gap-x-8 gap-y-4">
-                    {/* Interconnected Filters in requested order */}
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Site type:</label>
-                      <select 
-                        value={modalFilters.skuType}
-                        onChange={e => setModalFilters(prev => ({...prev, skuType: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
-                      >
-                        <option value="all">All Site Types</option>
-                        {modalOptions.skuTypes.map(t => <option key={t} value={t}>{t}</option>)}
-                      </select>
-                    </div>
+                <div className="space-y-8">
+                  <div className="grid grid-cols-2 gap-x-10 gap-y-6">
+                    {/* Interconnected Filters */}
+                    {[
+                      { label: "Site type", val: modalFilters.skuType, key: "skuType", options: modalOptions.skuTypes, display: "Site Types" },
+                      { label: "Region", val: modalFilters.region, key: "region", options: modalOptions.regions, display: "Regions" },
+                      { label: "Location", val: modalFilters.location, key: "location", options: modalOptions.locations, display: "Locations" },
+                      { label: "Sku category", val: modalFilters.category, key: "category", options: modalOptions.categories, display: "SKU Categories" },
+                      { label: "Sku site", val: modalFilters.site, key: "site", options: modalOptions.sites, display: "SKU Sites" },
+                      { label: "Sku", val: modalFilters.part, key: "part", options: modalOptions.parts, display: "SKUs" }
+                    ].map((f) => (
+                      <div key={f.key} className="space-y-2">
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">{f.label}</label>
+                        <select 
+                          value={f.val}
+                          onChange={e => setModalFilters(prev => ({...prev, [f.key]: e.target.value}))}
+                          className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3 text-xs font-black text-[#0F172A] focus:bg-white focus:border-amber-400 focus:ring-4 focus:ring-amber-50 outline-none transition-all shadow-sm"
+                        >
+                          <option value="all">All {f.display}</option>
+                          {f.options.map(t => <option key={t} value={t}>{t}</option>)}
+                        </select>
+                      </div>
+                    ))}
 
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Region:</label>
-                      <select 
-                        value={modalFilters.region}
-                        onChange={e => setModalFilters(prev => ({...prev, region: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
-                      >
-                        <option value="all">All Regions</option>
-                        {modalOptions.regions.map(r => <option key={r} value={r}>{r}</option>)}
-                      </select>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Location:</label>
-                      <select 
-                        value={modalFilters.location}
-                        onChange={e => setModalFilters(prev => ({...prev, location: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
-                      >
-                        <option value="all">All Locations</option>
-                        {modalOptions.locations.map(l => <option key={l} value={l}>{l}</option>)}
-                      </select>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku category:</label>
-                      <select 
-                        value={modalFilters.category}
-                        onChange={e => setModalFilters(prev => ({...prev, category: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
-                      >
-                        <option value="all">All Categories</option>
-                        {modalOptions.categories.map(c => <option key={c} value={c}>{c}</option>)}
-                      </select>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku site:</label>
-                      <select 
-                        value={modalFilters.site}
-                        onChange={e => setModalFilters(prev => ({...prev, site: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
-                      >
-                        <option value="all">All Sites</option>
-                        {modalOptions.sites.map(s => <option key={s} value={s}>{s}</option>)}
-                      </select>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Sku:</label>
-                      <select 
-                        value={modalFilters.part}
-                        onChange={e => setModalFilters(prev => ({...prev, part: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
-                      >
-                        <option value="all">All SKUs</option>
-                        {modalOptions.parts.map(s => <option key={s} value={s}>{s}</option>)}
-                      </select>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-[11px] font-black text-slate-800 uppercase tracking-widest ml-1">Week:</label>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Week</label>
                       <select 
                         value={modalFilters.week}
                         onChange={e => setModalFilters(prev => ({...prev, week: e.target.value}))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition-shadow shadow-sm"
+                        className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-4 py-3 text-xs font-black text-[#0F172A] focus:bg-white focus:border-amber-400 focus:ring-4 focus:ring-amber-50 outline-none transition-all shadow-sm"
                       >
                         <option value="all">All Weeks</option>
                         {weekCols.map((w, idx) => <option key={w} value={w}>Week {idx + 1} ({formatWeekHeader(w)})</option>)}
                       </select>
                     </div>
                     
-                    <div className="col-span-2 pt-2 mt-2 pb-1 border-b border-slate-200 flex items-center justify-between">
-                      <span className="text-[10px] font-black text-blue-700 uppercase tracking-[0.2em]">Risk & Metric Thresholds</span>
-                      <ShieldAlert className="w-3.5 h-3.5 text-blue-600/40" />
+                    <div className="col-span-2 pt-4 pb-1 border-b border-slate-100 flex items-center justify-between">
+                      <span className="text-[10px] font-black text-amber-500 uppercase tracking-[0.2em]">Risk & Metric Thresholds</span>
+                      <ShieldAlert className="w-4 h-4 text-amber-200" />
                     </div>
 
-
-                    <div className="col-span-2 grid grid-cols-2 gap-x-16 gap-y-2 bg-slate-50/50 p-4 rounded-2xl border border-slate-100 mt-2">
+                    <div className="col-span-2 grid grid-cols-2 gap-x-16 gap-y-2 p-6 bg-slate-50/50 rounded-3xl border border-slate-100 shadow-inner">
                       <DualRangeSlider 
                         label="Select MSTN Range"
                         initialMin={modalFilters.mstnRange[0]}
@@ -709,32 +733,33 @@ export default function AllocationTable({ data }) {
                     </div>
                   </div>
                   
-                  <div className="flex items-center gap-3 pt-6 border-t border-slate-100">
+                  <div className="flex items-center gap-4 pt-10">
                     <button 
                       onClick={() => setModalView('preview')}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-lg shadow-lg shadow-blue-200 transition-all text-sm ml-auto"
+                      className="bg-[#FFB800] hover:bg-amber-500 text-[#0F172A] font-black py-2.5 px-10 rounded-xl shadow-lg shadow-amber-100 transition-all text-xs"
                     >
                       OK
                     </button>
                     <button 
                       onClick={() => setIsDataModalOpen(false)}
-                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded-lg transition-all text-sm"
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-8 rounded-xl transition-all text-xs"
                     >
                       Cancel
                     </button>
-                    <button className="bg-white border border-slate-200 text-slate-400 font-medium py-2 px-4 rounded-lg text-xs cursor-not-allowed">
+                    <button 
+                       className="border border-slate-200 text-slate-400 font-bold py-2.5 px-8 rounded-xl transition-all text-xs"
+                       onClick={() => {}}
+                    >
                       Help
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col h-full">
+                <div className="flex flex-col h-full animate-in slide-in-from-right-4 duration-500">
                   {/* Data Preview View */}
                   {(() => {
-                    // FLATTEN LOGIC - Alert center view
                     const flattened = []
                     for (const b of blocks) {
-                      // Initial Filtering based on hierarchy
                       if (modalFilters.region !== 'all' && b.region !== modalFilters.region) continue
                       if (modalFilters.location !== 'all' && b.location !== modalFilters.location) continue
                       if (modalFilters.category !== 'all' && b.category !== modalFilters.category) continue
@@ -744,97 +769,97 @@ export default function AllocationTable({ data }) {
 
                       for (const week of weekCols) {
                         if (modalFilters.week !== 'all' && week !== modalFilters.week) continue
+                        const rowData = { SKU: b.sku, Site: b.site, 'Site Type': b.siteType, Week: week }
+                        for (const r of b.rows) rowData[r['Figure Name']] = r[week]
 
-                        const rowData = { 
-                          SKU: b.sku, 
-                          Site: b.site, 
-                          'Site Type': b.siteType, 
-                          Week: week 
-                        }
-                        // Collect all figures into columns
-                        for (const r of b.rows) {
-                           rowData[r['Figure Name']] = r[week]
-                        }
-
-
-
-                        const mstnRaw = Number(rowData['MSTN%'] || 0)
-                        const mstn = Math.round(mstnRaw * 100)
+                        const mstn = Math.round(Number(rowData['MSTN%'] || 0) * 100)
                         if (mstn < modalFilters.mstnRange[0] || mstn > modalFilters.mstnRange[1]) continue
-
-                        const estnRaw = Number(rowData['ESTN%'] || 0)
-                        const estn = Math.round(estnRaw * 100)
+                        const estn = Math.round(Number(rowData['ESTN%'] || 0) * 100)
                         if (estn < modalFilters.estnRange[0] || estn > modalFilters.estnRange[1]) continue
-
                         flattened.push(rowData)
                       }
                     }
 
                     return (
                       <>
-                        <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-100">
-                          <div className="flex items-center gap-2">
+                        <div className="flex items-center justify-between mb-6 pb-6 border-b border-slate-100">
+                          <div className="flex items-center gap-4">
                             <button 
                               onClick={() => setModalView('settings')}
-                              className="text-blue-600 hover:text-blue-700 font-bold text-xs flex items-center gap-1"
+                              className="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-600 flex items-center justify-center transition-all"
                             >
-                              <ChevronRight className="w-3.5 h-3.5 rotate-180" />
-                              Back to Settings
+                              <ChevronRight className="w-5 h-5 rotate-180" />
                             </button>
-                            <h4 className="text-sm font-bold text-slate-800 ml-4">Preview: Column-Level Data ({flattened.length} rows)</h4>
+                            <div>
+                               <h4 className="text-base font-black text-[#0F172A] tracking-tight">Data Preview</h4>
+                               <p className="text-[10px] text-emerald-600 font-bold uppercase tracking-widest">{flattened.length} records processed</p>
+                            </div>
                           </div>
-                          <div className="flex gap-2">
-                             <button 
-                               className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors"
-                               onClick={() => handleDownloadCSV(flattened)}
-                             >
-                               <Download className="w-3.5 h-3.5" />
-                               Download Data
-                             </button>
-                           </div>
+                          <button 
+                              className="flex items-center gap-2 px-6 py-3 bg-[#0F172A] hover:bg-slate-800 text-white text-[10px] font-black rounded-2xl transition-all shadow-lg shadow-slate-200"
+                              onClick={() => handleDownloadCSV(flattened)}
+                           >
+                             <Download className="w-4 h-4 text-amber-400" />
+                             DOWNLOAD CSV
+                           </button>
                         </div>
 
-                        <div className="flex-1 overflow-auto rounded-xl border border-slate-100 bg-slate-50/50">
+                        <div className="flex-1 overflow-auto rounded-[1.5rem] border border-slate-100 bg-white shadow-inner">
                           {flattened.length === 0 ? (
-                            <div className="h-64 flex flex-col items-center justify-center text-slate-400 gap-2">
-                              <Settings className="w-8 h-8 opacity-20" />
-                              <span className="text-sm">No data matching these settings</span>
+                            <div className="h-64 flex flex-col items-center justify-center text-slate-300 gap-3">
+                              <Settings className="w-12 h-12 opacity-10 animate-spin-slow" />
+                              <span className="text-[11px] font-black uppercase tracking-widest">No matching records</span>
                             </div>
                           ) : (
-                            <table className="w-full text-xs text-left border-collapse">
-                              <thead className="sticky top-0 bg-white border-b border-slate-200">
+                            <table className="w-full text-[10px] text-left border-collapse table-fixed">
+                              <thead className="bg-[#0F172A] border-b border-white/10 sticky top-0 z-30">
                                 <tr>
-                                  <th className="px-3 py-3 font-bold text-slate-700">SKU</th>
-                                  <th className="px-3 py-3 font-bold text-slate-700">Site</th>
-                                  <th className="px-3 py-3 font-bold text-slate-700">Week</th>
-                                  <th className="px-3 py-3 font-bold text-slate-700 text-right">Shortage</th>
-                                  <th className="px-3 py-3 font-bold text-slate-700 text-right">Excess</th>
-                                  <th className="px-3 py-3 font-bold text-slate-700 text-right">MSTN%</th>
-                                   <th className="px-3 py-3 font-bold text-slate-700 text-right">ESTN%</th>
-                                  <th className="px-3 py-3 font-bold text-slate-700 text-right">OOS Value</th>
-                                   <th className="px-3 py-3 font-bold text-slate-700 text-right">Excess Value</th>
+                                  <th className="px-6 py-4 text-left font-black text-white uppercase tracking-[0.2em] text-[9px] w-[40%]">Sku @ Site</th>
+                                  <th className="px-6 py-4 text-center font-black text-amber-500 uppercase tracking-[0.2em] text-[9px] w-[30%]">Service Metrics</th>
+                                  <th className="px-6 py-4 text-right font-black text-amber-500 uppercase tracking-[0.2em] text-[9px] w-[30%]">Value Impact</th>
                                 </tr>
                               </thead>
-                              <tbody>
+                              <tbody className="divide-y divide-slate-50">
                                 {flattened.slice(0, 50).map((r, i) => (
-                                  <tr key={i} className="border-b border-slate-50 hover:bg-white transition-colors">
-                                    <td className="px-3 py-2 text-slate-600 font-medium">{r.SKU}</td>
-                                    <td className="px-3 py-2 text-slate-500">{r.Site}</td>
-                                    <td className="px-3 py-2 text-slate-500 font-mono text-[10px]">{r.Week}</td>
-                                    <td className={clsx("px-3 py-2 text-right font-mono", r['Shortage'] > 0 ? "text-red-500 font-bold" : "text-slate-400")}>{r['Shortage'] || '—'}</td>
-                                    <td className={clsx("px-3 py-2 text-right font-mono", r['Excess'] > 0 ? "text-orange-500 font-bold" : "text-slate-400")}>{r['Excess'] || '—'}</td>
-                                    <td className={clsx("px-3 py-2 text-right font-mono", (r['MSTN%'] * 100) < 50 ? "text-red-500" : "text-slate-500")}>{formatVal(r['MSTN%'], 'MSTN%')}</td>
-                                     <td className={clsx("px-3 py-2 text-right font-mono", (r['ESTN%'] * 100) > 20 ? "text-red-500" : (r['ESTN%'] * 100) > 0 ? "text-orange-500" : "text-slate-500")}>{formatVal(r['ESTN%'], 'ESTN%')}</td>
-                                    <td className={clsx("px-3 py-2 text-right font-mono text-slate-700", r['Out of stock Value($)'] > 0 && "font-bold")}>{formatVal(r['Out of stock Value($)'], 'Value')}</td>
-                                     <td className={clsx("px-3 py-2 text-right font-mono text-slate-700 whitespace-nowrap", r['Excess and over($)'] > 0 && "font-bold")}>{formatVal(r['Excess and over($)'], 'Value')}</td>
+                                  <tr key={i} className="hover:bg-slate-50 transition-colors">
+                                    <td className="px-6 py-4 truncate">
+                                       <div className="font-black text-[#0F172A] truncate" title={r.SKU}>{r.SKU}</div>
+                                       <div className="text-[9px] text-slate-500 font-bold uppercase tracking-wider truncate" title={`${r.Site} • ${r.Week}`}>
+                                         {r.Site} • {r.Week}
+                                       </div>
+                                    </td>
+                                    <td className="px-6 py-4">
+                                       <div className="flex flex-col items-center gap-1">
+                                          <div className="flex items-center gap-4 w-max">
+                                             <span className="text-slate-400 font-bold uppercase text-[9px] w-9 text-right">MSTN:</span>
+                                             <span className={`font-black text-[11px] w-12 ${Number(r['MSTN%']) < 0.5 ? 'text-rose-500' : 'text-emerald-600'}`}>
+                                               {formatVal(r['MSTN%'], 'MSTN%')}
+                                             </span>
+                                          </div>
+                                          <div className="flex items-center gap-4 w-max">
+                                             <span className="text-slate-400 font-bold uppercase text-[9px] w-9 text-right">ESTN:</span>
+                                             <span className={`font-black text-[11px] w-12 ${Number(r['ESTN%']) > 0.1 ? 'text-amber-600' : 'text-slate-600'}`}>
+                                               {formatVal(r['ESTN%'], 'ESTN%')}
+                                             </span>
+                                          </div>
+                                       </div>
+                                    </td>
+                                    <td className="px-6 py-4 text-right">
+                                       <div className="font-black text-[#0F172A] text-[12px]">{formatVal(r['Out of stock Value($)'], 'Value')}</div>
+                                       <div className="text-[9px] text-slate-400 font-bold uppercase tracking-tight">Shortage Value</div>
+                                    </td>
                                   </tr>
                                 ))}
                               </tbody>
                             </table>
                           )}
                         </div>
-                        <div className="mt-4 text-[10px] text-slate-400 italic text-center">
-                          {flattened.length > 50 ? "Note: Showing first 50 rows. Download for full dataset." : "Preview of filtered data."}
+                        <div className="mt-6 flex items-center justify-center gap-2">
+                           <div className="h-1 w-1 rounded-full bg-slate-300" />
+                           <span className="text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em]">
+                             {flattened.length > 50 ? `Showing first 50 of ${flattened.length} rows` : "Preview complete"}
+                           </span>
+                           <div className="h-1 w-1 rounded-full bg-slate-300" />
                         </div>
                       </>
                     )
@@ -842,9 +867,10 @@ export default function AllocationTable({ data }) {
                 </div>
               )}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   )
 }
