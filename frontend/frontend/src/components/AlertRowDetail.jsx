@@ -15,7 +15,7 @@ const URGENCY = {
 function Section({ title, children }) {
   return (
     <div className="mb-6 rounded-[1.5rem] p-5 border border-slate-300 bg-white shadow-sm">
-      <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-4 pb-3 border-b border-slate-200">
+      <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-700 mb-4 pb-3 border-b border-slate-200">
         {title}
       </div>
       {children}
@@ -26,7 +26,7 @@ function Section({ title, children }) {
 function FlowBox({ label, value, accent, sub }) {
   return (
     <div className="text-center flex-1">
-      <div className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-2 leading-none">{label}</div>
+      <div className="text-[9px] font-black uppercase tracking-widest text-slate-600 mb-2 leading-none">{label}</div>
       <div
         className="rounded-xl p-3"
         style={{ background: accent ? `${accent}08` : '#F8FAFC', border: `1px solid ${accent || 'rgba(0,0,0,0.06)'}` }}
@@ -34,7 +34,7 @@ function FlowBox({ label, value, accent, sub }) {
         <div className="font-black text-[16px] leading-tight" style={{ color: accent || '#0F172A' }}>
           {Number(value || 0).toLocaleString()}
         </div>
-        {sub && <div className="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-tight">{sub}</div>}
+        {sub && <div className="text-[9px] font-bold text-slate-700 mt-1 uppercase tracking-tight">{sub}</div>}
       </div>
     </div>
   )
@@ -54,7 +54,7 @@ function ProgressBar({ label, value, colorFn, dimmed, note }) {
   return (
     <div className="mb-5 last:mb-0">
       <div className="flex justify-between mb-2">
-        <span className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-500">{label}</span>
+        <span className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-700">{label}</span>
         <span className="text-[12px] font-black" style={{ color }}>{value}%</span>
       </div>
       <div className="h-2 bg-slate-100 rounded-full overflow-hidden shadow-inner">
@@ -63,7 +63,7 @@ function ProgressBar({ label, value, colorFn, dimmed, note }) {
           style={{ width: `${pct}%`, background: color }}
         />
       </div>
-      {note && <p className="text-[9px] font-bold text-slate-400 mt-2 italic px-1">{note}</p>}
+      {note && <p className="text-[9px] font-bold text-slate-600 mt-2 italic px-1">{note}</p>}
     </div>
   )
 }
@@ -102,7 +102,7 @@ export default function AlertRowDetail({ row, onClose }) {
         <div className="px-6 py-5 flex items-start justify-between bg-white border-b border-slate-300">
           <div>
             <div className="font-black text-[18px] text-[#0F172A] tracking-tight">{row.SKU}</div>
-            <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">
+            <div className="text-[10px] text-slate-600 font-bold uppercase tracking-widest mt-1">
               {row.Site} · {row['Site Type'] || 'DC'} · W{row.Week_Index}
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function AlertRowDetail({ row, onClose }) {
             {row.Alert}
           </span>
           {row.Alert_ID && (
-            <span className="text-[9px] font-bold text-slate-400 bg-white border border-slate-300 px-3 py-1.5 rounded-lg shadow-sm">
+            <span className="text-[9px] font-bold text-slate-600 bg-white border border-slate-300 px-3 py-1.5 rounded-lg shadow-sm">
               {row.Alert_ID}
             </span>
           )}
@@ -152,7 +152,7 @@ export default function AlertRowDetail({ row, onClose }) {
               <FlowOp  symbol="="  color="#94A3B8" />
               <FlowBox label="Closing"  value={closing} accent={closingColor} sub={closingStatus} />
             </div>
-            <div className="flex gap-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">
+            <div className="flex gap-5 text-[10px] font-bold text-slate-600 uppercase tracking-widest px-1">
               <span>Safety: <strong className="text-[#0F172A]">{ss.toLocaleString()}</strong></span>
               <span>Capacity: <strong className="text-[#0F172A]">{maxStock.toLocaleString()}</strong></span>
               {lt != null && <span>LeadTime: <strong className="text-[#0F172A]">{lt}w</strong></span>}

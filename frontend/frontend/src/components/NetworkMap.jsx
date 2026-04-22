@@ -806,20 +806,20 @@ export default function NetworkMap({ data }) {
                         />
 
                         {/* Label */}
-                        <g transform={`translate(0, ${isSelected ? 20 : 16})`}>
+                        <g transform={`translate(0, ${isSelected ? 22 : 18})`}>
                            <rect 
-                             x="-40" y="-10" width="80" height="18" rx="8" 
+                             x="-45" y="-11" width="90" height="20" rx="10" 
                              fill="#080B14"
-                             stroke="#242E42"
-                             strokeWidth="1"
+                             stroke={isSelected ? "#3b82f6" : "#242E42"}
+                             strokeWidth="1.5"
                              className="shadow-2xl transition-opacity duration-200"
                            />
                            <text
                              textAnchor="middle"
-                             fontSize="8"
-                             fontWeight="900"
+                             fontSize="10"
+                             fontWeight="500"
                              className="transition-all duration-200 uppercase tracking-widest"
-                             fill={isSelected ? "#0F172A" : "#94a3b8"}
+                             fill="#FFFFFF"
                            >
                              {site.city}
                            </text>

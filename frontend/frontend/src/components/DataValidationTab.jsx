@@ -567,28 +567,49 @@ export default function DataValidationTab({ validationState, setValidationState,
                     <motion.div 
                       initial={{ opacity: 0, y: 5 }} 
                       animate={{ opacity: 1, y: 0 }} 
-                      className="p-3 bg-amber-50/50 border border-amber-100 rounded-xl space-y-2"
+                      className="p-3 bg-amber-50/50 border border-amber-100 rounded-xl space-y-3"
                     >
-                      <p className="text-[10px] font-black text-amber-800 uppercase tracking-wider">Threshold Guide</p>
-                      <div className="space-y-1">
-                        <div className="flex justify-between text-[9px]">
-                          <span className="font-bold text-slate-600">High Variability:</span>
-                          <span className="text-red-600 font-black font-mono">CV {'>'} 0.50</span>
-                        </div>
-                        <div className="flex justify-between text-[9px]">
-                          <span className="font-bold text-slate-600">Low Variability:</span>
-                          <span className="text-emerald-600 font-black font-mono">CV {'<'} 0.50</span>
+                      <div>
+                        <p className="text-[9px] font-black text-amber-800 uppercase tracking-widest mb-1">Definition</p>
+                        <p className="text-[10px] font-bold text-slate-800 leading-tight">
+                          CV = <span className="text-amber-700">Coefficient of Variation</span>
+                        </p>
+                      </div>
+
+                      <div className="bg-white/60 p-2.5 rounded-lg border border-amber-100">
+                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter mb-1">Formula</p>
+                        <p className="text-[11px] font-black text-[#0F172A] font-mono tracking-tight text-center">
+                          CV = σ / μ
+                        </p>
+                        <p className="text-[7px] text-slate-500 italic text-center mt-1">(Std Deviation / Average)</p>
+                      </div>
+
+                      <div className="pt-2 border-t border-amber-100">
+                        <p className="text-[9px] font-black text-amber-800 uppercase tracking-widest mb-1.5">Thresholds</p>
+                        <div className="space-y-1">
+                          <div className="flex justify-between text-[9px]">
+                            <span className="font-bold text-slate-600">High:</span>
+                            <span className="text-red-600 font-black font-mono">CV {'>'} 0.60</span>
+                          </div>
+                          <div className="flex justify-between text-[9px]">
+                            <span className="font-bold text-slate-600">Moderate:</span>
+                            <span className="text-amber-600 font-black font-mono">0.30 - 0.60</span>
+                          </div>
+                          <div className="flex justify-between text-[9px]">
+                            <span className="font-bold text-slate-600">Low:</span>
+                            <span className="text-emerald-600 font-black font-mono">CV {'<'} 0.30</span>
+                          </div>
                         </div>
                       </div>
-                      <p className="text-[8px] text-slate-500 italic border-t border-amber-100 pt-1">CV = Standard Deviation / Average</p>
-                      <button onClick={() => setShowThresholds(false)} className="w-full mt-2 text-[9px] font-bold text-amber-600">Close Guide</button>
+                      
+                      <button onClick={() => setShowThresholds(false)} className="w-full mt-1 text-[9px] font-black uppercase tracking-widest text-amber-600 hover:text-amber-700">Close Guide</button>
                     </motion.div>
                   ) : (
                     ['Demand Variability', 'Forecast Variability', 'Supply Variability'].map(m => {
                       const data = result.variability_metrics?.[m];
                       const status = (data && typeof data === 'object') ? data.status : (data || "Low");
-                      const cv = data?.cv || (status === "High" ? "0.82" : "0.14");
-                      const color = status === 'High' ? 'text-red-600 bg-red-50' : 'text-emerald-600 bg-emerald-50';
+                      const cv = data?.cv || (status === "High" ? "0.82" : status === "Moderate" ? "0.45" : "0.14");
+                      const color = status === 'High' ? 'text-red-600 bg-red-50' : (status === 'Moderate' ? 'text-amber-600 bg-amber-50' : 'text-emerald-600 bg-emerald-50');
                       const isExpanded = expandedMetric === m;
 
                       return (
@@ -604,7 +625,7 @@ export default function DataValidationTab({ validationState, setValidationState,
                             <span className={`text-[9px] font-bold px-2 py-0.5 rounded ${color}`}>{status}</span>
                           </div>
                           <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
-                            <div className={`h-full transition-all duration-500 ${status === 'High' ? 'bg-red-500 w-full' : 'bg-emerald-500 w-1/3'}`} />
+                            <div className={`h-full transition-all duration-500 ${status === 'High' ? 'bg-red-500 w-full' : (status === 'Moderate' ? 'bg-amber-500 w-2/3' : 'bg-emerald-500 w-1/3')}`} />
                           </div>
                           
                           <AnimatePresence>
@@ -617,14 +638,14 @@ export default function DataValidationTab({ validationState, setValidationState,
                               >
                                 <div className="mt-2 pt-2 border-t border-slate-200/50 flex justify-between items-center">
                                   <div className="flex flex-col">
-                                    <span className="text-[8px] font-bold text-slate-400 uppercase">Coeff. of Variation</span>
+                                    <span className="text-[8px] font-bold text-slate-400 uppercase tracking-tighter">Coeff. of Variation</span>
                                     <span className="text-xs font-black text-slate-700 font-mono">{cv}</span>
                                   </div>
-                                  <div className="text-right">
-                                    <span className="text-[8px] font-bold text-slate-400 uppercase">Impact</span>
-                                    <p className="text-[9px] text-slate-500 font-medium max-w-[120px] leading-tight">
-                                      {status === 'High' ? 'Significant fluctuations detected in time series.' : 'Stable trend observed with minimal noise.'}
-                                    </p>
+                                  <div className="flex flex-col border-l border-slate-200 pl-3">
+                                    <span className="text-[8px] font-bold text-slate-400 uppercase tracking-tighter">Risk Scope</span>
+                                    <span className="text-[10px] font-black text-slate-700 leading-tight">
+                                      {data?.sku_highlights ? `${data.sku_highlights} have high variability` : "No high risk pairs detected"}
+                                    </span>
                                   </div>
                                 </div>
                               </motion.div>
@@ -740,6 +761,17 @@ export default function DataValidationTab({ validationState, setValidationState,
               )}
             </AnimatePresence>
 
+            {/* Final Action Button (Bottom) */}
+            <div className="flex justify-center pt-8 pb-12">
+               <button
+                onClick={validationState.processed ? onProceed : handleProcessData}
+                disabled={processLoading}
+                className="flex items-center gap-3 px-12 py-4 rounded-[2rem] bg-[#FFB800] hover:bg-[#F2AE00] text-white font-black text-sm transition-all shadow-[0_20px_40px_rgba(255,184,0,0.3)] active:scale-95 group"
+              >
+                {processLoading ? "Processing Core Intelligence..." : "Proceed to Allocation"}
+                {!processLoading && <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
+              </button>
+            </div>
           </div>
         )}
 

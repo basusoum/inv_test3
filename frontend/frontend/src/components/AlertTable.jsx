@@ -679,20 +679,20 @@ export default function AlertTable({ data, userRole }) {
               key={key}
               onClick={() => setPriFilter(priFilter === key ? 'all' : key)}
               className={clsx(
-                'px-5 py-2.5 rounded-xl flex items-center justify-between min-w-[160px] cursor-pointer transition-all duration-300 border shadow-sm group',
+                'px-3 py-1.5 rounded-lg flex items-center justify-between min-w-[130px] cursor-pointer transition-all duration-300 border shadow-sm group',
                 priFilter === key 
-                  ? 'bg-slate-50 border-slate-900 ring-2 ring-slate-100' 
-                  : 'bg-white border-slate-300 hover:border-slate-400 hover:shadow-md'
+                  ? 'bg-amber-100 border-slate-900 ring-2 ring-slate-100' 
+                  : 'bg-amber-50 border-amber-200 hover:border-amber-400 hover:shadow-md'
               )}
             >
               <div className="flex items-center gap-2.5">
                 <div className={clsx('w-2 h-2 rounded-full flex-shrink-0', dot)} />
                 <div className="flex flex-col leading-none">
-                  <span className="text-[10px] font-black text-black uppercase tracking-tighter mb-0.5">{key}</span>
-                  <span className="text-[13px] font-black text-[#0F172A] tracking-tight">{label}</span>
+                  <span className="text-[9px] font-black text-black uppercase tracking-tighter mb-0.5">{key}</span>
+                  <span className="text-[11px] font-black text-[#0F172A] tracking-tight">{label}</span>
                 </div>
               </div>
-              <span className="text-[18px] font-black text-[#0F172A] ml-3 tabular-nums">{priCounts[key]}</span>
+              <span className="text-[14px] font-black text-[#0F172A] ml-2 tabular-nums">{priCounts[key]}</span>
             </button>
           ))}
           {priFilter !== 'all' && (

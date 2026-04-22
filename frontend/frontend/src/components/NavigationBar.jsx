@@ -9,11 +9,17 @@ const NAV_ITEMS = [
   { id: 'dashboard',  label: 'Analytics',    icon: BarChart3 },
 ];
 
-export default function NavigationBar({ activeTab, onTabChange, isProcessed }) {
+export default function NavigationBar({ activeTab, onTabChange, isProcessed, userRole }) {
+  const filteredNav = NAV_ITEMS.filter(item => {
+    // Hide 'Data Source' (validation) for Supply Chain Planner (receiver role)
+    if (userRole === 'receiver' && item.id === 'validation') return false;
+    return true;
+  });
+
   return (
     <nav className="w-full bg-[#1F2937] h-8 flex items-center px-8 z-[90] shadow-md">
       <div className="flex items-center gap-1">
-        {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+        {filteredNav.map(({ id, label, icon: Icon }) => {
           const isActive = activeTab === id;
           const isDisabled = id !== 'validation' && !isProcessed;
 

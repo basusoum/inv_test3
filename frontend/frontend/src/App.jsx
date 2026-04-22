@@ -122,13 +122,14 @@ export default function App() {
         <div className="h-screen flex flex-col bg-[#F8F9FA] overflow-hidden">
           <Header 
             userName={user?.name || 'Narayanaswamy'} 
-            role={user?.role === 'sender' ? 'Project Manager' : 'Analyst'}
+            role={user?.role === 'sender' ? 'Project Manager' : 'Supply Chain Planner'}
             onSignOut={() => setUser(null)} 
           />
           <NavigationBar 
             activeTab={activeTab} 
             onTabChange={setActiveTab} 
             isProcessed={validationState.processed} 
+            userRole={user?.role}
           />
           
           <main className="flex-1 overflow-y-auto relative custom-scrollbar mt-0">
