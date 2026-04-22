@@ -89,7 +89,7 @@ export default function Auth({ onAuthenticated }) {
               </div>
               <div className="text-center">
                 <p className={`text-[10px] font-bold uppercase tracking-wider ${persona === 'sender' ? 'text-slate-900' : 'text-slate-500'}`}>
-                  Alert Sender
+                  Operation/Admin
                 </p>
               </div>
             </button>
@@ -109,7 +109,7 @@ export default function Auth({ onAuthenticated }) {
               </div>
               <div className="text-center">
                 <p className={`text-[10px] font-bold uppercase tracking-wider ${persona === 'receiver' ? 'text-slate-900' : 'text-slate-500'}`}>
-                  Alert Receiver
+                  Supply Chain Planner
                 </p>
               </div>
             </button>

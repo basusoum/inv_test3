@@ -567,15 +567,15 @@ export default function AllocationTable({ data }) {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           className={clsx(
-                            'transition-colors hover:bg-slate-50/50 group/row',
-                            isKeyMetric ? 'bg-amber-50/30' : '',
+                            'transition-colors hover:bg-amber-100 group/row',
+                            isKeyMetric ? 'bg-amber-50' : '',
                             'border-l-4',
                             isKeyMetric ? 'border-l-amber-400' : s.accent
                           )}
                         >
                           <td className={clsx(
                             'sticky left-0 z-10 px-6 py-1 font-black whitespace-nowrap text-[10px] border-b border-slate-50',
-                            isKeyMetric ? 'text-amber-700 uppercase tracking-widest' : s.text
+                            isKeyMetric ? 'text-slate-600 uppercase tracking-widest' : s.text
                           )} style={{ background: isKeyMetric ? '#FFFBEB' : '#FFFFFF' }}>
                             {figureName}
                           </td>
@@ -609,7 +609,7 @@ export default function AllocationTable({ data }) {
                               <td key={w} className={clsx(
                                 'px-4 py-2 text-right tabular-nums font-bold text-[10px] transition-all duration-300 border-b border-slate-50',
                                 isKeyMetric
-                                  ? 'text-rose-600'
+                                  ? 'text-slate-600'
                                   : (cohortText || overrideColor || (isNeg ? 'text-rose-400' : isZero ? 'text-slate-300' : 'text-slate-600'))
                               )}>
                                 {formatted}
@@ -641,7 +641,7 @@ export default function AllocationTable({ data }) {
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
-            className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-[0_32px_120px_-20px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col max-h-[90vh] border border-white/20"
+            className="bg-white w-full max-w-4xl rounded-[2.5rem] shadow-[0_32px_120px_-20px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col max-h-[90vh] border border-white/20"
           >
             {/* Modal Header */}
             <div className="bg-[#0F172A] px-10 py-6 flex items-center justify-between">
@@ -667,7 +667,10 @@ export default function AllocationTable({ data }) {
             </div>
 
             {/* Modal Content */}
-            <div className="flex-1 overflow-y-auto p-10 custom-scrollbar">
+            <div className={clsx(
+              "flex-1 p-10 custom-scrollbar flex flex-col min-h-0",
+              modalView === 'settings' ? "overflow-y-auto" : "overflow-hidden"
+            )}>
               {modalView === 'settings' ? (
                 <div className="space-y-8">
                   <div className="grid grid-cols-2 gap-x-10 gap-y-6">
@@ -791,49 +794,42 @@ export default function AllocationTable({ data }) {
                            </button>
                         </div>
 
-                        <div className="flex-1 overflow-auto rounded-[1.5rem] border border-slate-100 bg-white shadow-inner">
+                        <div className="flex-1 overflow-auto rounded-[1.5rem] border border-slate-100 bg-white shadow-inner max-h-[500px] relative">
                           {flattened.length === 0 ? (
                             <div className="h-64 flex flex-col items-center justify-center text-slate-300 gap-3">
                               <Settings className="w-12 h-12 opacity-10 animate-spin-slow" />
                               <span className="text-[11px] font-black uppercase tracking-widest">No matching records</span>
                             </div>
                           ) : (
-                            <table className="w-full text-[10px] text-left border-collapse table-fixed">
-                              <thead className="bg-[#0F172A] border-b border-white/10 sticky top-0 z-30">
-                                <tr>
-                                  <th className="px-6 py-4 text-left font-black text-white uppercase tracking-[0.2em] text-[9px] w-[40%]">Sku @ Site</th>
-                                  <th className="px-6 py-4 text-center font-black text-amber-500 uppercase tracking-[0.2em] text-[9px] w-[30%]">Service Metrics</th>
-                                  <th className="px-6 py-4 text-right font-black text-amber-500 uppercase tracking-[0.2em] text-[9px] w-[30%]">Value Impact</th>
+                            <table className="w-full text-[10px] text-left border-separate border-spacing-0">
+                              <thead className="z-30">
+                                <tr className="bg-[#0F172A]">
+                                  <th className="sticky top-0 bg-[#0F172A] px-4 py-4 text-left font-black text-white uppercase tracking-[0.15em] text-[8px] z-30 border-b border-white/10">SKU</th>
+                                  <th className="sticky top-0 bg-[#0F172A] px-4 py-4 text-left font-black text-white uppercase tracking-[0.15em] text-[8px] z-30 border-b border-white/10">Site</th>
+                                  <th className="sticky top-0 bg-[#0F172A] px-4 py-4 text-left font-black text-white uppercase tracking-[0.15em] text-[8px] z-30 border-b border-white/10">Week</th>
+                                  <th className="sticky top-0 bg-[#0F172A] px-4 py-4 text-center font-black text-amber-400 uppercase tracking-[0.15em] text-[8px] z-30 border-b border-white/10">MSTN%</th>
+                                  <th className="sticky top-0 bg-[#0F172A] px-4 py-4 text-center font-black text-amber-400 uppercase tracking-[0.15em] text-[8px] z-30 border-b border-white/10">ESTN%</th>
+                                  <th className="sticky top-0 bg-[#0F172A] px-4 py-4 text-right font-black text-amber-400 uppercase tracking-[0.15em] text-[8px] z-30 border-b border-white/10">Shortage ($)</th>
                                 </tr>
                               </thead>
                               <tbody className="divide-y divide-slate-50">
                                 {flattened.slice(0, 50).map((r, i) => (
                                   <tr key={i} className="hover:bg-slate-50 transition-colors">
-                                    <td className="px-6 py-4 truncate">
-                                       <div className="font-black text-[#0F172A] truncate" title={r.SKU}>{r.SKU}</div>
-                                       <div className="text-[9px] text-slate-500 font-bold uppercase tracking-wider truncate" title={`${r.Site} • ${r.Week}`}>
-                                         {r.Site} • {r.Week}
-                                       </div>
+                                    <td className="px-4 py-3 font-black text-[#0F172A] whitespace-nowrap">{r.SKU}</td>
+                                    <td className="px-4 py-3 text-slate-500 font-bold uppercase text-[9px]">{r.Site}</td>
+                                    <td className="px-4 py-3 text-slate-400 font-bold text-[9px] whitespace-nowrap">{formatWeekHeader(r.Week)}</td>
+                                    <td className="px-4 py-3 text-center">
+                                      <span className={`font-black ${Number(r['MSTN%']) < 0.5 ? 'text-rose-500' : 'text-emerald-600'}`}>
+                                        {formatVal(r['MSTN%'], 'MSTN%')}
+                                      </span>
                                     </td>
-                                    <td className="px-6 py-4">
-                                       <div className="flex flex-col items-center gap-1">
-                                          <div className="flex items-center gap-4 w-max">
-                                             <span className="text-slate-400 font-bold uppercase text-[9px] w-9 text-right">MSTN:</span>
-                                             <span className={`font-black text-[11px] w-12 ${Number(r['MSTN%']) < 0.5 ? 'text-rose-500' : 'text-emerald-600'}`}>
-                                               {formatVal(r['MSTN%'], 'MSTN%')}
-                                             </span>
-                                          </div>
-                                          <div className="flex items-center gap-4 w-max">
-                                             <span className="text-slate-400 font-bold uppercase text-[9px] w-9 text-right">ESTN:</span>
-                                             <span className={`font-black text-[11px] w-12 ${Number(r['ESTN%']) > 0.1 ? 'text-amber-600' : 'text-slate-600'}`}>
-                                               {formatVal(r['ESTN%'], 'ESTN%')}
-                                             </span>
-                                          </div>
-                                       </div>
+                                    <td className="px-4 py-3 text-center">
+                                      <span className={`font-black ${Number(r['ESTN%']) > 0.1 ? 'text-amber-600' : 'text-slate-600'}`}>
+                                        {formatVal(r['ESTN%'], 'ESTN%')}
+                                      </span>
                                     </td>
-                                    <td className="px-6 py-4 text-right">
-                                       <div className="font-black text-[#0F172A] text-[12px]">{formatVal(r['Out of stock Value($)'], 'Value')}</div>
-                                       <div className="text-[9px] text-slate-400 font-bold uppercase tracking-tight">Shortage Value</div>
+                                    <td className="px-4 py-3 text-right font-black text-[#0F172A]">
+                                      {formatVal(r['Out of stock Value($)'], 'Value')}
                                     </td>
                                   </tr>
                                 ))}

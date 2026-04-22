@@ -14,8 +14,8 @@ const URGENCY = {
 // ── Sub-components ────────────────────────────────────────────────────────────
 function Section({ title, children }) {
   return (
-    <div className="mb-6 rounded-[1.5rem] p-5 border border-slate-100 bg-white shadow-sm">
-      <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-4 pb-3 border-b border-white/5">
+    <div className="mb-6 rounded-[1.5rem] p-5 border border-slate-300 bg-white shadow-sm">
+      <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-4 pb-3 border-b border-slate-200">
         {title}
       </div>
       {children}
@@ -99,7 +99,7 @@ export default function AlertRowDetail({ row, onClose }) {
         style={{ background: '#FFFFFF', borderLeft: '1px solid rgba(255, 255, 255, 0.08)' }}
       >
         {/* Header */}
-        <div className="px-6 py-5 flex items-start justify-between bg-white border-b border-slate-100">
+        <div className="px-6 py-5 flex items-start justify-between bg-white border-b border-slate-300">
           <div>
             <div className="font-black text-[18px] text-[#0F172A] tracking-tight">{row.SKU}</div>
             <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">
@@ -115,7 +115,7 @@ export default function AlertRowDetail({ row, onClose }) {
         </div>
 
         {/* Priority + Alert badges */}
-        <div className="px-6 py-4 flex items-center gap-3 flex-wrap border-b border-slate-50 bg-slate-50/30">
+        <div className="px-6 py-4 flex items-center gap-3 flex-wrap border-b border-slate-300 bg-slate-50/30">
           <button onClick={onClose} className="px-6 py-2 text-[10px] font-black uppercase tracking-widest bg-[#0F172A] text-white rounded-xl hover:bg-amber-400 hover:text-[#0F172A] transition-all cursor-pointer shadow-lg">
             Done
           </button>
@@ -132,7 +132,7 @@ export default function AlertRowDetail({ row, onClose }) {
             {row.Alert}
           </span>
           {row.Alert_ID && (
-            <span className="text-[9px] font-bold text-slate-400 bg-white border border-slate-100 px-3 py-1.5 rounded-lg shadow-sm">
+            <span className="text-[9px] font-bold text-slate-400 bg-white border border-slate-300 px-3 py-1.5 rounded-lg shadow-sm">
               {row.Alert_ID}
             </span>
           )}
@@ -186,7 +186,7 @@ export default function AlertRowDetail({ row, onClose }) {
               <div
                 key={label}
                 className="rounded-xl p-3"
-                style={{ background: active ? bg : '#F8FAFC', border: `1px solid ${active ? border : 'rgba(0, 0, 0, 0.06)'}` }}
+                style={{ background: active ? bg : '#F8FAFC', border: `1px solid ${active ? border : 'rgba(0, 0, 0, 0.2)'}` }}
               >
                 <div className="text-[8px] font-mono uppercase tracking-[0.15em] text-slate-600 mb-1">{label}</div>
                 <div className="font-mono text-[18px] font-bold leading-none" style={{ color: active ? color : '#52525b' }}>
@@ -199,7 +199,7 @@ export default function AlertRowDetail({ row, onClose }) {
 
           {/* Agentic RCA */}
           {row.Agentic_RCA && (
-            <Section title="Agentic Intelligence Insights">
+            <Section title="Root cause analysis | AI Insights">
               <div
                 className="rounded-2xl p-5 text-[12px] leading-relaxed text-[#0F172A] relative overflow-hidden bg-amber-50/50 border-l-4 border-amber-400 font-medium"
               >

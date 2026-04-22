@@ -145,6 +145,7 @@ export default function DataValidationTab({ validationState, setValidationState,
       if (data.status === 'success') {
         updateState({ processed: true });
         if (onValidationSuccess) onValidationSuccess();
+        if (onProceed) onProceed();
       } else {
         setError(data.message);
       }
@@ -257,7 +258,7 @@ export default function DataValidationTab({ validationState, setValidationState,
               disabled={processLoading}
               className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#FFB800] hover:bg-[#F2AE00] text-white font-black text-[11px] transition-all shadow-md shadow-amber-200/50"
             >
-              {processLoading ? "Processing..." : validationState.processed ? "Proceed to Allocation" : "Continue to Allocation"}
+              {processLoading ? "Processing..." : "Proceed to Allocation"}
               {!processLoading && <ChevronRight className="w-3.5 h-3.5" />}
             </button>
           </div>

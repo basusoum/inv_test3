@@ -657,64 +657,65 @@ export default function AlertTable({ data, userRole }) {
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto p-4 bg-white">
+    <div className="h-[calc(100vh-110px)] flex flex-col p-4 bg-white overflow-hidden">
       {/* Header */}
-      <div className="mb-2">
+      <div className="flex items-center justify-between gap-4 mb-2">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-blue-50 text-rose-500 flex items-center justify-center shadow-sm border border-blue-100">
              <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
             <h2 className="text-xl font-black text-[#0F172A] tracking-tight">Alert Center</h2>
-            <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-0.5">
                {colFiltered.length} of {alerts.length} alerts · Triage, analyze, and dispatch
             </p>
           </div>
         </div>
-      </div>
 
-      {/* Priority Quick Stats */}
-      <div className="flex items-center gap-3 mb-2">
-        {Object.entries(PRI).map(([key, { label, dot }]) => (
-          <button
-            key={key}
-            onClick={() => setPriFilter(priFilter === key ? 'all' : key)}
-            className={clsx(
-              'px-4 py-2.5 rounded-2xl flex items-center justify-between min-w-[150px] cursor-pointer transition-all duration-300 border shadow-sm group',
-              priFilter === key 
-                ? 'bg-slate-50 border-slate-900 ring-4 ring-slate-100' 
-                : 'bg-white border-slate-100 hover:border-slate-300 hover:shadow-md'
-            )}
-          >
-            <div className="flex items-center gap-3">
-              <div className={clsx('w-2 h-2 rounded-full flex-shrink-0', dot)} />
-              <div className="flex items-center gap-1.5 leading-none">
-                <span className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">{key}</span>
-                <span className="text-[12px] font-black text-[#0F172A] tracking-tight">{label}</span>
+        {/* Priority Quick Stats */}
+        <div className="flex items-center gap-2">
+          {Object.entries(PRI).map(([key, { label, dot }]) => (
+            <button
+              key={key}
+              onClick={() => setPriFilter(priFilter === key ? 'all' : key)}
+              className={clsx(
+                'px-5 py-2.5 rounded-xl flex items-center justify-between min-w-[160px] cursor-pointer transition-all duration-300 border shadow-sm group',
+                priFilter === key 
+                  ? 'bg-slate-50 border-slate-900 ring-2 ring-slate-100' 
+                  : 'bg-white border-slate-300 hover:border-slate-400 hover:shadow-md'
+              )}
+            >
+              <div className="flex items-center gap-2.5">
+                <div className={clsx('w-2 h-2 rounded-full flex-shrink-0', dot)} />
+                <div className="flex flex-col leading-none">
+                  <span className="text-[10px] font-black text-black uppercase tracking-tighter mb-0.5">{key}</span>
+                  <span className="text-[13px] font-black text-[#0F172A] tracking-tight">{label}</span>
+                </div>
               </div>
-            </div>
-            <span className="text-[16px] font-black text-[#0F172A] ml-4 tabular-nums">{priCounts[key]}</span>
-          </button>
-        ))}
-        {priFilter !== 'all' && (
-          <button 
-            onClick={() => setPriFilter('all')} 
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-[10px] font-black text-rose-500 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all ml-1"
-          >
-            <X className="w-3.5 h-3.5" /> CLEAR
-          </button>
-        )}
+              <span className="text-[18px] font-black text-[#0F172A] ml-3 tabular-nums">{priCounts[key]}</span>
+            </button>
+          ))}
+          {priFilter !== 'all' && (
+            <button 
+              onClick={() => setPriFilter('all')} 
+              className="flex items-center justify-center w-8 h-8 rounded-xl text-rose-500 bg-rose-50 border border-rose-100 hover:bg-rose-100 transition-all"
+              title="Clear Filter"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
       </div>
 
       {userRole !== 'receiver' && (
-        <div className="bg-slate-50 rounded-[2rem] p-5 mb-4 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div className="bg-amber-50/50 rounded-[2rem] p-3 mb-1 border border-amber-400 shadow-sm relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-5 opacity-5 group-hover:opacity-10 transition-opacity">
              <Send className="w-20 h-20 text-[#0F172A] rotate-12" />
           </div>
           
           <div className="relative z-10 flex items-center justify-between">
             <div className="flex items-center gap-5">
-              <div className="w-10 h-10 rounded-xl bg-amber-400 text-[#0F172A] flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-lg">
                 <Send className="w-5 h-5" />
               </div>
               <div>
@@ -748,7 +749,7 @@ export default function AlertTable({ data, userRole }) {
               <button 
                 onClick={handleSend} 
                 disabled={sendMode === 'manual' && !selected.size}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-[#0F172A] text-white hover:bg-amber-400 hover:text-[#0F172A] transition-all shadow-lg disabled:opacity-30 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-emerald-600 text-white hover:bg-emerald-700 transition-all shadow-lg disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <Send className="w-3.5 h-3.5" />
                 {sendMode === 'auto' ? 'Dispatch All P1+P2' : `Send (${selected.size}) Alerts`}
@@ -769,7 +770,7 @@ export default function AlertTable({ data, userRole }) {
 
 
       {/* Filter Bar */}
-      <div className="flex items-center gap-3 mb-2 p-2 bg-slate-50/50 rounded-2xl border border-slate-100">
+      <div className="flex items-center gap-2 mb-1 p-1 bg-slate-50/50 rounded-2xl border border-slate-100">
         <div className="relative flex-1 max-w-sm group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-amber-500 transition-colors" />
           <input
@@ -814,7 +815,7 @@ export default function AlertTable({ data, userRole }) {
       </div>
 
       {/* Pagination + Controls Bar */}
-      <div className="flex items-center justify-between mb-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
+      <div className="flex items-center justify-between mb-1 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
         <span>
           {totalRows === 0
             ? 'No alerts matching criteria'
@@ -878,13 +879,13 @@ export default function AlertTable({ data, userRole }) {
       </div>
 
       {/* Table Container */}
-      <div className="flex-1 min-h-0 overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-sm flex flex-col mt-2">
+      <div className="flex-1 min-h-0 overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-sm flex flex-col mt-1">
         <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
           <table className="w-full text-[11px] border-collapse">
             <thead className="sticky top-0 z-20">
               <tr className="bg-[#0F172A] border-b border-white/10">
                 {sendMode === 'manual' && (
-                  <th className="px-5 py-4 border-b border-white/10 text-left">
+                  <th className="px-5 py-3 border-b border-white/10 text-left">
                     <div className="flex items-center gap-2">
                       <input
                         type="checkbox"
@@ -904,21 +905,21 @@ export default function AlertTable({ data, userRole }) {
                   const hasFilter  = !!colFilters[col.key]
                   return (
                     <th key={col.key} className={clsx(
-                      'px-5 py-4 text-left select-none border-b border-white/10 transition-all',
+                      'px-5 py-3 text-left select-none border-b border-white/10 transition-all',
                       col.narrow && 'w-16 whitespace-nowrap',
                       col.wide && 'min-w-[150px] whitespace-nowrap',
                       col.ultraWide && 'min-w-[400px] max-w-[500px] whitespace-normal'
                     )}>
                       <div className="flex items-center gap-2">
-                        <span
-                          onClick={() => handleSort(col.key)}
-                          className={clsx(
-                            'text-[9px] font-black uppercase tracking-[0.15em] cursor-pointer transition-colors',
-                            isSorted ? 'text-amber-400' : 'text-slate-400 hover:text-white'
-                          )}
-                        >
-                          {col.label}
-                        </span>
+                          <span
+                            onClick={() => handleSort(col.key)}
+                            className={clsx(
+                              'text-[10px] font-black uppercase tracking-[0.15em] cursor-pointer transition-colors',
+                              isSorted ? 'text-amber-400' : 'text-white hover:text-amber-200'
+                            )}
+                          >
+                            {col.label}
+                          </span>
                         {isSorted && (
                           <div className={clsx(
                             "w-4 h-4 rounded-full flex items-center justify-center transition-all",
@@ -961,13 +962,13 @@ export default function AlertTable({ data, userRole }) {
                   key={`${row.Alert_ID}-${row.Week_Index}`}
                   onClick={() => { if (sendMode !== 'manual') setSelectedRow(row) }}
                   className={clsx(
-                    'border-b border-slate-100 transition-colors',
+                    'border-b border-slate-200 transition-colors',
                     sendMode === 'manual' && selected.has(row.Alert_ID) ? 'bg-blue-50' : 'hover:bg-slate-50',
                     sendMode !== 'manual' && 'cursor-pointer'
                   )}
                 >
                   {sendMode === 'manual' && (
-                    <td className="px-3 py-2.5" onClick={e => e.stopPropagation()}>
+                    <td className="px-3 py-1" onClick={e => e.stopPropagation()}>
                       <input
                         type="checkbox"
                         checked={selected.has(row.Alert_ID)}

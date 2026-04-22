@@ -6,7 +6,7 @@ import Dashboard from './Dashboard'
 import NetworkMap from './NetworkMap'
 
 export default function AnalyticsTab({ data, derived }) {
-  const [view, setView] = useState('metrics') // 'metrics' or 'map'
+  const [view, setView] = useState('map') // 'metrics' or 'map'
 
   return (
     <div className="flex-1 flex flex-col min-h-0 p-4 bg-transparent">

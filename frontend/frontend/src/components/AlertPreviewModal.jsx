@@ -17,9 +17,9 @@ function AlertCard({ alert }) {
   const priStyle = PRI_BADGE[alert.Priority] || PRI_BADGE.P3
 
   return (
-    <div className="bg-white p-3 mb-2 last:mb-0 rounded-2xl border border-slate-100 shadow-sm">
+    <div className="bg-white p-3 mb-2 last:mb-0 rounded-2xl border border-slate-300 shadow-sm">
       {/* Row 1: Alert ID + Date */}
-      <div className="flex items-start justify-between mb-2 pb-1.5 border-b border-slate-50">
+      <div className="flex items-start justify-between mb-2 pb-1.5 border-b border-slate-200">
         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{alert.Alert_ID}</span>
         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{dispatchDate}</span>
       </div>
@@ -48,7 +48,7 @@ function AlertCard({ alert }) {
 
       {/* RCA Summary */}
       {alert.RCA_Summary && (
-        <div className="bg-slate-50/50 p-2.5 rounded-xl border border-slate-100">
+        <div className="bg-slate-50/50 p-2.5 rounded-xl border border-slate-200">
           <div className="text-[8px] font-black uppercase tracking-[0.2em] text-slate-400 mb-0.5">Operational Context</div>
           <p className="text-[10px] text-slate-700 leading-tight font-medium">{alert.RCA_Summary}</p>
         </div>
@@ -73,12 +73,12 @@ export default function AlertPreviewModal({ alerts, onConfirm, onDiscard }) {
         className="fixed inset-0 z-[10000] flex items-start justify-center p-6 pt-12 pointer-events-none overflow-y-auto custom-scrollbar"
       >
         <div
-          className="bg-white pointer-events-auto w-full max-w-lg flex flex-col animate-slide-up shadow-[0_30px_90px_rgba(0,0,0,0.3)] rounded-[2.5rem] border border-slate-100 overflow-hidden"
+          className="bg-white pointer-events-auto w-full max-w-lg flex flex-col animate-slide-up shadow-[0_30px_90px_rgba(0,0,0,0.3)] rounded-[2.5rem] border border-slate-300 overflow-hidden"
           style={{ maxHeight: '85vh' }}
           onClick={e => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="px-5 py-4 border-b border-slate-100 flex items-start justify-between flex-shrink-0 bg-white">
+          <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between flex-shrink-0 bg-white">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-[#0F172A] text-white flex items-center justify-center flex-shrink-0 shadow-lg">
                 <Eye className="w-6 h-6 text-amber-400" />
@@ -105,7 +105,7 @@ export default function AlertPreviewModal({ alerts, onConfirm, onDiscard }) {
             ))}
           </div>
           {/* Footer actions */}
-          <div className="px-5 py-4 border-t border-slate-100 flex items-center justify-end gap-3 flex-shrink-0 bg-white">
+          <div className="px-5 py-4 border-t border-slate-200 flex items-center justify-end gap-3 flex-shrink-0 bg-white">
             <button
               onClick={onDiscard}
               className="px-6 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 hover:bg-slate-100 hover:text-slate-600 transition-all"
