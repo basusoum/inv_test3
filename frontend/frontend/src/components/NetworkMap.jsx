@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Building2, Warehouse, ChevronRight, X,
+  Building2, Warehouse, ChevronRight, ChevronDown, X,
   AlertTriangle, CheckCircle, TrendingUp, ZoomIn, ZoomOut, RotateCcw, Calendar, Package, MapPin
 } from 'lucide-react'
 import {
@@ -35,13 +35,13 @@ function SkuDropdown({ skuList, selectedSku, onSelectSku }) {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between bg-slate-900/60 border border-slate-700/50 hover:border-blue-500/50 px-3 py-1.5 rounded-lg transition-all"
+        className="w-full flex items-center justify-between bg-white border border-slate-200 hover:border-amber-400 px-3 py-2 rounded-xl transition-all shadow-sm"
       >
         <div className="flex items-center gap-2">
-          <Package className="w-3 h-3 text-blue-400" />
-          <span className="text-[10px] font-bold text-white tracking-tight truncate max-w-[160px]">{label}</span>
+          <Package className="w-3.5 h-3.5 text-amber-500" />
+          <span className="text-[10px] font-black text-slate-700 tracking-tight truncate max-w-[160px]">{label}</span>
         </div>
-        <ChevronRight className={clsx("w-3 h-3 text-slate-600 transition-transform flex-shrink-0", isOpen && "rotate-90")} />
+        <ChevronDown className={clsx("w-3.5 h-3.5 text-slate-400 transition-transform flex-shrink-0", isOpen && "rotate-180")} />
       </button>
 
       <AnimatePresence>
@@ -52,17 +52,16 @@ function SkuDropdown({ skuList, selectedSku, onSelectSku }) {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="absolute left-0 right-0 top-full mt-2 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl overflow-hidden z-50 max-h-[200px] overflow-y-auto custom-scrollbar"
+              className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[220px] overflow-y-auto custom-scrollbar"
             >
-              {/* All SKUs option */}
               <button
                 onClick={() => { onSelectSku('all'); setIsOpen(false) }}
                 className={clsx(
-                  "w-full flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold hover:bg-blue-600/10 transition-colors border-b border-white/5",
-                  selectedSku === 'all' ? "text-blue-400 bg-blue-600/5" : "text-slate-400/80"
+                  "w-full flex items-center gap-2 px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:bg-slate-50 transition-colors border-b border-slate-50",
+                  selectedSku === 'all' ? "text-amber-600 bg-amber-50 font-bold" : "text-slate-400"
                 )}
               >
-                <Package className="w-3 h-3 opacity-60" />
+                <Package className="w-3.5 h-3.5 opacity-60" />
                 <span>All SKUs</span>
                 <span className="ml-auto text-[9px] font-mono opacity-40">{skuList.length} total</span>
               </button>
@@ -71,11 +70,11 @@ function SkuDropdown({ skuList, selectedSku, onSelectSku }) {
                   key={sku}
                   onClick={() => { onSelectSku(sku); setIsOpen(false) }}
                   className={clsx(
-                    "w-full flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold hover:bg-blue-600/10 transition-colors border-b border-white/5",
-                    selectedSku === sku ? "text-blue-400 bg-blue-600/5" : "text-slate-400/80"
+                    "w-full flex items-center gap-2 px-4 py-2.5 text-[10px] font-black hover:bg-slate-50 transition-colors border-b border-slate-50",
+                    selectedSku === sku ? "text-amber-600 bg-amber-50" : "text-slate-500"
                   )}
                 >
-                  <div className={clsx("w-1.5 h-1.5 rounded-full flex-shrink-0", selectedSku === sku ? "bg-blue-400" : "bg-slate-600")} />
+                  <div className={clsx("w-1.5 h-1.5 rounded-full flex-shrink-0", selectedSku === sku ? "bg-amber-500" : "bg-slate-200")} />
                   <span className="truncate">{sku}</span>
                 </button>
               ))}
@@ -91,7 +90,6 @@ function DCDropdown({ dcList, selectedDC, onSelectDC, isFactory }) {
   const [isOpen, setIsOpen] = useState(false)
   const [pendingDC, setPendingDC] = useState(selectedDC)
 
-  // Sync pending state when dropdown opens
   useEffect(() => {
     if (isOpen) setPendingDC(selectedDC)
   }, [isOpen, selectedDC])
@@ -118,12 +116,10 @@ function DCDropdown({ dcList, selectedDC, onSelectDC, isFactory }) {
       setIsOpen(false)
       return
     }
-
     if (id === 'all') {
       setPendingDC('all')
       return
     }
-
     let next
     if (isPendingAll) {
       next = [id]
@@ -132,7 +128,6 @@ function DCDropdown({ dcList, selectedDC, onSelectDC, isFactory }) {
         ? pendingArray.filter(x => x !== id)
         : [...pendingArray, id]
     }
-    
     if (next.length === 0 || next.length === dcList.length) {
       setPendingDC('all')
     } else {
@@ -150,17 +145,17 @@ function DCDropdown({ dcList, selectedDC, onSelectDC, isFactory }) {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={clsx(
-          "w-full flex items-center justify-between bg-slate-900/60 border px-3 py-1.5 rounded-lg transition-all",
-          !isAllSelected ? "border-amber-500/60 shadow-[0_0_10px_rgba(245,158,11,0.1)]" : "border-amber-700/40 hover:border-amber-500/60"
+          "w-full flex items-center justify-between bg-white border px-3 py-2 rounded-xl transition-all shadow-sm",
+          !isAllSelected ? "border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.1)]" : "border-slate-200 hover:border-amber-400"
         )}
       >
         <div className="flex items-center gap-2 min-w-0">
-          <MapPin className={clsx("w-3 h-3 flex-shrink-0", !isAllSelected ? "text-amber-400" : "text-amber-400/50")} />
-          <span className={clsx("text-[10px] font-bold tracking-tight truncate", !isAllSelected ? "text-white" : "text-white/60")}>
+          <MapPin className={clsx("w-3.5 h-3.5 flex-shrink-0", !isAllSelected ? "text-amber-500" : "text-slate-400")} />
+          <span className={clsx("text-[10px] font-black tracking-tight truncate", !isAllSelected ? "text-[#0F172A]" : "text-slate-500 uppercase tracking-widest")}>
             {label}
           </span>
         </div>
-        <ChevronRight className={clsx("w-3 h-3 text-slate-600 transition-transform flex-shrink-0", isOpen && "rotate-90")} />
+        <ChevronDown className={clsx("w-3.5 h-3.5 text-slate-400 transition-transform flex-shrink-0", isOpen && "rotate-180")} />
       </button>
 
       <AnimatePresence>
@@ -171,18 +166,18 @@ function DCDropdown({ dcList, selectedDC, onSelectDC, isFactory }) {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="absolute left-0 right-0 top-full mt-2 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl overflow-hidden z-50 flex flex-col"
+              className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-50 flex flex-col"
             >
               <div className="max-h-[250px] overflow-y-auto custom-scrollbar">
                 <button
                   onClick={() => handleToggle('all')}
                   className={clsx(
-                    "w-full flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold hover:bg-amber-600/10 transition-colors border-b border-white/5",
-                    isPendingAll ? "text-amber-400 bg-amber-600/5" : "text-slate-400/80"
+                    "w-full flex items-center gap-2 px-4 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-slate-50 transition-colors border-b border-slate-50",
+                    isPendingAll ? "text-amber-600 bg-amber-50" : "text-slate-500"
                   )}
                 >
-                  <div className={clsx("w-3 h-3 rounded-md border flex items-center justify-center transition-colors", isPendingAll ? "bg-amber-500 border-amber-500" : "border-slate-600")}>
-                    {isPendingAll && <CheckCircle className="w-2.5 h-2.5 text-slate-900" />}
+                  <div className={clsx("w-4 h-4 rounded-md border flex items-center justify-center transition-colors", isPendingAll ? "bg-amber-500 border-amber-500" : "border-slate-300")}>
+                    {isPendingAll && <CheckCircle className="w-3 h-3 text-white" />}
                   </div>
                   <span>All DCs</span>
                 </button>
@@ -194,31 +189,31 @@ function DCDropdown({ dcList, selectedDC, onSelectDC, isFactory }) {
                       key={dc.id}
                       onClick={() => handleToggle(dc.id)}
                       className={clsx(
-                        "w-full flex items-center gap-2 px-4 py-2 text-[10px] font-bold hover:bg-amber-600/10 transition-colors border-b border-white/5",
-                        isSelected ? "text-amber-400 bg-amber-600/5" : "text-slate-400/80"
+                        "w-full flex items-center gap-2 px-4 py-2.5 text-[10px] font-black hover:bg-slate-50 transition-colors border-b border-slate-50",
+                        isSelected ? "text-amber-600 bg-amber-50" : "text-slate-500"
                       )}
                     >
                       <div className={clsx(
-                        "w-3 h-3 rounded-md border flex items-center justify-center transition-colors flex-shrink-0",
-                        isSelected ? "bg-amber-500 border-amber-500" : "border-slate-600"
+                        "w-4 h-4 rounded-md border flex items-center justify-center transition-colors flex-shrink-0",
+                        isSelected ? "bg-amber-500 border-amber-500" : "border-slate-300"
                       )}>
-                        {isSelected && <CheckCircle className="w-2.5 h-2.5 text-slate-900" />}
+                        {isSelected && <CheckCircle className="w-3 h-3 text-white" />}
                       </div>
                       <span className="font-black">{dc.id}</span>
-                      <span className="text-slate-500 truncate">{dc.city}</span>
+                      <span className="text-slate-400 truncate text-[9px] font-bold uppercase ml-auto">{dc.city}</span>
                     </button>
                   )
                 })}
               </div>
 
               {isFactory && (
-                <div className="p-3 bg-slate-900/50 border-t border-slate-700 flex justify-between items-center gap-3">
-                  <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest pl-1">
+                <div className="p-3 bg-slate-50 border-t border-slate-100 flex justify-between items-center gap-3">
+                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest pl-1">
                     {isPendingAll ? "All selected" : `${pendingArray.length} selected`}
                   </span>
                   <button
                     onClick={handleApply}
-                    className="px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-900 text-[10px] font-black rounded-lg transition-all shadow-lg active:scale-95"
+                    className="px-4 py-2 bg-[#0F172A] hover:bg-slate-800 text-white text-[10px] font-black uppercase tracking-widest rounded-xl transition-all shadow-md active:scale-95"
                   >
                     Apply selection
                   </button>
@@ -238,25 +233,25 @@ function SelectionCard({ node, activeWeek, allWeeks, onSelectWeek, onClose, skuL
   const dateStr = activeWeek?.weekDate || `Week ${activeWeek?.weekIndex}`
 
   return (
-    <div className="bg-slate-800/40 rounded-lg border border-white/5 p-2 space-y-1.5 shadow-xl">
+    <div className="bg-white/80 backdrop-blur-xl rounded-2xl border border-slate-100 p-3 space-y-3 shadow-xl">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className={clsx("w-10 h-10 rounded-xl flex items-center justify-center border flex-shrink-0", isFactory ? "bg-amber-500/10 border-amber-500/20" : "bg-blue-500/10 border-blue-500/20")}>
-            {isFactory ? <Building2 className="w-5 h-5 text-amber-400" /> : <Warehouse className="w-5 h-5 text-blue-400" />}
+          <div className={clsx("w-10 h-10 rounded-xl flex items-center justify-center border flex-shrink-0", isFactory ? "bg-amber-50 border-amber-100" : "bg-blue-50 border-blue-100")}>
+            {isFactory ? <Building2 className="w-5 h-5 text-amber-500" /> : <Warehouse className="w-5 h-5 text-blue-500" />}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-[15px] font-bold text-white tracking-tight leading-none truncate">{node.label || node.city}</h3>
+              <h3 className="text-[14px] font-black text-[#0F172A] tracking-tight leading-none truncate">{node.label || node.city}</h3>
               <button
                 onClick={onClose}
-                className="p-1 rounded-md hover:bg-white/10 text-slate-500 hover:text-white transition-all transform active:scale-95"
+                className="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-rose-500 transition-all transform active:scale-95"
                 title="Clear Selection"
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
-            <div className="flex items-center gap-1.5 mt-0.5">
-              <span className={clsx("px-1.5 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest border", isFactory ? "bg-amber-500/20 text-amber-400 border-amber-500/30" : "bg-purple-500/20 text-purple-400 border-purple-500/30")}>
+            <div className="flex items-center gap-1.5 mt-1.5">
+              <span className={clsx("px-1.5 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest border", isFactory ? "bg-amber-100 text-amber-700 border-amber-200" : "bg-blue-100 text-blue-700 border-blue-200")}>
                 {node.type}
               </span>
               <div 
@@ -264,16 +259,14 @@ function SelectionCard({ node, activeWeek, allWeeks, onSelectWeek, onClose, skuL
                 onClick={onClose}
                 title="Clear Selection"
               >
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-tighter group-hover:text-blue-400 transition-colors uppercase tracking-tight">{node.id}</span>
-                <X className="w-2 h-2 text-slate-600 group-hover:text-red-400 transition-colors" />
+                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest group-hover:text-blue-500 transition-colors">{node.id}</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* DC Dropdown — Show for Factory or DC to allow quick switching/filtering */}
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-2">
         <div className="flex-1 min-w-0">
           <DCDropdown 
             dcList={dcSites} 
@@ -285,32 +278,29 @@ function SelectionCard({ node, activeWeek, allWeeks, onSelectWeek, onClose, skuL
         {(isFactory ? selectedDC !== 'all' : true) && (
           <button
             onClick={() => isFactory ? onSelectDC('all') : onClose()}
-            className="p-1.5 flex items-center justify-center bg-slate-900/60 border border-slate-700/50 hover:border-red-500/50 rounded-lg transition-all text-slate-500 hover:text-red-400 group"
+            className="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 hover:border-rose-400 rounded-xl transition-all text-slate-400 hover:text-rose-500 group shadow-sm"
             title="Clear Selection"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         )}
       </div>
 
-      {/* SKU + Week Dropdowns — side by side */}
-      <div className="flex gap-1.5">
-        {/* SKU Dropdown */}
+      <div className="flex gap-2">
         <div className="flex-1 min-w-0">
           <SkuDropdown skuList={skuList} selectedSku={selectedSku} onSelectSku={onSelectSku} />
         </div>
 
-        {/* Week Dropdown */}
         <div className="flex-1 min-w-0 relative">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="w-full flex items-center justify-between bg-slate-900/60 border border-slate-700/50 hover:border-slate-500 px-3 py-1.5 rounded-lg transition-all"
+            className="w-full flex items-center justify-between bg-white border border-slate-200 hover:border-amber-400 px-3 py-2 rounded-xl transition-all shadow-sm"
           >
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Calendar className="w-3 h-3 text-slate-400 flex-shrink-0" />
-              <span className="text-[10px] font-bold text-white tracking-tight truncate">{dateStr}</span>
+            <div className="flex items-center gap-2 min-w-0">
+              <Calendar className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+              <span className="text-[10px] font-black text-slate-700 tracking-tight truncate">{dateStr}</span>
             </div>
-            <ChevronRight className={clsx("w-3 h-3 text-slate-600 transition-transform flex-shrink-0", isOpen && "rotate-90")} />
+            <ChevronDown className={clsx("w-3.5 h-3.5 text-slate-400 transition-transform flex-shrink-0", isOpen && "rotate-180")} />
           </button>
 
           <AnimatePresence>
@@ -321,19 +311,19 @@ function SelectionCard({ node, activeWeek, allWeeks, onSelectWeek, onClose, skuL
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="absolute left-0 right-0 top-full mt-2 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl overflow-hidden z-50 max-h-[200px] overflow-y-auto custom-scrollbar"
+                  className="absolute left-0 right-0 top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[200px] overflow-y-auto custom-scrollbar"
                 >
                   {allWeeks.map((wk) => (
                     <button
                       key={wk.weekIndex}
                       onClick={() => { onSelectWeek(wk.weekIndex); setIsOpen(false) }}
                       className={clsx(
-                        "w-full flex items-center justify-between px-4 py-2.5 text-[10px] font-bold hover:bg-blue-600/10 transition-colors border-b border-white/5",
-                        wk.weekIndex === activeWeek?.weekIndex ? "text-blue-400 bg-blue-600/5" : "text-slate-400/80"
+                        "w-full flex items-center justify-between px-4 py-2.5 text-[10px] font-black hover:bg-slate-50 transition-colors border-b border-slate-50",
+                        wk.weekIndex === activeWeek?.weekIndex ? "text-blue-600 bg-blue-50" : "text-slate-500"
                       )}
                     >
                       <span>{wk.weekDate}</span>
-                      <span className="text-[9px] font-mono opacity-60">Week {wk.weekIndex}</span>
+                      <span className="text-[9px] font-mono opacity-40 uppercase tracking-widest ml-auto">Wk {wk.weekIndex}</span>
                     </button>
                   ))}
                 </motion.div>
@@ -349,12 +339,9 @@ function SelectionCard({ node, activeWeek, allWeeks, onSelectWeek, onClose, skuL
 function NodeDetailPane({ node, weekData, activeWeekIndex, onClose, allWeeks, onSelectWeek, skuList, selectedSku, onSelectSku, selectedDC, onSelectDC, dcSites, onSwitchNode }) {
   const wk = weekData.find(w => w.weekIndex === activeWeekIndex) || weekData[0]
   const activeWeek = allWeeks.find(w => w.weekIndex === activeWeekIndex)
-  const meta = wk ? STATUS_META[wk.status] : STATUS_META.healthy
-
-
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-[#0f172a] p-2.5 space-y-2">
+    <div className="flex-1 flex flex-col min-h-0 bg-slate-50/50 p-2.5 space-y-2.5">
       <div className="flex-shrink-0">
         <SelectionCard
           node={node}
@@ -372,22 +359,21 @@ function NodeDetailPane({ node, weekData, activeWeekIndex, onClose, allWeeks, on
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto custom-scrollbar pr-1 -mr-1 space-y-2">
+      <div className="flex-1 overflow-y-auto custom-scrollbar pr-1 -mr-1 space-y-2.5">
         {wk && (
           <>
-            {/* Pipeline Status Card */}
-            <div className="bg-slate-800/40 rounded-xl border border-white/5 p-2.5 space-y-1.5 shadow-xl">
-               <div className="flex items-center gap-2">
-                  <TrendingUp className="w-3.5 h-3.5 text-purple-400" />
-                  <h4 className="text-[10px] font-black text-white/90 uppercase tracking-widest">Pipeline Status</h4>
+            <div className="bg-white/80 backdrop-blur-xl rounded-2xl border border-slate-100 p-3 space-y-2 shadow-sm">
+               <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-50">
+                  <TrendingUp className="w-3.5 h-3.5 text-blue-600" />
+                  <h4 className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">Pipeline Status</h4>
                </div>
-               <div className="space-y-1">
+               <div className="space-y-1.5">
                  {[
-                   { label: 'Planned Prod', val: wk.plannedProd, color: 'text-amber-400' },
-                   { label: 'Confirm Prod', val: wk.confirmProd, color: 'text-white' },
+                   { label: 'Planned Prod', val: wk.plannedProd, color: 'text-amber-600' },
+                   { label: 'Confirm Prod', val: wk.confirmProd, color: 'text-[#0F172A]' },
                  ].map((item, i) => (
                    <div key={i} className="flex justify-between items-center group">
-                     <span className="text-[9px] text-slate-300 font-bold uppercase tracking-tighter group-hover:text-white transition-colors uppercase tracking-tight">{item.label}</span>
+                     <span className="text-[9px] text-slate-500 font-bold uppercase tracking-tight group-hover:text-[#0F172A] transition-colors">{item.label}</span>
                      <span className={clsx("font-mono text-[10px] font-black", item.color)}>
                        {Math.round(item.val).toLocaleString()}
                      </span>
@@ -396,40 +382,33 @@ function NodeDetailPane({ node, weekData, activeWeekIndex, onClose, allWeeks, on
                </div>
             </div>
 
-            {/* Flow Summary Card */}
-            <div className="bg-slate-800/40 rounded-xl border border-white/5 overflow-hidden shadow-xl">
-              <div className="p-2.5 space-y-1.5">
+            <div className="bg-white/80 backdrop-blur-xl rounded-2xl border border-slate-100 p-3 space-y-3 shadow-sm">
+              <div className="space-y-2">
                 {[
-                  { label: 'End Inventory', val: wk.endInv, color: 'text-white', bold: true },
-                  { label: 'Safety Stock', val: wk.safetyStock, color: 'text-white' },
-                  { label: 'Max Stock', val: wk.maxStock, color: 'text-white' },
-                  { label: 'Demand', val: wk.demand, color: 'text-white' },
-                  { label: 'Supply', val: wk.supply, color: 'text-white' },
-                  { label: 'Shortage', val: wk.shortage, color: wk.shortage > 0 ? 'text-red-400' : 'text-white/20' },
-                  { label: 'Excess', val: wk.excess, color: wk.excess > 0 ? 'text-amber-400' : 'text-white/20' },
+                  { label: 'End Inventory', val: wk.endInv, color: 'text-[#0F172A]', bold: true },
+                  { label: 'Safety Stock', val: wk.safetyStock, color: 'text-slate-500' },
+                  { label: 'Max Stock', val: wk.maxStock, color: 'text-slate-500' },
+                  { label: 'Demand', val: wk.demand, color: 'text-[#0F172A]' },
+                  { label: 'Supply', val: wk.supply, color: 'text-[#0F172A]' },
+                  { label: 'Shortage', val: wk.shortage, color: wk.shortage > 0 ? 'text-rose-500' : 'text-slate-300' },
+                  { label: 'Excess', val: wk.excess, color: wk.excess > 0 ? 'text-amber-500' : 'text-slate-300' },
                 ].map((item, i) => (
                   <div key={i} className="flex justify-between items-center group">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[9px] text-slate-300 font-bold uppercase tracking-tight">{item.label}</span>
-                      {item.suffix && <span className="text-[8px] text-slate-600 font-medium italic lowercase">{item.suffix}</span>}
-                    </div>
-                    <span className={clsx("font-mono text-[10px] font-black", item.color, item.bold && "underline decoration-slate-700 underline-offset-1")}>
+                    <span className="text-[9px] text-slate-500 font-bold uppercase tracking-tight group-hover:text-[#0F172A] transition-colors">{item.label}</span>
+                    <span className={clsx("font-mono text-[10px] font-black", item.color, item.bold && "underline decoration-slate-200 underline-offset-2")}>
                       {item.val != null ? Math.round(item.val).toLocaleString() : '—'}
                     </span>
                   </div>
                 ))}
 
-                <div className="h-px bg-slate-800/50 my-1" />
+                <div className="h-px bg-slate-50 my-1.5" />
 
                 {[
-                  { label: 'MSTN%', val: wk.avgMstnPct, color: wk.shortage > 0 ? 'text-red-400' : 'text-white/20' },
-                  { label: 'ESTN%', val: wk.avgEstnPct, color: wk.excess > 0 ? 'text-amber-400' : 'text-white/20' },
+                  { label: 'MSTN%', val: wk.avgMstnPct, color: wk.shortage > 0 ? 'text-rose-500' : 'text-slate-300' },
+                  { label: 'ESTN%', val: wk.avgEstnPct, color: wk.excess > 0 ? 'text-amber-500' : 'text-slate-300' },
                 ].map((item, i) => (
                   <div key={i} className="flex justify-between items-center group">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[9px] text-slate-300 font-bold uppercase tracking-tight">{item.label}</span>
-                      {item.suffix && <span className="text-[8px] text-slate-600 font-medium italic lowercase">{item.suffix}</span>}
-                    </div>
+                    <span className="text-[9px] text-slate-500 font-bold uppercase tracking-tight group-hover:text-[#0F172A] transition-colors">{item.label}</span>
                     <span className={clsx("font-mono text-[10px] font-black", item.color)}>
                       {item.val != null ? `${Math.round(item.val)}%` : '—'}
                     </span>
@@ -653,80 +632,70 @@ export default function NetworkMap({ data }) {
       {/* ── LEFT: MAP ── */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 relative">
         <div
-          className="flex-1 relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-[#0f172a]"
+          className="flex-1 relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-50"
         >
-          {/* High-Tech Grid Overlay */}
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-            style={{ backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)', backgroundSize: '24px 24px' }} 
+          {/* Subtle Grid Overlay */}
+          <div className="absolute inset-0 opacity-[0.4] pointer-events-none" 
+            style={{ backgroundImage: 'radial-gradient(#e2e8f0 0.8px, transparent 0.8px)', backgroundSize: '16px 16px' }} 
           />
 
           {/* Title Overlay */}
-          <div className="absolute top-6 left-8 z-20 pointer-events-none">
-            <div>
-              <h3
-                className="text-lg font-black tracking-tight leading-none"
-                style={{
-                  background: 'linear-gradient(135deg, #ffffff 0%, #93c5fd 60%, #60a5fa 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  filter: 'drop-shadow(0 0 12px rgba(96,165,250,0.35))',
-                  letterSpacing: '-0.02em',
-                }}
-              >
+          <div className="absolute top-5 left-6 z-20 pointer-events-none">
+            <div className="bg-white/80 backdrop-blur shadow-sm border border-slate-100 px-4 py-2 rounded-xl">
+              <h3 className="text-sm font-black text-[#0F172A] tracking-tight leading-none uppercase tracking-widest">
                 USA Supply Chain Network
               </h3>
-              <p className="text-[10px] font-semibold text-slate-500 tracking-widest uppercase mt-1">
-                Live Inventory &amp; Flow Intelligence
+              <p className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.15em] mt-1">
+                Intelligence Visualization
               </p>
             </div>
           </div>
 
           {/* Zoom Controls */}
-          <div className="absolute bottom-8 right-8 z-30 flex items-center gap-1.5 bg-slate-900/80 backdrop-blur border border-white/5 p-1.5 rounded-2xl shadow-2xl">
+          <div className="absolute bottom-6 right-6 z-30 flex items-center gap-1 bg-white/90 backdrop-blur border border-slate-200 p-1 rounded-2xl shadow-lg">
             <button
               onClick={handleZoomIn}
-              className="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all active:scale-95"
+              className="w-9 h-9 flex items-center justify-center rounded-xl text-slate-400 hover:text-blue-600 hover:bg-slate-50 transition-all active:scale-95"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
-            <div className="w-px h-6 bg-slate-800 mx-1" />
+            <div className="w-px h-5 bg-slate-100 mx-0.5" />
             <button
               onClick={handleZoomOut}
-              className="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all active:scale-95"
+              className="w-9 h-9 flex items-center justify-center rounded-xl text-slate-400 hover:text-blue-600 hover:bg-slate-50 transition-all active:scale-95"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
-            <div className="w-px h-6 bg-slate-800 mx-1" />
+            <div className="w-px h-5 bg-slate-100 mx-0.5" />
             <button
               onClick={handleReset}
-              className="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all active:scale-95"
+              className="w-9 h-9 flex items-center justify-center rounded-xl text-slate-400 hover:text-blue-600 hover:bg-slate-50 transition-all active:scale-95"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-4 h-4" />
             </button>
           </div>
 
           {/* Legend Overlay */}
           <div
-            className="absolute bottom-8 left-8 z-20 flex flex-wrap items-center gap-6 px-6 py-3 rounded-2xl bg-slate-900/80 backdrop-blur border border-white/5 shadow-2xl"
+            className="absolute bottom-6 left-6 z-20 flex flex-wrap items-center gap-5 px-5 py-2.5 rounded-2xl bg-white/90 backdrop-blur border border-slate-200 shadow-lg"
           >
-            <span className="text-[10px] font-black text-white uppercase tracking-widest mr-2">Legend:</span>
-            <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-blue-400" />
-              <span className="text-[10px] font-bold text-slate-400 uppercase">DC</span>
+            <span className="text-[9px] font-black text-[#0F172A] uppercase tracking-[0.2em] mr-1">Legend</span>
+            <div className="flex items-center gap-1.5">
+              <div className="w-2 h-2 rounded-full bg-blue-500 shadow-sm shadow-blue-200" />
+              <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">DC</span>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Factory</span>
+            <div className="flex items-center gap-1.5">
+              <div className="w-2 h-2 rounded-full bg-amber-500 shadow-sm shadow-amber-200" />
+              <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Factory</span>
             </div>
-            <div className="w-px h-4 bg-slate-700" />
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-0.5 bg-[#334155] rounded-full" />
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Default Routes</span>
+            <div className="w-px h-3 bg-slate-100 mx-1" />
+            <div className="flex items-center gap-1.5">
+              <div className="w-5 h-0.5 bg-slate-200 rounded-full" />
+              <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Routes</span>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-0.5 bg-[#60a5fa] rounded-full shadow-[0_0_8px_rgba(96,165,250,0.6)]" />
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Selected Routes</span>
+            <div className="flex items-center gap-1.5">
+              <div className="w-5 h-0.5 bg-blue-500 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.4)]" />
+              <span className="text-[9px] font-black text-blue-600 uppercase tracking-widest font-black">Active</span>
             </div>
           </div>
 
@@ -763,9 +732,9 @@ export default function NetworkMap({ data }) {
                         key={geo.rsmKey}
                         geography={geo}
                         style={{
-                          default: { fill: "#1e293b", stroke: "#334155", strokeWidth: 0.75, outline: "none" },
-                          hover:   { fill: "#334155", stroke: "#475569", strokeWidth: 1, outline: "none" },
-                          pressed: { fill: "#0f172a", outline: "none" }
+                          default: { fill: "#f1f5f9", stroke: "#e2e8f0", strokeWidth: 0.75, outline: "none" },
+                          hover:   { fill: "#e2e8f0", stroke: "#cbd5e1", strokeWidth: 1, outline: "none" },
+                          pressed: { fill: "#cbd5e1", outline: "none" }
                         }}
                       />
                     ))
@@ -789,10 +758,10 @@ export default function NetworkMap({ data }) {
                           key={`flow-${dc.id}`}
                           from={fromCoords}
                           to={toCoords}
-                          stroke={isSelected ? "#60a5fa" : "#334155"}
+                          stroke={isSelected ? "#3b82f6" : "#e2e8f0"}
                           strokeWidth={sw}
                           strokeLinecap="round"
-                          opacity={isSelected ? 0.9 : 0.4}
+                          opacity={isSelected ? 0.9 : 0.6}
                         />
                       )
                     })
@@ -841,26 +810,29 @@ export default function NetworkMap({ data }) {
                         <motion.circle
                           r={site.type === 'Factory' ? (isSelected ? 9 : 8) : (isSelected ? 7 : 6)}
                           fill={nodeColor}
-                          stroke="#020617"
-                          strokeWidth="2.5"
+                          stroke="#ffffff"
+                          strokeWidth="2"
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
-                          whileHover={{ scale: 1.4, transition: { duration: 0.2 } }}
+                          whileHover={{ scale: 1.3, transition: { duration: 0.2 } }}
+                          className="shadow-sm"
                         />
 
-                        {/* Label (Only when zooming in or selected) */}
+                        {/* Label */}
                         <g transform={`translate(0, ${isSelected ? 20 : 16})`}>
                            <rect 
-                             x="-40" y="-10" width="80" height="18" rx="6" 
-                             fill="rgba(2, 6, 23, 0.7)" 
-                             className="transition-opacity duration-200 opacity-100"
+                             x="-40" y="-10" width="80" height="18" rx="8" 
+                             fill="white"
+                             stroke="#e2e8f0"
+                             strokeWidth="1"
+                             className="shadow-sm transition-opacity duration-200"
                            />
                            <text
                              textAnchor="middle"
-                             fontSize="11"
-                             fontWeight="600"
-                             className="transition-all duration-200 uppercase tracking-tighter opacity-100"
-                             fill={isSelected ? "#fff" : "#94a3b8"}
+                             fontSize="9"
+                             fontWeight="900"
+                             className="transition-all duration-200 uppercase tracking-widest"
+                             fill={isSelected ? "#0F172A" : "#94a3b8"}
                            >
                              {site.city}
                            </text>
@@ -877,7 +849,7 @@ export default function NetworkMap({ data }) {
 
       {/* ── RIGHT: DETAIL PANE ── */}
       <div
-        className="w-[320px] h-full flex-shrink-0 flex flex-col rounded-3xl overflow-hidden border border-slate-800 shadow-2xl relative bg-slate-900 shadow-black"
+        className="w-[320px] h-full flex-shrink-0 flex flex-col rounded-2xl overflow-hidden border border-slate-200 shadow-sm relative bg-white"
       >
       {/* Content Area */}
       <AnimatePresence mode="wait">
@@ -914,28 +886,24 @@ export default function NetworkMap({ data }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex-1 flex flex-col items-center justify-center px-8 text-center gap-6"
+              className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-6"
               style={{ minHeight: 400 }}
             >
               <div className="relative">
-                <motion.div 
-                  initial={{ scale: 0.8, opacity: 0 }} 
-                  animate={{ scale: 1, opacity: 1 }} 
-                  className="w-20 h-20 rounded-[2rem] flex items-center justify-center bg-slate-800 shadow-2xl border border-white/5 relative z-10"
-                >
-                  <Warehouse className="w-10 h-10 text-slate-600" />
-                </motion.div>
-                <div className="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full" />
+                <div className="w-20 h-20 rounded-[2rem] flex items-center justify-center bg-blue-50 border border-blue-100 relative z-10 shadow-sm">
+                  <Warehouse className="w-10 h-10 text-blue-500" />
+                </div>
+                <div className="absolute inset-0 bg-blue-100/40 blur-3xl rounded-full" />
               </div>
 
               <div>
-                <p className="text-base font-black text-white tracking-tight uppercase italic">No Site Selected</p>
-                <p className="text-[11px] text-slate-500 mt-2 leading-relaxed font-bold tracking-wide">
-                  Select a planning horizon to analyze or click a node on the map to inspect its supply chain health.
+                <p className="text-sm font-black text-[#0F172A] tracking-widest uppercase italic">Inspection Required</p>
+                <p className="text-[10px] text-slate-400 mt-2 leading-relaxed font-bold tracking-wide uppercase">
+                  Select a planning horizon or node to analyze Supply Health.
                 </p>
               </div>
 
-              <div className="w-full space-y-2 mt-4 overflow-y-auto max-h-[250px] custom-scrollbar pr-1">
+              <div className="w-full space-y-2 mt-4 overflow-y-auto max-h-[300px] custom-scrollbar pr-1">
                 {sites.map(site => {
                   const status = siteStatusForWeek[site.id] || 'healthy'
                   const meta   = STATUS_META[status]
@@ -943,15 +911,15 @@ export default function NetworkMap({ data }) {
                     <button
                       key={site.id}
                       onClick={() => setSelectedNode(site)}
-                      className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl border border-slate-800 hover:border-slate-600 bg-slate-800/20 hover:bg-slate-700/40 transition-all text-left group overflow-hidden relative shadow-sm"
+                      className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl border border-slate-50 hover:border-amber-200 bg-slate-50/50 hover:bg-amber-50 transition-all text-left group overflow-hidden shadow-sm"
                     >
-                      <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: getDynamicNodeColor(site.id), boxShadow: `0 0 10px ${getDynamicNodeColor(site.id)}40` }} />
+                      <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: getDynamicNodeColor(site.id) }} />
                       <div className="flex-1 min-w-0">
-                        <span className="text-[11px] font-black text-slate-300 group-hover:text-white uppercase block leading-tight">{site.id}</span>
-                        <span className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">{site.city}</span>
+                        <span className="text-[10px] font-black text-slate-700 group-hover:text-[#0F172A] uppercase block leading-tight">{site.id}</span>
+                        <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">{site.city}</span>
                       </div>
                       {status !== 'healthy' && (
-                        <span className="text-[10px] font-black tracking-tighter transition-colors group-hover:text-white" style={{ color: meta.color }}>
+                        <span className="text-[9px] font-black uppercase tracking-widest" style={{ color: meta.color }}>
                           {meta.label}
                         </span>
                       )}

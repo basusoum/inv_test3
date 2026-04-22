@@ -338,7 +338,7 @@ export default function AllocationTable({ data }) {
   return (
     <div className="flex-1 min-h-0 overflow-y-auto p-4 font-funnel bg-white">
       {/* Simplified Page Header */}
-      <div className="mb-6">
+      <div className="mb-2">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shadow-lg">
              <Layout className="w-5 h-5 text-amber-400" />
@@ -353,7 +353,7 @@ export default function AllocationTable({ data }) {
       </div>
 
       {/* Control Bar */}
-      <div className="flex items-center gap-3 mb-6 p-2 bg-slate-50/50 rounded-2xl border border-slate-100">
+      <div className="flex items-center gap-3 mb-2 p-2 bg-slate-50/50 rounded-2xl border border-slate-100">
         <div className="relative flex-1 max-w-sm group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-amber-500 transition-colors" />
           <input
@@ -424,7 +424,7 @@ export default function AllocationTable({ data }) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between mb-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
+      <div className="flex items-center justify-between mb-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.15em]">
         <span>
           {filtered.length === 0
             ? 'No blocks found'
@@ -512,7 +512,7 @@ export default function AllocationTable({ data }) {
                       )}
                       onClick={() => toggleBlock(key)}
                     >
-                      <td colSpan={1 + weekCols.length} className="px-6 py-3 border-y border-slate-100/50">
+                      <td colSpan={1 + weekCols.length} className="px-6 py-1.5 border-y border-slate-100/50">
                         <div className="flex items-center justify-between group-hover:translate-x-1 transition-transform duration-300">
                           <div className="flex items-center gap-4">
                             <div className={clsx(
@@ -574,7 +574,7 @@ export default function AllocationTable({ data }) {
                           )}
                         >
                           <td className={clsx(
-                            'sticky left-0 z-10 px-6 py-2 font-black whitespace-nowrap text-[10px] border-b border-slate-50',
+                            'sticky left-0 z-10 px-6 py-1 font-black whitespace-nowrap text-[10px] border-b border-slate-50',
                             isKeyMetric ? 'text-amber-700 uppercase tracking-widest' : s.text
                           )} style={{ background: isKeyMetric ? '#FFFBEB' : '#FFFFFF' }}>
                             {figureName}
