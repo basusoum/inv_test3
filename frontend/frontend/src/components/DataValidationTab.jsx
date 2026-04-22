@@ -761,17 +761,7 @@ export default function DataValidationTab({ validationState, setValidationState,
               )}
             </AnimatePresence>
 
-            {/* Final Action Button (Bottom) */}
-            <div className="flex justify-center pt-8 pb-12">
-               <button
-                onClick={validationState.processed ? onProceed : handleProcessData}
-                disabled={processLoading}
-                className="flex items-center gap-3 px-12 py-4 rounded-[2rem] bg-[#FFB800] hover:bg-[#F2AE00] text-white font-black text-sm transition-all shadow-[0_20px_40px_rgba(255,184,0,0.3)] active:scale-95 group"
-              >
-                {processLoading ? "Processing Core Intelligence..." : "Proceed to Allocation"}
-                {!processLoading && <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
-              </button>
-            </div>
+
           </div>
         )}
 

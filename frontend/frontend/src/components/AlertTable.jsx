@@ -53,13 +53,13 @@ const ALL_COLS = [
   { key: 'Week_Index',     label: 'Week',        mono: true, filterable: true, narrow: true },
   { key: 'Alert',          label: 'Alert',       filterable: true  },
   { key: 'Alert Type',     label: 'Type',        filterable: true  },
-  { key: 'Shortage',       label: 'Shortage',    mono: true        },
-  { key: 'Excess',         label: 'Excess',      mono: true        },
-  { key: 'MSTN%',          label: 'MSTN%',       mono: true        },
-  { key: 'ESTN%',          label: 'ESTN%',       mono: true        },
-  { key: 'Out of stock Value($)', label: 'Out of Stock Value ($)', mono: true, wide: true },
-  { key: 'Excess and over($)',   label: 'Excess and Over ($)',   mono: true, wide: true },
-  { key: 'Agentic_RCA',          label: 'Root Cause Analysis',   ultraWide: true, filterable: true },
+  { key: 'Shortage',       label: 'Shortage',    mono: true, center: true        },
+  { key: 'Excess',         label: 'Excess',      mono: true, center: true        },
+  { key: 'MSTN%',          label: 'MSTN%',       mono: true, center: true        },
+  { key: 'ESTN%',          label: 'ESTN%',       mono: true, center: true        },
+  { key: 'Out of stock Value($)', label: 'OOS<br/>Value ($)',    mono: true, wide: true, center: true },
+  { key: 'Excess and over($)',   label: 'Excess<br/>Val ($)',   mono: true, wide: true, center: true },
+  { key: 'Agentic_RCA',          label: 'RCA',                  ultraWide: true, filterable: false },
   { key: '_trend',         label: 'Trend',       mono: true, computed: true },
 ]
 
@@ -905,20 +905,25 @@ export default function AlertTable({ data, userRole }) {
                   const hasFilter  = !!colFilters[col.key]
                   return (
                     <th key={col.key} className={clsx(
-                      'px-5 py-3 text-left select-none border-b border-white/10 transition-all',
+                      'px-3.5 py-3 text-left select-none border-b border-white/10 transition-all',
                       col.narrow && 'w-16 whitespace-nowrap',
-                      col.wide && 'min-w-[150px] whitespace-nowrap',
-                      col.ultraWide && 'min-w-[400px] max-w-[500px] whitespace-normal'
+                      col.wide && 'min-w-[130px] whitespace-nowrap',
+                      col.ultraWide && 'min-w-[280px] max-w-[380px] whitespace-normal'
                     )}>
-                      <div className="flex items-center gap-2">
+                      <div className={clsx('flex items-center gap-2', col.center && 'justify-center')}>
                           <span
                             onClick={() => handleSort(col.key)}
                             className={clsx(
                               'text-[10px] font-black uppercase tracking-[0.15em] cursor-pointer transition-colors',
+                              col.center && 'text-center',
                               isSorted ? 'text-amber-400' : 'text-white hover:text-amber-200'
                             )}
                           >
-                            {col.label}
+                            {col.label.includes('<br') ? (
+                              <span dangerouslySetInnerHTML={{ __html: col.label }} className="inline-block" />
+                            ) : (
+                              col.label
+                            )}
                           </span>
                         {isSorted && (
                           <div className={clsx(
@@ -968,7 +973,7 @@ export default function AlertTable({ data, userRole }) {
                   )}
                 >
                   {sendMode === 'manual' && (
-                    <td className="px-3 py-1" onClick={e => e.stopPropagation()}>
+                    <td className="px-3 py-1 align-middle" onClick={e => e.stopPropagation()}>
                       <input
                         type="checkbox"
                         checked={selected.has(row.Alert_ID)}
@@ -980,10 +985,11 @@ export default function AlertTable({ data, userRole }) {
                   )}
                   {activeCols.map(col => (
                     <td key={col.key} className={clsx(
-                      'px-3 py-1 text-slate-900 transition-all align-top',
+                      'px-3 py-1 text-slate-900 transition-all align-middle',
+                      col.center && 'text-center',
                       col.narrow && 'whitespace-nowrap',
-                      col.wide && 'max-w-[280px] whitespace-nowrap text-ellipsis overflow-hidden',
-                      col.ultraWide && 'min-w-[400px] max-w-[500px] whitespace-normal leading-relaxed text-[11px]'
+                      col.wide && 'max-w-[200px] whitespace-nowrap text-ellipsis overflow-hidden',
+                      col.ultraWide && 'min-w-[280px] max-w-[380px] whitespace-normal leading-relaxed text-[11px]'
                     )}>
                       {renderCell(col, row)}
                     </td>
